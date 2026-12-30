@@ -1,6 +1,5 @@
 package io.jiogram.autoconfigure;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
 import io.jiogram.bot.Bot;
 import io.jiogram.dispatcher.Dispatcher;
 import io.jiogram.session.WebClientTelegramSession;
@@ -11,8 +10,9 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.util.unit.DataSize;
 import reactor.core.publisher.Mono;
+import tools.jackson.core.JacksonException;
+import tools.jackson.databind.ObjectMapper;
 
-import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 
@@ -21,9 +21,9 @@ import java.security.MessageDigest;
  * size limit, and parsing and dispatching the update. The endpoints only read the body, after
  * the secret token has been checked and no further than the limit.
  * <p>
- * The body is parsed with the session's Jackson 2 mapper rather than Spring's codecs, which on
- * Spring Boot 4 use Jackson 3 and ignore the databind annotations on the generated types (e.g.
- * the MaybeInaccessibleMessage resolver).
+ * The body is parsed with the session's Jackson 3 mapper rather than Spring's codecs so webhook
+ * updates use the exact same deserialization settings as polling, independent of the application's
+ * own Jackson configuration.
  */
 final class WebhookUpdateHandler {
 
@@ -82,7 +82,7 @@ final class WebhookUpdateHandler {
         Update update;
         try {
             update = objectMapper.readValue(body, Update.class);
-        } catch (IOException e) {
+        } catch (JacksonException e) {
             // Acknowledge anyway: Telegram would otherwise redeliver the same payload forever.
             log.error("Dropping unparseable webhook update: {}", e.getMessage(), e);
             return Mono.just(ResponseEntity.ok().build());

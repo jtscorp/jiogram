@@ -9,8 +9,8 @@ import org.jspecify.annotations.Nullable;
  * Use this method to get the current value of the bot's menu button in a private chat, or the
  * default menu button. Returns MenuButton on success.
  *
- * @param chatId Unique identifier for the target private chat. If not specified, default bot's menu
- *     button will be returned
+ * @param chatId Unique identifier for the target private chat. If not specified, the bot's default
+ *     menu button will be returned.
  * @see <a href="https://core.telegram.org/bots/api#getchatmenubutton">getChatMenuButton in the Bot API</a>
  */
 public record GetChatMenuButton(

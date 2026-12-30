@@ -10,7 +10,7 @@ import org.jspecify.annotations.Nullable;
  *
  * @param totalCount The total number of gifts owned by the user or the chat
  * @param gifts The list of gifts
- * @param nextOffset Offset for the next request. If empty, then there are no more results
+ * @param nextOffset Offset for the next request. If empty, then there are no more results.
  * @see <a href="https://core.telegram.org/bots/api#ownedgifts">OwnedGifts in the Bot API</a>
  */
 public record OwnedGifts(

@@ -18,9 +18,9 @@ import org.jspecify.annotations.Nullable;
  *     transaction; from 0 to 999999999
  * @param date Date the transaction was created in Unix time
  * @param source Source of an incoming transaction (e.g., a user purchasing goods or services,
- *     Fragment refunding a failed withdrawal). Only for incoming transactions
+ *     Fragment refunding a failed withdrawal). Only for incoming transactions.
  * @param receiver Receiver of an outgoing transaction (e.g., a user for a purchase refund, Fragment
- *     for a withdrawal). Only for outgoing transactions
+ *     for a withdrawal). Only for outgoing transactions.
  * @see <a href="https://core.telegram.org/bots/api#startransaction">StarTransaction in the Bot API</a>
  */
 public record StarTransaction(

@@ -13,7 +13,7 @@ import java.util.List;
  *     delete the messages
  * @param messageIds A JSON-serialized list of 1-100 identifiers of messages to delete. All messages
  *     must be from the same chat. See deleteMessage for limitations on which messages can be
- *     deleted
+ *     deleted.
  * @see <a href="https://core.telegram.org/bots/api#deletebusinessmessages">deleteBusinessMessages in the Bot API</a>
  */
 public record DeleteBusinessMessages(

@@ -9,7 +9,7 @@ import io.jiogram.types.TelegramMethod;
  * the can_change_gift_settings business bot right. Returns True on success.
  *
  * @param businessConnectionId Unique identifier of the business connection
- * @param showGiftButton Pass True, if a button for sending a gift to the user or by the business
+ * @param showGiftButton Pass True if a button for sending a gift to the user or by the business
  *     account must always be shown in the input field
  * @param acceptedGiftTypes Types of gifts accepted by the business account
  * @see <a href="https://core.telegram.org/bots/api#setbusinessaccountgiftsettings">setBusinessAccountGiftSettings in the Bot API</a>

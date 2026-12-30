@@ -14,8 +14,8 @@ import io.jiogram.types.TelegramMethod;
  * your bot needs to generate a new primary invite link replacing its previous one, use
  * exportChatInviteLink again.
  *
- * @param chatId Unique identifier for the target chat or username of the target channel (in the
- *     format &#64;channelusername)
+ * @param chatId Unique identifier for the target chat or username of the target channel in the
+ *     format &#64;username
  * @see <a href="https://core.telegram.org/bots/api#exportchatinvitelink">exportChatInviteLink in the Bot API</a>
  */
 public record ExportChatInviteLink(

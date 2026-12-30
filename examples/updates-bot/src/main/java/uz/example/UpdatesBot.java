@@ -72,9 +72,9 @@ public class UpdatesBot {
             ChatId.of(message.chat().id()),
             "Which Jiogram API style do you prefer?",
             List.of(
-                new InputPollOption("Annotations", null, null),
-                new InputPollOption("Programmatic router", null, null),
-                new InputPollOption("Both", null, null)
+                InputPollOption.of("Annotations"),
+                InputPollOption.of("Programmatic router"),
+                InputPollOption.of("Both")
             )
         );
     }

@@ -1,10 +1,10 @@
 package io.jiogram.types;
 
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import io.jiogram.session.TelegramApiResponse;
 import io.jiogram.session.WebClientTelegramSession;
 import org.junit.jupiter.api.Test;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.ObjectMapper;
 
 import java.util.List;
 import java.util.Map;
@@ -164,8 +164,8 @@ class UpdateDeserializationTest {
 
         JsonNode written = mapper.readTree(mapper.writerFor(InlineQueryResult.class).writeValueAsString(cached));
 
-        assertEquals("photo", written.get("type").asText());
-        assertEquals("AgADfileid", written.get("photo_file_id").asText());
+        assertEquals("photo", written.get("type").asString());
+        assertEquals("AgADfileid", written.get("photo_file_id").asString());
     }
 
     @Test
@@ -203,5 +203,30 @@ class UpdateDeserializationTest {
         assertEquals(2, response.result().size());
         assertEquals(ChatType.UNKNOWN, response.result().get(0).message().chat().type());
         assertEquals(ChatType.GROUP, response.result().get(1).message().chat().type());
+    }
+
+    @Test
+    void richText_deserializesAndSerializesStringArrayTypedAndUnknownVariants() throws Exception {
+        String json = """
+                [
+                  "Hello ",
+                  {"type": "bold", "text": "world"},
+                  {"type": "brand_new_style", "text": "future", "level": 2}
+                ]
+                """;
+
+        RichText parsed = mapper.readValue(json, RichText.class);
+
+        RichText.Sequence sequence = assertInstanceOf(RichText.Sequence.class, parsed);
+        assertEquals(3, sequence.items().size());
+        assertEquals(RichText.plain("Hello "), sequence.items().get(0));
+        RichTextBold bold = assertInstanceOf(RichTextBold.class, sequence.items().get(1));
+        assertEquals(RichTextType.BOLD, bold.type());
+        assertEquals(RichText.plain("world"), bold.text());
+        RichTextUnknown unknown = assertInstanceOf(RichTextUnknown.class, sequence.items().get(2));
+        assertEquals("brand_new_style", unknown.type());
+        assertEquals(2, unknown.data().get("level"));
+
+        assertEquals(mapper.readTree(json), mapper.readTree(mapper.writeValueAsString(parsed)));
     }
 }

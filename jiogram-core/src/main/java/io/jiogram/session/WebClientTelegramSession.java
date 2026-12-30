@@ -1,11 +1,6 @@
 package io.jiogram.session;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.DeserializationFeature;
-import com.fasterxml.jackson.databind.JavaType;
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import io.jiogram.methods.GetUpdates;
 import io.jiogram.types.InputFile;
 import io.jiogram.types.TelegramMethod;
@@ -22,8 +17,13 @@ import org.springframework.web.reactive.function.client.WebClient;
 import org.springframework.web.reactive.function.client.WebClientRequestException;
 import org.springframework.web.util.UriComponentsBuilder;
 import reactor.core.publisher.Mono;
+import tools.jackson.core.JacksonException;
+import tools.jackson.databind.DeserializationFeature;
+import tools.jackson.databind.JavaType;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.ObjectMapper;
+import tools.jackson.databind.json.JsonMapper;
 
-import java.io.IOException;
 import java.lang.reflect.ParameterizedType;
 import java.lang.reflect.Type;
 import java.net.URI;
@@ -98,12 +98,15 @@ public class WebClientTelegramSession implements TelegramSession {
      * properties are tolerated for forward compatibility with new API fields.
      */
     public static ObjectMapper defaultObjectMapper() {
-        return new ObjectMapper()
-            // Same as the deprecated setSerializationInclusion(NON_NULL): only null property
-            // values are skipped; nulls inside maps and collections are kept.
-            .setDefaultPropertyInclusion(
-                JsonInclude.Value.construct(JsonInclude.Include.NON_NULL, JsonInclude.Include.USE_DEFAULTS))
-            .configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false);
+        return JsonMapper.builder()
+            // Only null property values are skipped; nulls inside maps and collections are kept.
+            .changeDefaultPropertyInclusion(
+                incl -> incl.withValueInclusion(JsonInclude.Include.NON_NULL))
+            .disable(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES)
+            // Jackson 3 flips this default to true; missing/null primitive fields (e.g. from older
+            // servers or partial payloads) must default to 0/false instead of failing the update.
+            .disable(DeserializationFeature.FAIL_ON_NULL_FOR_PRIMITIVES)
+            .build();
     }
 
     @Override
@@ -134,7 +137,7 @@ public class WebClientTelegramSession implements TelegramSession {
                 ? post.contentType(MediaType.APPLICATION_JSON).bodyValue(json)
                 : post.contentType(MediaType.MULTIPART_FORM_DATA)
                     .body(BodyInserters.fromMultipartData(multipartBody(json, attachments)));
-        } catch (IOException e) {
+        } catch (JacksonException e) {
             return Mono.error(e);
         }
 
@@ -145,7 +148,7 @@ public class WebClientTelegramSession implements TelegramSession {
                     TelegramApiResponse<JsonNode> response;
                     try {
                         response = objectMapper.readValue(responseBody, responseType);
-                    } catch (JsonProcessingException e) {
+                    } catch (JacksonException e) {
                         // Body is not a valid Telegram API response — surface raw HTTP status + body
                         int rawStatus = clientResponse.statusCode().value();
                         String snippet = responseBody.isEmpty() ? "<empty body>" : responseBody;
@@ -198,7 +201,7 @@ public class WebClientTelegramSession implements TelegramSession {
             // Assigned first: passed inline, readValue's type would be inferred as Optional.
             T value = objectMapper.readerFor(resultType).readValue(result);
             return Mono.justOrEmpty(value);
-        } catch (IOException e) {
+        } catch (JacksonException e) {
             return Mono.error(new TelegramApiException(-1,
                 "Cannot read Telegram API result as " + resultType.toCanonical() + ": " + e.getMessage()));
         }
@@ -208,12 +211,11 @@ public class WebClientTelegramSession implements TelegramSession {
      * Turns the serialized request into form fields (scalars as-is, objects and arrays as
      * JSON text, as the Bot API expects) plus one part per attached file.
      */
-    private MultiValueMap<String, HttpEntity<?>> multipartBody(byte[] json, InputFile.Attachments attachments)
-            throws IOException {
+    private MultiValueMap<String, HttpEntity<?>> multipartBody(byte[] json, InputFile.Attachments attachments) {
         MultipartBodyBuilder builder = new MultipartBodyBuilder();
         for (Map.Entry<String, JsonNode> field : objectMapper.readTree(json).properties()) {
             JsonNode value = field.getValue();
-            builder.part(field.getKey(), value.isValueNode() ? value.asText() : value.toString());
+            builder.part(field.getKey(), value.isValueNode() ? value.asString() : value.toString());
         }
         for (Map.Entry<String, InputFile> file : attachments.files().entrySet()) {
             Resource content = switch (file.getValue()) {

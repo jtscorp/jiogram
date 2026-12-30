@@ -1,18 +1,18 @@
 package io.jiogram.methods;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
+import io.jiogram.types.BotFullInfo;
 import io.jiogram.types.TelegramMethod;
-import io.jiogram.types.User;
 
 /**
  * A simple method for testing your bot's authentication token. Requires no parameters. Returns
- * basic information about the bot in form of a User object.
+ * information about the bot in form of a BotFullInfo object.
  *
  * @see <a href="https://core.telegram.org/bots/api#getme">getMe in the Bot API</a>
  */
 public record GetMe(
 
-) implements TelegramMethod<User> {
+) implements TelegramMethod<BotFullInfo> {
 
     @Override
     public String apiMethod() {
@@ -21,6 +21,6 @@ public record GetMe(
 
     @Override
     public String apiReturnType() {
-        return "User";
+        return "BotFullInfo";
     }
 }

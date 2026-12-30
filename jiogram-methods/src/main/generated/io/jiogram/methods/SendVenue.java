@@ -2,6 +2,7 @@ package io.jiogram.methods;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import io.jiogram.types.ChatId;
+import io.jiogram.types.EphemeralMessageParameters;
 import io.jiogram.types.Message;
 import io.jiogram.types.ReplyMarkup;
 import io.jiogram.types.ReplyParameters;
@@ -14,12 +15,15 @@ import org.jspecify.annotations.Nullable;
  *
  * @param businessConnectionId Unique identifier of the business connection on behalf of which the
  *     message will be sent
- * @param chatId Unique identifier for the target chat or username of the target channel (in the
- *     format &#64;channelusername)
+ * @param chatId Unique identifier for the target chat or username of the target bot, supergroup, or
+ *     channel in the format &#64;username; required unless the message is sent as an ephemeral
+ *     reply to a callback query
  * @param messageThreadId Unique identifier for the target message thread (topic) of a forum; for
  *     forum supergroups and private chats of bots with forum topic mode enabled only
  * @param directMessagesTopicId Identifier of the direct messages topic to which the message will be
  *     sent; required if the message is sent to a direct messages chat
+ * @param ephemeralMessageParameters A JSON-serialized object containing the parameters of the
+ *     ephemeral message to send
  * @param latitude Latitude of the venue
  * @param longitude Longitude of the venue
  * @param title Name of the venue
@@ -34,7 +38,7 @@ import org.jspecify.annotations.Nullable;
  * @param protectContent Protects the contents of the sent message from forwarding and saving
  * @param allowPaidBroadcast Pass True to allow up to 1000 messages per second, ignoring
  *     broadcasting limits for a fee of 0.1 Telegram Stars per message. The relevant Stars will be
- *     withdrawn from the bot's balance
+ *     withdrawn from the bot's balance.
  * @param messageEffectId Unique identifier of the message effect to be added to the message; for
  *     private chats only
  * @param suggestedPostParameters A JSON-serialized object containing the parameters of the
@@ -43,14 +47,15 @@ import org.jspecify.annotations.Nullable;
  * @param replyParameters Description of the message to reply to
  * @param replyMarkup Additional interface options. A JSON-serialized object for an inline keyboard,
  *     custom reply keyboard, instructions to remove a reply keyboard or to force a reply from the
- *     user
+ *     user.
  * @see <a href="https://core.telegram.org/bots/api#sendvenue">sendVenue in the Bot API</a>
  */
 public record SendVenue(
     @JsonProperty("business_connection_id") @Nullable String businessConnectionId,
-    @JsonProperty("chat_id") ChatId chatId,
+    @JsonProperty("chat_id") @Nullable ChatId chatId,
     @JsonProperty("message_thread_id") @Nullable Long messageThreadId,
     @JsonProperty("direct_messages_topic_id") @Nullable Long directMessagesTopicId,
+    @JsonProperty("ephemeral_message_parameters") @Nullable EphemeralMessageParameters ephemeralMessageParameters,
     @JsonProperty("latitude") double latitude,
     @JsonProperty("longitude") double longitude,
     @JsonProperty("title") String title,
@@ -78,8 +83,12 @@ public record SendVenue(
         return "Message";
     }
 
+    public static SendVenue of(double latitude, double longitude, String title, String address) {
+        return new SendVenue(null, null, null, null, null, latitude, longitude, title, address, null, null, null, null, null, null, null, null, null, null, null);
+    }
+
     public static SendVenue of(ChatId chatId, double latitude, double longitude, String title, String address) {
-        return new SendVenue(null, chatId, null, null, latitude, longitude, title, address, null, null, null, null, null, null, null, null, null, null, null);
+        return new SendVenue(null, chatId, null, null, null, latitude, longitude, title, address, null, null, null, null, null, null, null, null, null, null, null);
     }
 
     /**
@@ -87,89 +96,93 @@ public record SendVenue(
      * messages topic when it came from one.
      */
     public static SendVenue answer(Message message, double latitude, double longitude, String title, String address) {
-        return new SendVenue(ReplyTarget.businessConnectionId(message), ReplyTarget.chatId(message), ReplyTarget.messageThreadId(message), ReplyTarget.directMessagesTopicId(message), latitude, longitude, title, address, null, null, null, null, null, null, null, null, null, null, null);
+        return new SendVenue(ReplyTarget.businessConnectionId(message), ReplyTarget.chatId(message), ReplyTarget.messageThreadId(message), ReplyTarget.directMessagesTopicId(message), null, latitude, longitude, title, address, null, null, null, null, null, null, null, null, null, null, null);
     }
 
     /**
      * Like {@code answer}, as a reply to {@code message}.
      */
     public static SendVenue reply(Message message, double latitude, double longitude, String title, String address) {
-        return new SendVenue(ReplyTarget.businessConnectionId(message), ReplyTarget.chatId(message), ReplyTarget.messageThreadId(message), ReplyTarget.directMessagesTopicId(message), latitude, longitude, title, address, null, null, null, null, null, null, null, null, null, ReplyTarget.replyTo(message), null);
+        return new SendVenue(ReplyTarget.businessConnectionId(message), ReplyTarget.chatId(message), ReplyTarget.messageThreadId(message), ReplyTarget.directMessagesTopicId(message), null, latitude, longitude, title, address, null, null, null, null, null, null, null, null, null, ReplyTarget.replyTo(message), null);
     }
 
     public SendVenue withBusinessConnectionId(@Nullable String businessConnectionId) {
-        return new SendVenue(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, latitude, longitude, title, address, foursquareId, foursquareType, googlePlaceId, googlePlaceType, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
+        return new SendVenue(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, ephemeralMessageParameters, latitude, longitude, title, address, foursquareId, foursquareType, googlePlaceId, googlePlaceType, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
     }
 
-    public SendVenue withChatId(ChatId chatId) {
-        return new SendVenue(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, latitude, longitude, title, address, foursquareId, foursquareType, googlePlaceId, googlePlaceType, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
+    public SendVenue withChatId(@Nullable ChatId chatId) {
+        return new SendVenue(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, ephemeralMessageParameters, latitude, longitude, title, address, foursquareId, foursquareType, googlePlaceId, googlePlaceType, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
     }
 
     public SendVenue withMessageThreadId(@Nullable Long messageThreadId) {
-        return new SendVenue(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, latitude, longitude, title, address, foursquareId, foursquareType, googlePlaceId, googlePlaceType, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
+        return new SendVenue(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, ephemeralMessageParameters, latitude, longitude, title, address, foursquareId, foursquareType, googlePlaceId, googlePlaceType, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
     }
 
     public SendVenue withDirectMessagesTopicId(@Nullable Long directMessagesTopicId) {
-        return new SendVenue(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, latitude, longitude, title, address, foursquareId, foursquareType, googlePlaceId, googlePlaceType, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
+        return new SendVenue(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, ephemeralMessageParameters, latitude, longitude, title, address, foursquareId, foursquareType, googlePlaceId, googlePlaceType, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
+    }
+
+    public SendVenue withEphemeralMessageParameters(@Nullable EphemeralMessageParameters ephemeralMessageParameters) {
+        return new SendVenue(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, ephemeralMessageParameters, latitude, longitude, title, address, foursquareId, foursquareType, googlePlaceId, googlePlaceType, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
     }
 
     public SendVenue withLatitude(double latitude) {
-        return new SendVenue(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, latitude, longitude, title, address, foursquareId, foursquareType, googlePlaceId, googlePlaceType, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
+        return new SendVenue(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, ephemeralMessageParameters, latitude, longitude, title, address, foursquareId, foursquareType, googlePlaceId, googlePlaceType, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
     }
 
     public SendVenue withLongitude(double longitude) {
-        return new SendVenue(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, latitude, longitude, title, address, foursquareId, foursquareType, googlePlaceId, googlePlaceType, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
+        return new SendVenue(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, ephemeralMessageParameters, latitude, longitude, title, address, foursquareId, foursquareType, googlePlaceId, googlePlaceType, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
     }
 
     public SendVenue withTitle(String title) {
-        return new SendVenue(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, latitude, longitude, title, address, foursquareId, foursquareType, googlePlaceId, googlePlaceType, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
+        return new SendVenue(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, ephemeralMessageParameters, latitude, longitude, title, address, foursquareId, foursquareType, googlePlaceId, googlePlaceType, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
     }
 
     public SendVenue withAddress(String address) {
-        return new SendVenue(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, latitude, longitude, title, address, foursquareId, foursquareType, googlePlaceId, googlePlaceType, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
+        return new SendVenue(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, ephemeralMessageParameters, latitude, longitude, title, address, foursquareId, foursquareType, googlePlaceId, googlePlaceType, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
     }
 
     public SendVenue withFoursquareId(@Nullable String foursquareId) {
-        return new SendVenue(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, latitude, longitude, title, address, foursquareId, foursquareType, googlePlaceId, googlePlaceType, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
+        return new SendVenue(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, ephemeralMessageParameters, latitude, longitude, title, address, foursquareId, foursquareType, googlePlaceId, googlePlaceType, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
     }
 
     public SendVenue withFoursquareType(@Nullable String foursquareType) {
-        return new SendVenue(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, latitude, longitude, title, address, foursquareId, foursquareType, googlePlaceId, googlePlaceType, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
+        return new SendVenue(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, ephemeralMessageParameters, latitude, longitude, title, address, foursquareId, foursquareType, googlePlaceId, googlePlaceType, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
     }
 
     public SendVenue withGooglePlaceId(@Nullable String googlePlaceId) {
-        return new SendVenue(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, latitude, longitude, title, address, foursquareId, foursquareType, googlePlaceId, googlePlaceType, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
+        return new SendVenue(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, ephemeralMessageParameters, latitude, longitude, title, address, foursquareId, foursquareType, googlePlaceId, googlePlaceType, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
     }
 
     public SendVenue withGooglePlaceType(@Nullable String googlePlaceType) {
-        return new SendVenue(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, latitude, longitude, title, address, foursquareId, foursquareType, googlePlaceId, googlePlaceType, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
+        return new SendVenue(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, ephemeralMessageParameters, latitude, longitude, title, address, foursquareId, foursquareType, googlePlaceId, googlePlaceType, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
     }
 
     public SendVenue withDisableNotification(@Nullable Boolean disableNotification) {
-        return new SendVenue(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, latitude, longitude, title, address, foursquareId, foursquareType, googlePlaceId, googlePlaceType, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
+        return new SendVenue(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, ephemeralMessageParameters, latitude, longitude, title, address, foursquareId, foursquareType, googlePlaceId, googlePlaceType, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
     }
 
     public SendVenue withProtectContent(@Nullable Boolean protectContent) {
-        return new SendVenue(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, latitude, longitude, title, address, foursquareId, foursquareType, googlePlaceId, googlePlaceType, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
+        return new SendVenue(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, ephemeralMessageParameters, latitude, longitude, title, address, foursquareId, foursquareType, googlePlaceId, googlePlaceType, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
     }
 
     public SendVenue withAllowPaidBroadcast(@Nullable Boolean allowPaidBroadcast) {
-        return new SendVenue(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, latitude, longitude, title, address, foursquareId, foursquareType, googlePlaceId, googlePlaceType, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
+        return new SendVenue(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, ephemeralMessageParameters, latitude, longitude, title, address, foursquareId, foursquareType, googlePlaceId, googlePlaceType, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
     }
 
     public SendVenue withMessageEffectId(@Nullable String messageEffectId) {
-        return new SendVenue(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, latitude, longitude, title, address, foursquareId, foursquareType, googlePlaceId, googlePlaceType, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
+        return new SendVenue(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, ephemeralMessageParameters, latitude, longitude, title, address, foursquareId, foursquareType, googlePlaceId, googlePlaceType, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
     }
 
     public SendVenue withSuggestedPostParameters(@Nullable SuggestedPostParameters suggestedPostParameters) {
-        return new SendVenue(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, latitude, longitude, title, address, foursquareId, foursquareType, googlePlaceId, googlePlaceType, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
+        return new SendVenue(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, ephemeralMessageParameters, latitude, longitude, title, address, foursquareId, foursquareType, googlePlaceId, googlePlaceType, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
     }
 
     public SendVenue withReplyParameters(@Nullable ReplyParameters replyParameters) {
-        return new SendVenue(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, latitude, longitude, title, address, foursquareId, foursquareType, googlePlaceId, googlePlaceType, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
+        return new SendVenue(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, ephemeralMessageParameters, latitude, longitude, title, address, foursquareId, foursquareType, googlePlaceId, googlePlaceType, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
     }
 
     public SendVenue withReplyMarkup(@Nullable ReplyMarkup replyMarkup) {
-        return new SendVenue(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, latitude, longitude, title, address, foursquareId, foursquareType, googlePlaceId, googlePlaceType, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
+        return new SendVenue(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, ephemeralMessageParameters, latitude, longitude, title, address, foursquareId, foursquareType, googlePlaceId, googlePlaceType, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
     }
 }

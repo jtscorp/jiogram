@@ -1,6 +1,6 @@
 plugins {
     id 'java'
-    id 'org.springframework.boot' version '4.0.5' apply false
+    id 'org.springframework.boot' version '4.2.1' apply false
     id 'io.spring.dependency-management' version '1.1.7' apply false
 }
 
@@ -23,7 +23,7 @@ subprojects {
     apply plugin: 'signing'
     apply plugin: 'io.spring.dependency-management'
 
-    // One BOM for every module: Jackson 2, Reactor, Spring and JUnit versions all come
+    // One BOM for every module: Jackson 3, Reactor, Spring, JSpecify and JUnit versions all come
     // from Spring Boot, so tests run against the versions consumers get at runtime.
     dependencyManagement {
         imports {

@@ -1,11 +1,12 @@
 package io.jiogram.fsm;
 
-import com.fasterxml.jackson.databind.DeserializationFeature;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import io.jiogram.filter.NamedState;
 import io.jiogram.fsm.storage.StateStorage;
 import org.jspecify.annotations.Nullable;
 import reactor.core.publisher.Mono;
+import tools.jackson.databind.DeserializationFeature;
+import tools.jackson.databind.ObjectMapper;
+import tools.jackson.databind.json.JsonMapper;
 
 import java.util.Collections;
 import java.util.Map;
@@ -18,9 +19,11 @@ import java.util.Map;
 public class FSMContext {
 
     /** Converts JSON-shaped stored values back to the requested type (see {@link #getValue}). */
-    private static final ObjectMapper VALUE_MAPPER = new ObjectMapper()
-        .findAndRegisterModules()
-        .configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false);
+    private static final ObjectMapper VALUE_MAPPER = JsonMapper.builder()
+        .findAndAddModules()
+        .disable(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES)
+        .disable(DeserializationFeature.FAIL_ON_NULL_FOR_PRIMITIVES)
+        .build();
 
     private final StateStorage storage;
     private final StorageKey key;

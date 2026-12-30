@@ -12,7 +12,7 @@ Jiogram — Telegram botlar yozish uchun Java Spring Boot frameworki. Pythondagi
 
 U Pythondagi qulay aiogram libini, annotationlarga asoslangan handler modelini Java/Springga moslab yozdim va to'liq Project Reactor ustida ishlaydi.
 
-> **Bu branch (`main`) Spring Boot 4.0.x uchun.**
+> **Bu branch (`main`) Spring Boot 4.2.x uchun.**
 > Spring Boot 3.5.x uchun [`sb3.x` branch](https://github.com/jtscorp/jiogram/tree/sb3.x) ishlatishiz mumkin..
 > Spring Boot 2.7.x uchun [`sb2.x` branch](https://github.com/jtscorp/jiogram/tree/sb2.x) ishlatishiz mumkin.
 >
@@ -28,7 +28,7 @@ U Pythondagi qulay aiogram libini, annotationlarga asoslangan handler modelini J
 ```groovy
 plugins {
     id 'java'
-    id 'org.springframework.boot' version '4.0.5'
+    id 'org.springframework.boot' version '4.2.1'
     id 'io.spring.dependency-management' version '1.1.7'
 }
 
@@ -105,7 +105,7 @@ Shunday osongina ishga tushira olasiz. Spring Boot ilovani ishga tushirsangiz, b
 ### Talablar
 
 - **Java 25+** 
-- **Spring Boot 4.0.x** (shu branch)
+- **Spring Boot 4.2.x** (shu branch)
 - Faqat webhook rejimi uchun: web server, masalan `spring-boot-starter-webflux` (polling botlarga kerak emas)
 
 Boshqa Spring Boot versiyalari uchun [`docs/uz/spring-boot-versions.md`](docs/uz/spring-boot-versions.md)ni o'qib chiqing.
@@ -175,7 +175,7 @@ Jiogram is a Java Spring Boot framework for building Telegram bots. I took the i
 
 I adapted aiogram's convenient, annotation-driven handler model to Java/Spring; it runs fully on Project Reactor.
 
-> **This branch (`main`) targets Spring Boot 4.0.x.**
+> **This branch (`main`) targets Spring Boot 4.2.x.**
 > For Spring Boot 3.5.x see the [`sb3.x` branch](https://github.com/jtscorp/jiogram/tree/sb3.x).
 > For Spring Boot 2.7.x see the [`sb2.x` branch](https://github.com/jtscorp/jiogram/tree/sb2.x).
 >
@@ -191,7 +191,7 @@ I adapted aiogram's convenient, annotation-driven handler model to Java/Spring; 
 ```groovy
 plugins {
     id 'java'
-    id 'org.springframework.boot' version '4.0.5'
+    id 'org.springframework.boot' version '4.2.1'
     id 'io.spring.dependency-management' version '1.1.7'
 }
 
@@ -268,7 +268,7 @@ That's it. Run your Spring Boot app and the bot starts polling for updates autom
 ### Requirements
 
 - **Java 25** or newer
-- **Spring Boot 4.0.x** (this branch)
+- **Spring Boot 4.2.x** (this branch)
 - Webhook mode only: a web server, e.g. `spring-boot-starter-webflux` (polling bots need none)
 
 For other Spring Boot versions, see [`docs/spring-boot-versions.md`](docs/spring-boot-versions.md).

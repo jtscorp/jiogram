@@ -19,8 +19,8 @@ import io.jiogram.types.TelegramMethod;
  * any message in the corresponding direct messages chat.
  * <br>Returns True on success.
  *
- * @param chatId Unique identifier for the target chat or username of the target channel (in the
- *     format &#64;channelusername)
+ * @param chatId Unique identifier for the target chat or username of the target bot, supergroup, or
+ *     channel in the format &#64;username
  * @param messageId Identifier of the message to delete
  * @see <a href="https://core.telegram.org/bots/api#deletemessage">deleteMessage in the Bot API</a>
  */

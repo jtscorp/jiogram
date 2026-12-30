@@ -34,7 +34,7 @@ import org.jspecify.annotations.Nullable;
  * @param isUpgradeSeparate True, if the gift's upgrade was purchased after the gift was sent; for
  *     gifts received on behalf of business accounts only
  * @param uniqueGiftNumber Unique number reserved for this gift when upgraded. See the number field
- *     in UniqueGift
+ *     in UniqueGift.
  * @see <a href="https://core.telegram.org/bots/api#ownedgiftregular">OwnedGiftRegular in the Bot API</a>
  */
 public record OwnedGiftRegular(

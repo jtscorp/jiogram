@@ -1,5 +1,6 @@
 package io.jiogram.dispatcher;
 
+import io.jiogram.types.BotSubscriptionUpdated;
 import io.jiogram.types.BusinessConnection;
 import io.jiogram.types.BusinessMessagesDeleted;
 import io.jiogram.types.CallbackQuery;
@@ -11,15 +12,18 @@ import io.jiogram.types.ChosenInlineResult;
 import io.jiogram.types.InlineQuery;
 import io.jiogram.types.ManagedBotUpdated;
 import io.jiogram.types.Message;
+import io.jiogram.types.MessageGenerationStopped;
 import io.jiogram.types.MessageReactionCountUpdated;
 import io.jiogram.types.MessageReactionUpdated;
 import io.jiogram.types.PaidMediaPurchased;
 import io.jiogram.types.Poll;
 import io.jiogram.types.PollAnswer;
 import io.jiogram.types.PreCheckoutQuery;
+import io.jiogram.types.SharedWidgetQuery;
 import io.jiogram.types.ShippingQuery;
 import io.jiogram.types.Update;
 import io.jiogram.types.UpdateType;
+import io.jiogram.types.WidgetQuery;
 import org.jspecify.annotations.Nullable;
 
 import java.util.function.Function;
@@ -56,7 +60,13 @@ public enum EventType {
     CHAT_JOIN_REQUEST(UpdateType.CHAT_JOIN_REQUEST, ChatJoinRequest.class, Update::chatJoinRequest),
     CHAT_BOOST(UpdateType.CHAT_BOOST, ChatBoostUpdated.class, Update::chatBoost),
     REMOVED_CHAT_BOOST(UpdateType.REMOVED_CHAT_BOOST, ChatBoostRemoved.class, Update::removedChatBoost),
-    MANAGED_BOT(UpdateType.MANAGED_BOT, ManagedBotUpdated.class, Update::managedBot);
+    MANAGED_BOT(UpdateType.MANAGED_BOT, ManagedBotUpdated.class, Update::managedBot),
+    GUEST_MESSAGE(UpdateType.GUEST_MESSAGE, Message.class, Update::guestMessage),
+    WIDGET_QUERY(UpdateType.WIDGET_QUERY, WidgetQuery.class, Update::widgetQuery),
+    SHARED_WIDGET_QUERY(UpdateType.SHARED_WIDGET_QUERY, SharedWidgetQuery.class, Update::sharedWidgetQuery),
+    STOPPED_MESSAGE_GENERATION(UpdateType.STOPPED_MESSAGE_GENERATION, MessageGenerationStopped.class,
+        Update::stoppedMessageGeneration),
+    SUBSCRIPTION(UpdateType.SUBSCRIPTION, BotSubscriptionUpdated.class, Update::subscription);
 
     private final UpdateType updateType;
     private final Class<?> eventClass;

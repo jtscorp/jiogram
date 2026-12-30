@@ -18,8 +18,11 @@ import org.jspecify.annotations.Nullable;
  *     can use this identifier for 5 minutes to send messages until the join request is processed,
  *     assuming no other administrator contacted the user.
  * @param date Date the request was sent in Unix time
- * @param bio Bio of the user.
+ * @param bio Bio of the user
  * @param inviteLink Chat invite link that was used by the user to send the join request
+ * @param queryId Identifier of the join request query; for bots assigned to process join requests
+ *     only. If present, then the bot must call sendChatJoinRequestWebApp or directly call
+ *     answerChatJoinRequestQuery within 10 seconds.
  * @see <a href="https://core.telegram.org/bots/api#chatjoinrequest">ChatJoinRequest in the Bot API</a>
  */
 public record ChatJoinRequest(
@@ -28,34 +31,39 @@ public record ChatJoinRequest(
     @JsonProperty("user_chat_id") long userChatId,
     @JsonProperty("date") long date,
     @JsonProperty("bio") @Nullable String bio,
-    @JsonProperty("invite_link") @Nullable ChatInviteLink inviteLink
+    @JsonProperty("invite_link") @Nullable ChatInviteLink inviteLink,
+    @JsonProperty("query_id") @Nullable String queryId
 ) {
 
     public static ChatJoinRequest of(Chat chat, User from, long userChatId, long date) {
-        return new ChatJoinRequest(chat, from, userChatId, date, null, null);
+        return new ChatJoinRequest(chat, from, userChatId, date, null, null, null);
     }
 
     public ChatJoinRequest withChat(Chat chat) {
-        return new ChatJoinRequest(chat, from, userChatId, date, bio, inviteLink);
+        return new ChatJoinRequest(chat, from, userChatId, date, bio, inviteLink, queryId);
     }
 
     public ChatJoinRequest withFrom(User from) {
-        return new ChatJoinRequest(chat, from, userChatId, date, bio, inviteLink);
+        return new ChatJoinRequest(chat, from, userChatId, date, bio, inviteLink, queryId);
     }
 
     public ChatJoinRequest withUserChatId(long userChatId) {
-        return new ChatJoinRequest(chat, from, userChatId, date, bio, inviteLink);
+        return new ChatJoinRequest(chat, from, userChatId, date, bio, inviteLink, queryId);
     }
 
     public ChatJoinRequest withDate(long date) {
-        return new ChatJoinRequest(chat, from, userChatId, date, bio, inviteLink);
+        return new ChatJoinRequest(chat, from, userChatId, date, bio, inviteLink, queryId);
     }
 
     public ChatJoinRequest withBio(@Nullable String bio) {
-        return new ChatJoinRequest(chat, from, userChatId, date, bio, inviteLink);
+        return new ChatJoinRequest(chat, from, userChatId, date, bio, inviteLink, queryId);
     }
 
     public ChatJoinRequest withInviteLink(@Nullable ChatInviteLink inviteLink) {
-        return new ChatJoinRequest(chat, from, userChatId, date, bio, inviteLink);
+        return new ChatJoinRequest(chat, from, userChatId, date, bio, inviteLink, queryId);
+    }
+
+    public ChatJoinRequest withQueryId(@Nullable String queryId) {
+        return new ChatJoinRequest(chat, from, userChatId, date, bio, inviteLink, queryId);
     }
 }

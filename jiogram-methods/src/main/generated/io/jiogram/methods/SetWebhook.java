@@ -25,7 +25,7 @@ import org.jspecify.annotations.Nullable;
  * <br>If you're having any trouble setting up webhooks, please check out this amazing guide to
  * webhooks.
  *
- * @param url HTTPS URL to send updates to. Use an empty string to remove webhook integration
+ * @param url HTTPS URL to send updates to. Use an empty string to remove webhook integration.
  * @param certificate Upload your public key certificate so that the root certificate in use can be
  *     checked. See our self-signed guide for details.
  * @param ipAddress The fixed IP address which will be used to send webhook requests instead of the

@@ -5,7 +5,7 @@ import io.jiogram.types.PhotoSize;
 import org.jspecify.annotations.Nullable;
 
 /**
- * This object represents a video message (available in Telegram apps as of v.4.0).
+ * This object represents a video message.
  *
  * @param fileId Identifier for this file, which can be used to download or reuse the file
  * @param fileUniqueId Unique identifier for this file, which is supposed to be the same over time

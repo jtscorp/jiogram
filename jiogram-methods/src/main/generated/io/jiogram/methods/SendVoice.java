@@ -2,6 +2,7 @@ package io.jiogram.methods;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import io.jiogram.types.ChatId;
+import io.jiogram.types.EphemeralMessageParameters;
 import io.jiogram.types.InputFileOrString;
 import io.jiogram.types.Message;
 import io.jiogram.types.MessageEntity;
@@ -22,12 +23,15 @@ import org.jspecify.annotations.Nullable;
  *
  * @param businessConnectionId Unique identifier of the business connection on behalf of which the
  *     message will be sent
- * @param chatId Unique identifier for the target chat or username of the target channel (in the
- *     format &#64;channelusername)
+ * @param chatId Unique identifier for the target chat or username of the target bot, supergroup, or
+ *     channel in the format &#64;username; required unless the message is sent as an ephemeral
+ *     reply to a callback query
  * @param messageThreadId Unique identifier for the target message thread (topic) of a forum; for
  *     forum supergroups and private chats of bots with forum topic mode enabled only
  * @param directMessagesTopicId Identifier of the direct messages topic to which the message will be
  *     sent; required if the message is sent to a direct messages chat
+ * @param ephemeralMessageParameters A JSON-serialized object containing the parameters of the
+ *     ephemeral message to send
  * @param voice Audio file to send. Pass a file_id as String to send a file that exists on the
  *     Telegram servers (recommended), pass an HTTP URL as a String for Telegram to get a file from
  *     the Internet, or upload a new one using multipart/form-data. More information on Sending
@@ -43,7 +47,7 @@ import org.jspecify.annotations.Nullable;
  * @param protectContent Protects the contents of the sent message from forwarding and saving
  * @param allowPaidBroadcast Pass True to allow up to 1000 messages per second, ignoring
  *     broadcasting limits for a fee of 0.1 Telegram Stars per message. The relevant Stars will be
- *     withdrawn from the bot's balance
+ *     withdrawn from the bot's balance.
  * @param messageEffectId Unique identifier of the message effect to be added to the message; for
  *     private chats only
  * @param suggestedPostParameters A JSON-serialized object containing the parameters of the
@@ -52,14 +56,15 @@ import org.jspecify.annotations.Nullable;
  * @param replyParameters Description of the message to reply to
  * @param replyMarkup Additional interface options. A JSON-serialized object for an inline keyboard,
  *     custom reply keyboard, instructions to remove a reply keyboard or to force a reply from the
- *     user
+ *     user.
  * @see <a href="https://core.telegram.org/bots/api#sendvoice">sendVoice in the Bot API</a>
  */
 public record SendVoice(
     @JsonProperty("business_connection_id") @Nullable String businessConnectionId,
-    @JsonProperty("chat_id") ChatId chatId,
+    @JsonProperty("chat_id") @Nullable ChatId chatId,
     @JsonProperty("message_thread_id") @Nullable Long messageThreadId,
     @JsonProperty("direct_messages_topic_id") @Nullable Long directMessagesTopicId,
+    @JsonProperty("ephemeral_message_parameters") @Nullable EphemeralMessageParameters ephemeralMessageParameters,
     @JsonProperty("voice") InputFileOrString voice,
     @JsonProperty("caption") @Nullable String caption,
     @JsonProperty("parse_mode") @Nullable ParseMode parseMode,
@@ -84,8 +89,12 @@ public record SendVoice(
         return "Message";
     }
 
+    public static SendVoice of(InputFileOrString voice) {
+        return new SendVoice(null, null, null, null, null, voice, null, null, null, null, null, null, null, null, null, null, null);
+    }
+
     public static SendVoice of(ChatId chatId, InputFileOrString voice) {
-        return new SendVoice(null, chatId, null, null, voice, null, null, null, null, null, null, null, null, null, null, null);
+        return new SendVoice(null, chatId, null, null, null, voice, null, null, null, null, null, null, null, null, null, null, null);
     }
 
     /**
@@ -93,77 +102,81 @@ public record SendVoice(
      * messages topic when it came from one.
      */
     public static SendVoice answer(Message message, InputFileOrString voice) {
-        return new SendVoice(ReplyTarget.businessConnectionId(message), ReplyTarget.chatId(message), ReplyTarget.messageThreadId(message), ReplyTarget.directMessagesTopicId(message), voice, null, null, null, null, null, null, null, null, null, null, null);
+        return new SendVoice(ReplyTarget.businessConnectionId(message), ReplyTarget.chatId(message), ReplyTarget.messageThreadId(message), ReplyTarget.directMessagesTopicId(message), null, voice, null, null, null, null, null, null, null, null, null, null, null);
     }
 
     /**
      * Like {@code answer}, as a reply to {@code message}.
      */
     public static SendVoice reply(Message message, InputFileOrString voice) {
-        return new SendVoice(ReplyTarget.businessConnectionId(message), ReplyTarget.chatId(message), ReplyTarget.messageThreadId(message), ReplyTarget.directMessagesTopicId(message), voice, null, null, null, null, null, null, null, null, null, ReplyTarget.replyTo(message), null);
+        return new SendVoice(ReplyTarget.businessConnectionId(message), ReplyTarget.chatId(message), ReplyTarget.messageThreadId(message), ReplyTarget.directMessagesTopicId(message), null, voice, null, null, null, null, null, null, null, null, null, ReplyTarget.replyTo(message), null);
     }
 
     public SendVoice withBusinessConnectionId(@Nullable String businessConnectionId) {
-        return new SendVoice(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, voice, caption, parseMode, captionEntities, duration, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
+        return new SendVoice(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, ephemeralMessageParameters, voice, caption, parseMode, captionEntities, duration, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
     }
 
-    public SendVoice withChatId(ChatId chatId) {
-        return new SendVoice(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, voice, caption, parseMode, captionEntities, duration, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
+    public SendVoice withChatId(@Nullable ChatId chatId) {
+        return new SendVoice(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, ephemeralMessageParameters, voice, caption, parseMode, captionEntities, duration, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
     }
 
     public SendVoice withMessageThreadId(@Nullable Long messageThreadId) {
-        return new SendVoice(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, voice, caption, parseMode, captionEntities, duration, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
+        return new SendVoice(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, ephemeralMessageParameters, voice, caption, parseMode, captionEntities, duration, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
     }
 
     public SendVoice withDirectMessagesTopicId(@Nullable Long directMessagesTopicId) {
-        return new SendVoice(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, voice, caption, parseMode, captionEntities, duration, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
+        return new SendVoice(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, ephemeralMessageParameters, voice, caption, parseMode, captionEntities, duration, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
+    }
+
+    public SendVoice withEphemeralMessageParameters(@Nullable EphemeralMessageParameters ephemeralMessageParameters) {
+        return new SendVoice(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, ephemeralMessageParameters, voice, caption, parseMode, captionEntities, duration, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
     }
 
     public SendVoice withVoice(InputFileOrString voice) {
-        return new SendVoice(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, voice, caption, parseMode, captionEntities, duration, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
+        return new SendVoice(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, ephemeralMessageParameters, voice, caption, parseMode, captionEntities, duration, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
     }
 
     public SendVoice withCaption(@Nullable String caption) {
-        return new SendVoice(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, voice, caption, parseMode, captionEntities, duration, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
+        return new SendVoice(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, ephemeralMessageParameters, voice, caption, parseMode, captionEntities, duration, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
     }
 
     public SendVoice withParseMode(@Nullable ParseMode parseMode) {
-        return new SendVoice(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, voice, caption, parseMode, captionEntities, duration, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
+        return new SendVoice(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, ephemeralMessageParameters, voice, caption, parseMode, captionEntities, duration, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
     }
 
     public SendVoice withCaptionEntities(@Nullable List<MessageEntity> captionEntities) {
-        return new SendVoice(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, voice, caption, parseMode, captionEntities, duration, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
+        return new SendVoice(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, ephemeralMessageParameters, voice, caption, parseMode, captionEntities, duration, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
     }
 
     public SendVoice withDuration(@Nullable Long duration) {
-        return new SendVoice(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, voice, caption, parseMode, captionEntities, duration, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
+        return new SendVoice(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, ephemeralMessageParameters, voice, caption, parseMode, captionEntities, duration, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
     }
 
     public SendVoice withDisableNotification(@Nullable Boolean disableNotification) {
-        return new SendVoice(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, voice, caption, parseMode, captionEntities, duration, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
+        return new SendVoice(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, ephemeralMessageParameters, voice, caption, parseMode, captionEntities, duration, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
     }
 
     public SendVoice withProtectContent(@Nullable Boolean protectContent) {
-        return new SendVoice(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, voice, caption, parseMode, captionEntities, duration, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
+        return new SendVoice(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, ephemeralMessageParameters, voice, caption, parseMode, captionEntities, duration, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
     }
 
     public SendVoice withAllowPaidBroadcast(@Nullable Boolean allowPaidBroadcast) {
-        return new SendVoice(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, voice, caption, parseMode, captionEntities, duration, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
+        return new SendVoice(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, ephemeralMessageParameters, voice, caption, parseMode, captionEntities, duration, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
     }
 
     public SendVoice withMessageEffectId(@Nullable String messageEffectId) {
-        return new SendVoice(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, voice, caption, parseMode, captionEntities, duration, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
+        return new SendVoice(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, ephemeralMessageParameters, voice, caption, parseMode, captionEntities, duration, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
     }
 
     public SendVoice withSuggestedPostParameters(@Nullable SuggestedPostParameters suggestedPostParameters) {
-        return new SendVoice(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, voice, caption, parseMode, captionEntities, duration, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
+        return new SendVoice(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, ephemeralMessageParameters, voice, caption, parseMode, captionEntities, duration, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
     }
 
     public SendVoice withReplyParameters(@Nullable ReplyParameters replyParameters) {
-        return new SendVoice(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, voice, caption, parseMode, captionEntities, duration, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
+        return new SendVoice(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, ephemeralMessageParameters, voice, caption, parseMode, captionEntities, duration, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
     }
 
     public SendVoice withReplyMarkup(@Nullable ReplyMarkup replyMarkup) {
-        return new SendVoice(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, voice, caption, parseMode, captionEntities, duration, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
+        return new SendVoice(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, ephemeralMessageParameters, voice, caption, parseMode, captionEntities, duration, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
     }
 }

@@ -23,14 +23,14 @@ import org.jspecify.annotations.Nullable;
  * @param gifDuration Duration of the GIF in seconds
  * @param thumbnailUrl URL of the static (JPEG or GIF) or animated (MPEG4) thumbnail for the result
  * @param thumbnailMimeType MIME type of the thumbnail, must be one of 'image/jpeg', 'image/gif', or
- *     'video/mp4'. Defaults to 'image/jpeg'
+ *     'video/mp4'. Defaults to 'image/jpeg'.
  * @param title Title for the result
  * @param caption Caption of the GIF file to be sent, 0-1024 characters after entities parsing
  * @param parseMode Mode for parsing entities in the caption. See formatting options for more
  *     details.
  * @param captionEntities List of special entities that appear in the caption, which can be
  *     specified instead of parse_mode
- * @param showCaptionAboveMedia Pass True, if the caption must be shown above the message media
+ * @param showCaptionAboveMedia Pass True if the caption must be shown above the message media
  * @param replyMarkup Inline keyboard attached to the message
  * @param inputMessageContent Content of the message to be sent instead of the GIF animation
  * @see <a href="https://core.telegram.org/bots/api#inlinequeryresultgif">InlineQueryResultGif in the Bot API</a>

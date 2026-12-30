@@ -1,12 +1,12 @@
 package io.jiogram.types;
 
-import com.fasterxml.jackson.core.JsonGenerator;
-import com.fasterxml.jackson.databind.JsonMappingException;
-import com.fasterxml.jackson.databind.JsonSerializer;
-import com.fasterxml.jackson.databind.SerializerProvider;
-import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import tools.jackson.core.JacksonException;
+import tools.jackson.core.JsonGenerator;
+import tools.jackson.databind.DatabindException;
+import tools.jackson.databind.SerializationContext;
+import tools.jackson.databind.ValueSerializer;
+import tools.jackson.databind.annotation.JsonSerialize;
 
-import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.Collections;
@@ -92,11 +92,11 @@ public sealed interface InputFile permits InputFile.FromPath, InputFile.FromByte
     /**
      * Writes {@code attach://<name>} and registers the file with the request's {@link Attachments}.
      */
-    final class Serializer extends JsonSerializer<InputFile> {
+    final class Serializer extends ValueSerializer<InputFile> {
         @Override
-        public void serialize(InputFile value, JsonGenerator gen, SerializerProvider serializers) throws IOException {
-            if (!(serializers.getAttribute(Attachments.ATTRIBUTE) instanceof Attachments attachments)) {
-                throw JsonMappingException.from(serializers,
+        public void serialize(InputFile value, JsonGenerator gen, SerializationContext ctxt) throws JacksonException {
+            if (!(ctxt.getAttribute(Attachments.ATTRIBUTE) instanceof Attachments attachments)) {
+                throw DatabindException.from(ctxt,
                     "InputFile can only be serialized by a TelegramSession that sends multipart requests");
             }
             gen.writeString("attach://" + attachments.add(value));

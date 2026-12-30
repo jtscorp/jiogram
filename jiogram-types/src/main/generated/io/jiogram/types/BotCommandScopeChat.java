@@ -8,9 +8,8 @@ import io.jiogram.types.ChatId;
  * Represents the scope of bot commands, covering a specific chat.
  *
  * @param type Scope type, must be chat
- * @param chatId Unique identifier for the target chat or username of the target supergroup (in the
- *     format &#64;supergroupusername). Channel direct messages chats and channel chats aren't
- *     supported.
+ * @param chatId Unique identifier for the target chat or username of the target supergroup in the
+ *     format &#64;username. Channel direct messages chats and channel chats aren't supported.
  * @see <a href="https://core.telegram.org/bots/api#botcommandscopechat">BotCommandScopeChat in the Bot API</a>
  */
 public record BotCommandScopeChat(

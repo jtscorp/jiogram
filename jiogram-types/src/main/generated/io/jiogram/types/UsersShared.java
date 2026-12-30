@@ -9,7 +9,7 @@ import java.util.List;
  * a KeyboardButtonRequestUsers button.
  *
  * @param requestId Identifier of the request
- * @param users Information about users shared with the bot.
+ * @param users Information about users shared with the bot
  * @see <a href="https://core.telegram.org/bots/api#usersshared">UsersShared in the Bot API</a>
  */
 public record UsersShared(

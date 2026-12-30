@@ -9,8 +9,8 @@ import io.jiogram.types.TelegramMethod;
  * be an administrator in the chat for this to work and must have the can_manage_topics
  * administrator rights. Returns True on success.
  *
- * @param chatId Unique identifier for the target chat or username of the target supergroup (in the
- *     format &#64;supergroupusername)
+ * @param chatId Unique identifier for the target chat or username of the target supergroup in the
+ *     format &#64;username
  * @param name New topic name, 1-128 characters
  * @see <a href="https://core.telegram.org/bots/api#editgeneralforumtopic">editGeneralForumTopic in the Bot API</a>
  */

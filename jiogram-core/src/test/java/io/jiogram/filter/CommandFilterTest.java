@@ -5,6 +5,7 @@ import io.jiogram.dispatcher.UpdateContext;
 import io.jiogram.methods.GetMe;
 import io.jiogram.session.TelegramSession;
 import io.jiogram.session.WebClientTelegramSession;
+import io.jiogram.types.BotFullInfo;
 import io.jiogram.types.Chat;
 import io.jiogram.types.ChatType;
 import io.jiogram.types.Message;
@@ -79,33 +80,19 @@ class CommandFilterTest {
     }
 
     private FilterResult apply(String text, UpdateContext context) {
-        var chat = new Chat(1L, ChatType.GROUP, null, null, null, null, null, null);
-        var message = new Message(
-                1L, null, null, null, null, null, null, null,
-                0L, null, chat, null, null, null, null, null,
-                null, null, null, null, null, null, null, null,
-                null, null, null, null,
-                text,
-                null, null, null, null, null, null, null, null,
-                null, null, null, null, null, null, null, null,
-                null, null, null, null, null, null, null, null,
-                null, null, null, null, null, null, null, null,
-                null, null, null, null, null, null, null, null,
-                null, null, null, null, null, null, null, null,
-                null, null, null, null, null, null, null, null,
-                null, null, null, null, null, null, null, null,
-                null, null, null, null, null, null, null, null,
-                null, null, null, null, null, null, null, null, null
-        );
+        var chat = Chat.of(1L, ChatType.GROUP);
+        var message = Message.of(1L, 0L, chat).withText(text);
         return start.apply(message, context).block();
     }
 
     private Bot botNamed(String username) {
-        User me = new User(123L, true, "Bot", null, username, null, null, null, null, null, null, null, null, null, null, null);
+        BotFullInfo me = BotFullInfo.of(
+                123L, true, "Bot", false, false, false, false, false, false, false, false, false, false, false, false)
+            .withUsername(username);
         return new Bot("123:abc", session(Mono.just(me)));
     }
 
-    private TelegramSession session(Mono<User> getMeResult) {
+    private TelegramSession session(Mono<BotFullInfo> getMeResult) {
         return new TelegramSession() {
             @Override
             @SuppressWarnings("unchecked")

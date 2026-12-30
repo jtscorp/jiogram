@@ -10,7 +10,7 @@ import io.jiogram.types.ReactionTypeType;
  * @param emoji Reaction emoji. Currently, it can be one of "", "", "", "", "", "", "", "", "", "",
  *     "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "",
  *     "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "",
- *     "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""
+ *     "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "".
  * @see <a href="https://core.telegram.org/bots/api#reactiontypeemoji">ReactionTypeEmoji in the Bot API</a>
  */
 public record ReactionTypeEmoji(

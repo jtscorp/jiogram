@@ -1,6 +1,5 @@
 package io.jiogram.autoconfigure;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
 import io.jiogram.annotation.OnMessage;
 import io.jiogram.annotation.TelegramController;
 import io.jiogram.bot.Bot;
@@ -36,6 +35,7 @@ import org.springframework.web.reactive.function.client.WebClient;
 import reactor.core.publisher.Mono;
 import reactor.netty.DisposableServer;
 import reactor.netty.http.server.HttpServer;
+import tools.jackson.databind.json.JsonMapper;
 
 import java.time.Duration;
 import java.util.List;
@@ -275,7 +275,7 @@ class JiogramAutoConfigurationTest {
             runner = runner.withPropertyValues("telegram.handlers.virtual-threads=" + property);
         }
         runner.run(context -> {
-            Update update = new ObjectMapper().readValue("""
+            Update update = JsonMapper.builder().build().readValue("""
                 {"update_id": 1, "message": {"message_id": 1, "date": 1, "chat": {"id": 5, "type": "private"}, "text": "hi"}}
                 """, Update.class);
             context.getBean(Dispatcher.class).feedUpdate(context.getBean(Bot.class), update).block();

@@ -1,16 +1,15 @@
 package io.jiogram.types;
 
-import com.fasterxml.jackson.core.JsonGenerator;
-import com.fasterxml.jackson.core.JsonParser;
-import com.fasterxml.jackson.core.JsonToken;
-import com.fasterxml.jackson.databind.DeserializationContext;
-import com.fasterxml.jackson.databind.JsonDeserializer;
-import com.fasterxml.jackson.databind.JsonSerializer;
-import com.fasterxml.jackson.databind.SerializerProvider;
-import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
-import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-
-import java.io.IOException;
+import tools.jackson.core.JacksonException;
+import tools.jackson.core.JsonGenerator;
+import tools.jackson.core.JsonParser;
+import tools.jackson.core.JsonToken;
+import tools.jackson.databind.DeserializationContext;
+import tools.jackson.databind.SerializationContext;
+import tools.jackson.databind.ValueDeserializer;
+import tools.jackson.databind.ValueSerializer;
+import tools.jackson.databind.annotation.JsonDeserialize;
+import tools.jackson.databind.annotation.JsonSerialize;
 
 /**
  * Represents a parameter that can be either an {@link InputFile} or a String
@@ -31,27 +30,27 @@ public sealed interface InputFileOrString permits InputFileOrString.OfInputFile,
     record OfInputFile(InputFile file) implements InputFileOrString {}
     record OfString(String value) implements InputFileOrString {}
 
-    final class Serializer extends JsonSerializer<InputFileOrString> {
+    final class Serializer extends ValueSerializer<InputFileOrString> {
         @Override
-        public void serialize(InputFileOrString value, JsonGenerator gen, SerializerProvider serializers) throws IOException {
+        public void serialize(InputFileOrString value, JsonGenerator gen, SerializationContext ctxt) throws JacksonException {
             switch (value) {
-                // Through the provider (not gen.writeObject) so InputFile.Serializer
+                // Through the context (not gen.writePOJO) so InputFile.Serializer
                 // sees the session's InputFile.Attachments attribute.
-                case OfInputFile(InputFile file) -> serializers.defaultSerializeValue(file, gen);
+                case OfInputFile(InputFile file) -> ctxt.writeValue(gen, file);
                 case OfString(String stringValue) -> gen.writeString(stringValue);
             }
         }
     }
 
-    final class Deserializer extends JsonDeserializer<InputFileOrString> {
+    final class Deserializer extends ValueDeserializer<InputFileOrString> {
         @Override
-        public InputFileOrString deserialize(JsonParser p, DeserializationContext ctxt) throws IOException {
+        public InputFileOrString deserialize(JsonParser p, DeserializationContext ctxt) throws JacksonException {
             // Telegram only ever sends file_id / URL strings; an upload never comes back.
             if (p.currentToken() != JsonToken.VALUE_STRING) {
                 return ctxt.reportInputMismatch(InputFileOrString.class,
                     "Expected a file_id or URL string, got %s", p.currentToken());
             }
-            return new OfString(p.getText());
+            return new OfString(p.getString());
         }
     }
 }

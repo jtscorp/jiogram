@@ -9,6 +9,7 @@ import io.jiogram.fsm.StorageKey;
 import io.jiogram.fsm.storage.StateStorage;
 import io.jiogram.middleware.Middleware;
 import io.jiogram.middleware.MiddlewareChain;
+import io.jiogram.types.BotSubscriptionUpdated;
 import io.jiogram.types.BusinessConnection;
 import io.jiogram.types.BusinessMessagesDeleted;
 import io.jiogram.types.CallbackQuery;
@@ -21,13 +22,16 @@ import io.jiogram.types.InaccessibleMessage;
 import io.jiogram.types.InlineQuery;
 import io.jiogram.types.ManagedBotUpdated;
 import io.jiogram.types.Message;
+import io.jiogram.types.MessageGenerationStopped;
 import io.jiogram.types.MessageReactionCountUpdated;
 import io.jiogram.types.MessageReactionUpdated;
 import io.jiogram.types.PaidMediaPurchased;
 import io.jiogram.types.PollAnswer;
 import io.jiogram.types.PreCheckoutQuery;
+import io.jiogram.types.SharedWidgetQuery;
 import io.jiogram.types.ShippingQuery;
 import io.jiogram.types.Update;
+import io.jiogram.types.WidgetQuery;
 import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -137,7 +141,7 @@ public class FSMMiddleware implements Middleware {
         // Exhaustive on purpose: a new event type must decide its scope here.
         return switch (type) {
             case MESSAGE, EDITED_MESSAGE, CHANNEL_POST, EDITED_CHANNEL_POST, BUSINESS_MESSAGE,
-                 EDITED_BUSINESS_MESSAGE -> {
+                 EDITED_BUSINESS_MESSAGE, GUEST_MESSAGE -> {
                 Message message = (Message) event;
                 yield messageScope(message, message.from() != null ? message.from().id() : null);
             }
@@ -155,6 +159,16 @@ public class FSMMiddleware implements Middleware {
             case PRE_CHECKOUT_QUERY -> userScope(((PreCheckoutQuery) event).from().id());
             case PURCHASED_PAID_MEDIA -> userScope(((PaidMediaPurchased) event).from().id());
             case MANAGED_BOT -> userScope(((ManagedBotUpdated) event).user().id());
+            case SHARED_WIDGET_QUERY -> userScope(((SharedWidgetQuery) event).from().id());
+            case SUBSCRIPTION -> userScope(((BotSubscriptionUpdated) event).user().id());
+            case WIDGET_QUERY -> {
+                WidgetQuery query = (WidgetQuery) event;
+                yield new Scope(query.chat() != null ? query.chat().id() : null, query.from().id(), null, null);
+            }
+            case STOPPED_MESSAGE_GENERATION -> {
+                MessageGenerationStopped stopped = (MessageGenerationStopped) event;
+                yield new Scope(stopped.chat().id(), null, stopped.messageThreadId(), null);
+            }
             case MY_CHAT_MEMBER, CHAT_MEMBER -> {
                 ChatMemberUpdated updated = (ChatMemberUpdated) event;
                 yield new Scope(updated.chat().id(), updated.from().id(), null, null);

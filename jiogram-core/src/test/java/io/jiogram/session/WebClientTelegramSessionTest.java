@@ -1,11 +1,11 @@
 package io.jiogram.session;
 
-import com.fasterxml.jackson.databind.JsonMappingException;
 import io.jiogram.methods.EditMessageText;
 import io.jiogram.methods.GetMe;
 import io.jiogram.methods.GetUpdates;
 import io.jiogram.methods.SendMediaGroup;
 import io.jiogram.methods.SendPhoto;
+import io.jiogram.types.BotFullInfo;
 import io.jiogram.types.ChatId;
 import io.jiogram.types.InputFile;
 import io.jiogram.types.InputFileOrString;
@@ -28,6 +28,7 @@ import reactor.core.publisher.Mono;
 import reactor.netty.DisposableServer;
 import reactor.netty.http.server.HttpServer;
 import reactor.test.StepVerifier;
+import tools.jackson.databind.DatabindException;
 
 import java.io.PrintWriter;
 import java.io.StringWriter;
@@ -75,7 +76,7 @@ class WebClientTelegramSessionTest {
         WebClientTelegramSession session = sessionRespondingWith("""
                 {"id": 123, "is_bot": true, "first_name": "Bot"}""");
 
-        User me = session.makeRequest(TOKEN, new GetMe()).block(Duration.ofSeconds(10));
+        BotFullInfo me = session.makeRequest(TOKEN, new GetMe()).block(Duration.ofSeconds(10));
 
         assertEquals(123L, me.id());
         assertTrue(contentType.get().startsWith("application/json"), contentType.get());
@@ -121,7 +122,7 @@ class WebClientTelegramSessionTest {
     void messageOrTrueMethod_onInlineMessage_completesEmpty() {
         WebClientTelegramSession session = sessionRespondingWith("true");
 
-        StepVerifier.create(session.makeRequest(TOKEN, EditMessageText.of("edited")))
+        StepVerifier.create(session.makeRequest(TOKEN, EditMessageText.of().withText("edited")))
                 .expectComplete()
                 .verify(Duration.ofSeconds(10));
     }
@@ -130,7 +131,7 @@ class WebClientTelegramSessionTest {
     void messageOrTrueMethod_onRegularMessage_returnsTheMessage() {
         WebClientTelegramSession session = sessionRespondingWith(MESSAGE_JSON);
 
-        Message edited = session.makeRequest(TOKEN, EditMessageText.of("edited")).block(Duration.ofSeconds(10));
+        Message edited = session.makeRequest(TOKEN, EditMessageText.of().withText("edited")).block(Duration.ofSeconds(10));
 
         assertEquals(1L, edited.messageId());
     }
@@ -222,7 +223,7 @@ class WebClientTelegramSessionTest {
     void inputFile_cannotBeSerializedOutsideASession() {
         var upload = SendPhoto.of(ChatId.of(42), InputFileOrString.of(InputFile.fromBytes("a.jpg", new byte[1])));
 
-        assertThrows(JsonMappingException.class,
+        assertThrows(DatabindException.class,
                 () -> WebClientTelegramSession.defaultObjectMapper().writeValueAsString(upload));
     }
 

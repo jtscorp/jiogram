@@ -1,12 +1,12 @@
 package io.jiogram.types;
 
-import com.fasterxml.jackson.core.JsonGenerator;
-import com.fasterxml.jackson.databind.JsonSerializer;
-import com.fasterxml.jackson.databind.SerializerProvider;
-import com.fasterxml.jackson.databind.jsontype.TypeSerializer;
 import org.jspecify.annotations.Nullable;
+import tools.jackson.core.JacksonException;
+import tools.jackson.core.JsonGenerator;
+import tools.jackson.databind.SerializationContext;
+import tools.jackson.databind.ValueSerializer;
+import tools.jackson.databind.jsontype.TypeSerializer;
 
-import java.io.IOException;
 import java.util.Map;
 
 /**
@@ -36,23 +36,23 @@ public interface UnknownVariant {
      * Writes the variant back in its original JSON shape. The union's type id is
      * ignored: the raw discriminator value is written instead.
      */
-    final class Serializer extends JsonSerializer<UnknownVariant> {
+    final class Serializer extends ValueSerializer<UnknownVariant> {
         @Override
-        public void serialize(UnknownVariant value, JsonGenerator gen, SerializerProvider serializers) throws IOException {
+        public void serialize(UnknownVariant value, JsonGenerator gen, SerializationContext ctxt) throws JacksonException {
             gen.writeStartObject();
             if (value.discriminatorValue() != null) {
-                gen.writeStringField(value.discriminatorName(), value.discriminatorValue());
+                gen.writeStringProperty(value.discriminatorName(), value.discriminatorValue());
             }
             for (Map.Entry<String, Object> entry : value.data().entrySet()) {
-                serializers.defaultSerializeField(entry.getKey(), entry.getValue(), gen);
+                ctxt.defaultSerializeProperty(entry.getKey(), entry.getValue(), gen);
             }
             gen.writeEndObject();
         }
 
         @Override
-        public void serializeWithType(UnknownVariant value, JsonGenerator gen, SerializerProvider serializers,
-                                      TypeSerializer typeSer) throws IOException {
-            serialize(value, gen, serializers);
+        public void serializeWithType(UnknownVariant value, JsonGenerator gen, SerializationContext ctxt,
+                                      TypeSerializer typeSer) throws JacksonException {
+            serialize(value, gen, ctxt);
         }
     }
 }
