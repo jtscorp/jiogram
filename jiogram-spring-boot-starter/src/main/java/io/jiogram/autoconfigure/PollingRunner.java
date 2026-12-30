@@ -4,6 +4,7 @@ import io.jiogram.bot.Bot;
 import io.jiogram.dispatcher.Dispatcher;
 import io.jiogram.dispatcher.EventType;
 import io.jiogram.methods.GetUpdates;
+import io.jiogram.types.BotSubscriptionUpdated;
 import io.jiogram.types.BusinessConnection;
 import io.jiogram.types.BusinessMessagesDeleted;
 import io.jiogram.types.CallbackQuery;
@@ -16,14 +17,17 @@ import io.jiogram.types.InaccessibleMessage;
 import io.jiogram.types.InlineQuery;
 import io.jiogram.types.ManagedBotUpdated;
 import io.jiogram.types.Message;
+import io.jiogram.types.MessageGenerationStopped;
 import io.jiogram.types.MessageReactionCountUpdated;
 import io.jiogram.types.MessageReactionUpdated;
 import io.jiogram.types.PaidMediaPurchased;
 import io.jiogram.types.PollAnswer;
 import io.jiogram.types.PreCheckoutQuery;
+import io.jiogram.types.SharedWidgetQuery;
 import io.jiogram.types.ShippingQuery;
 import io.jiogram.types.Update;
 import io.jiogram.types.UpdateType;
+import io.jiogram.types.WidgetQuery;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.context.SmartLifecycle;
@@ -201,7 +205,7 @@ public class PollingRunner implements SmartLifecycle {
         // Exhaustive on purpose: a new event type must decide its ordering here.
         Long key = switch (type) {
             case MESSAGE, EDITED_MESSAGE, CHANNEL_POST, EDITED_CHANNEL_POST, BUSINESS_MESSAGE,
-                 EDITED_BUSINESS_MESSAGE -> ((Message) event).chat().id();
+                 EDITED_BUSINESS_MESSAGE, GUEST_MESSAGE -> ((Message) event).chat().id();
             case CALLBACK_QUERY -> {
                 CallbackQuery query = (CallbackQuery) event;
                 yield switch (query.message()) {
@@ -224,6 +228,13 @@ public class PollingRunner implements SmartLifecycle {
             case PURCHASED_PAID_MEDIA -> ((PaidMediaPurchased) event).from().id();
             case BUSINESS_CONNECTION -> ((BusinessConnection) event).user().id();
             case MANAGED_BOT -> ((ManagedBotUpdated) event).user().id();
+            case WIDGET_QUERY -> {
+                WidgetQuery query = (WidgetQuery) event;
+                yield query.chat() != null ? query.chat().id() : query.from().id();
+            }
+            case SHARED_WIDGET_QUERY -> ((SharedWidgetQuery) event).from().id();
+            case STOPPED_MESSAGE_GENERATION -> ((MessageGenerationStopped) event).chat().id();
+            case SUBSCRIPTION -> ((BotSubscriptionUpdated) event).user().id();
             case POLL_ANSWER -> {
                 PollAnswer answer = (PollAnswer) event;
                 // Not one nested ?: : mixing long and null there unboxes the null.

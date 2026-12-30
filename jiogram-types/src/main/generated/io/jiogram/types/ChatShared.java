@@ -15,8 +15,8 @@ import org.jspecify.annotations.Nullable;
  *     has at most 52 significant bits, so a 64-bit integer or double-precision float type are safe
  *     for storing this identifier. The bot may not have access to the chat and could be unable to
  *     use this identifier, unless the chat is already known to the bot by some other means.
- * @param title Title of the chat, if the title was requested by the bot.
- * @param username Username of the chat, if the username was requested by the bot and available.
+ * @param title Title of the chat, if the title was requested by the bot
+ * @param username Username of the chat, if the username was requested by the bot and available
  * @param photo Available sizes of the chat photo, if the photo was requested by the bot
  * @see <a href="https://core.telegram.org/bots/api#chatshared">ChatShared in the Bot API</a>
  */

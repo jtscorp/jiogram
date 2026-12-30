@@ -11,8 +11,8 @@ import io.jiogram.types.TelegramMethod;
  * 'can_edit_messages' right to unpin all pinned messages in groups and channels respectively.
  * Returns True on success.
  *
- * @param chatId Unique identifier for the target chat or username of the target channel (in the
- *     format &#64;channelusername)
+ * @param chatId Unique identifier for the target chat or username of the target channel in the
+ *     format &#64;username
  * @see <a href="https://core.telegram.org/bots/api#unpinallchatmessages">unpinAllChatMessages in the Bot API</a>
  */
 public record UnpinAllChatMessages(

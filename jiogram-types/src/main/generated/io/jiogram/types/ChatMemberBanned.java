@@ -11,7 +11,7 @@ import io.jiogram.types.User;
  * @param status The member's status in the chat, always 'kicked'
  * @param user Information about the user
  * @param untilDate Date when restrictions will be lifted for this user; Unix time. If 0, then the
- *     user is banned forever
+ *     user is banned forever.
  * @see <a href="https://core.telegram.org/bots/api#chatmemberbanned">ChatMemberBanned in the Bot API</a>
  */
 public record ChatMemberBanned(

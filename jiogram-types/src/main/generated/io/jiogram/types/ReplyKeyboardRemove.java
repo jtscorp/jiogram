@@ -8,7 +8,7 @@ import org.jspecify.annotations.Nullable;
  * keyboard and display the default letter-keyboard. By default, custom keyboards are displayed
  * until a new keyboard is sent by a bot. An exception is made for one-time keyboards that are
  * hidden immediately after the user presses a button (see ReplyKeyboardMarkup). Not supported in
- * channels and for messages sent on behalf of a Telegram Business account.
+ * channels and for messages sent on behalf of a business account.
  *
  * @param removeKeyboard Requests clients to remove the custom keyboard (user will not be able to
  *     summon this keyboard; if you want to hide the keyboard from sight but keep it accessible, use

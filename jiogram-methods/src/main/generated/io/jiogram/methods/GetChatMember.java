@@ -11,7 +11,7 @@ import io.jiogram.types.TelegramMethod;
  * success.
  *
  * @param chatId Unique identifier for the target chat or username of the target supergroup or
- *     channel (in the format &#64;channelusername)
+ *     channel in the format &#64;username
  * @param userId Unique identifier of the target user
  * @see <a href="https://core.telegram.org/bots/api#getchatmember">getChatMember in the Bot API</a>
  */

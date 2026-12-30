@@ -1,6 +1,7 @@
 package io.jiogram.methods;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
+import io.jiogram.types.ChatId;
 import io.jiogram.types.InlineKeyboardMarkup;
 import io.jiogram.types.Message;
 import io.jiogram.types.ReplyParameters;
@@ -12,8 +13,8 @@ import org.jspecify.annotations.Nullable;
  *
  * @param businessConnectionId Unique identifier of the business connection on behalf of which the
  *     message will be sent
- * @param chatId Unique identifier for the target chat. Games can't be sent to channel direct
- *     messages chats and channel chats.
+ * @param chatId Unique identifier for the target chat or username of the target bot in the format
+ *     &#64;username. Games can't be sent to channel direct messages chats and channel chats.
  * @param messageThreadId Unique identifier for the target message thread (topic) of a forum; for
  *     forum supergroups and private chats of bots with forum topic mode enabled only
  * @param gameShortName Short name of the game, serves as the unique identifier for the game. Set up
@@ -23,7 +24,7 @@ import org.jspecify.annotations.Nullable;
  * @param protectContent Protects the contents of the sent message from forwarding and saving
  * @param allowPaidBroadcast Pass True to allow up to 1000 messages per second, ignoring
  *     broadcasting limits for a fee of 0.1 Telegram Stars per message. The relevant Stars will be
- *     withdrawn from the bot's balance
+ *     withdrawn from the bot's balance.
  * @param messageEffectId Unique identifier of the message effect to be added to the message; for
  *     private chats only
  * @param replyParameters Description of the message to reply to
@@ -33,7 +34,7 @@ import org.jspecify.annotations.Nullable;
  */
 public record SendGame(
     @JsonProperty("business_connection_id") @Nullable String businessConnectionId,
-    @JsonProperty("chat_id") long chatId,
+    @JsonProperty("chat_id") ChatId chatId,
     @JsonProperty("message_thread_id") @Nullable Long messageThreadId,
     @JsonProperty("game_short_name") String gameShortName,
     @JsonProperty("disable_notification") @Nullable Boolean disableNotification,
@@ -54,7 +55,7 @@ public record SendGame(
         return "Message";
     }
 
-    public static SendGame of(long chatId, String gameShortName) {
+    public static SendGame of(ChatId chatId, String gameShortName) {
         return new SendGame(null, chatId, null, gameShortName, null, null, null, null, null, null);
     }
 
@@ -63,21 +64,21 @@ public record SendGame(
      * messages topic when it came from one.
      */
     public static SendGame answer(Message message, String gameShortName) {
-        return new SendGame(ReplyTarget.businessConnectionId(message), message.chat().id(), ReplyTarget.messageThreadId(message), gameShortName, null, null, null, null, null, null);
+        return new SendGame(ReplyTarget.businessConnectionId(message), ReplyTarget.chatId(message), ReplyTarget.messageThreadId(message), gameShortName, null, null, null, null, null, null);
     }
 
     /**
      * Like {@code answer}, as a reply to {@code message}.
      */
     public static SendGame reply(Message message, String gameShortName) {
-        return new SendGame(ReplyTarget.businessConnectionId(message), message.chat().id(), ReplyTarget.messageThreadId(message), gameShortName, null, null, null, null, ReplyTarget.replyTo(message), null);
+        return new SendGame(ReplyTarget.businessConnectionId(message), ReplyTarget.chatId(message), ReplyTarget.messageThreadId(message), gameShortName, null, null, null, null, ReplyTarget.replyTo(message), null);
     }
 
     public SendGame withBusinessConnectionId(@Nullable String businessConnectionId) {
         return new SendGame(businessConnectionId, chatId, messageThreadId, gameShortName, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, replyParameters, replyMarkup);
     }
 
-    public SendGame withChatId(long chatId) {
+    public SendGame withChatId(ChatId chatId) {
         return new SendGame(businessConnectionId, chatId, messageThreadId, gameShortName, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, replyParameters, replyMarkup);
     }
 

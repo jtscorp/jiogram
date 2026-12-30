@@ -14,7 +14,7 @@ import org.jspecify.annotations.Nullable;
  * only_if_banned. Returns True on success.
  *
  * @param chatId Unique identifier for the target group or username of the target supergroup or
- *     channel (in the format &#64;channelusername)
+ *     channel in the format &#64;username
  * @param userId Unique identifier of the target user
  * @param onlyIfBanned Do nothing if the user is not banned
  * @see <a href="https://core.telegram.org/bots/api#unbanchatmember">unbanChatMember in the Bot API</a>

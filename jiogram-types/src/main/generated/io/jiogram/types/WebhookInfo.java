@@ -22,7 +22,7 @@ import org.jspecify.annotations.Nullable;
  * @param maxConnections The maximum allowed number of simultaneous HTTPS connections to the webhook
  *     for update delivery
  * @param allowedUpdates A list of update types the bot is subscribed to. Defaults to all update
- *     types except chat_member
+ *     types except chat_member, message_reaction, and message_reaction_count.
  * @see <a href="https://core.telegram.org/bots/api#webhookinfo">WebhookInfo in the Bot API</a>
  */
 public record WebhookInfo(

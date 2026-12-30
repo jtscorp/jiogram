@@ -12,7 +12,7 @@ import org.jspecify.annotations.Nullable;
  * <br>No more than 50 results per query are allowed.
  *
  * @param inlineQueryId Unique identifier for the answered query
- * @param results A JSON-serialized array of results for the inline query
+ * @param results A JSON-serialized Array of results for the inline query
  * @param cacheTime The maximum amount of time in seconds that the result of the inline query may be
  *     cached on the server. Defaults to 300.
  * @param isPersonal Pass True if results may be cached on the server side only for the user that

@@ -24,7 +24,7 @@ import org.jspecify.annotations.Nullable;
  *     details.
  * @param captionEntities List of special entities that appear in the caption, which can be
  *     specified instead of parse_mode
- * @param showCaptionAboveMedia Pass True, if the caption must be shown above the message media
+ * @param showCaptionAboveMedia Pass True if the caption must be shown above the message media
  * @param replyMarkup Inline keyboard attached to the message
  * @param inputMessageContent Content of the message to be sent instead of the video animation
  * @see <a href="https://core.telegram.org/bots/api#inlinequeryresultcachedmpeg4gif">InlineQueryResultCachedMpeg4Gif in the Bot API</a>

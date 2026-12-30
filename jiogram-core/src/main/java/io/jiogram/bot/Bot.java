@@ -2,8 +2,8 @@ package io.jiogram.bot;
 
 import io.jiogram.methods.GetMe;
 import io.jiogram.session.TelegramSession;
+import io.jiogram.types.BotFullInfo;
 import io.jiogram.types.TelegramMethod;
-import io.jiogram.types.User;
 import reactor.core.publisher.Mono;
 
 import java.time.Duration;
@@ -20,8 +20,8 @@ public class Bot {
     private final DefaultBotProperties defaults;
     private final RequestDefaults requestDefaults;
     // A successful getMe is cached for the bot's lifetime; errors are not, so the next call retries.
-    private final Mono<User> me = Mono.defer(() -> execute(new GetMe()))
-        .cache(user -> Duration.ofMillis(Long.MAX_VALUE), error -> Duration.ZERO, () -> Duration.ZERO);
+    private final Mono<BotFullInfo> me = Mono.defer(() -> execute(new GetMe()))
+        .cache(info -> Duration.ofMillis(Long.MAX_VALUE), error -> Duration.ZERO, () -> Duration.ZERO);
 
     public Bot(String token, TelegramSession session) {
         String checkedToken = requireValidToken(token);
@@ -49,9 +49,9 @@ public class Bot {
     }
 
     /**
-     * Returns the bot's own user (from {@code getMe}), fetched on first use and then cached.
+     * Returns the bot's own info (from {@code getMe}), fetched on first use and then cached.
      */
-    public Mono<User> me() {
+    public Mono<BotFullInfo> me() {
         return me;
     }
 

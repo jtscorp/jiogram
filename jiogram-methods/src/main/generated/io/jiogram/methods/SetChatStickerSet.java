@@ -10,8 +10,8 @@ import io.jiogram.types.TelegramMethod;
  * can_set_sticker_set optionally returned in getChat requests to check if the bot can use this
  * method. Returns True on success.
  *
- * @param chatId Unique identifier for the target chat or username of the target supergroup (in the
- *     format &#64;supergroupusername)
+ * @param chatId Unique identifier for the target chat or username of the target supergroup in the
+ *     format &#64;username
  * @param stickerSetName Name of the sticker set to be set as the group sticker set
  * @see <a href="https://core.telegram.org/bots/api#setchatstickerset">setChatStickerSet in the Bot API</a>
  */

@@ -47,7 +47,7 @@ public final class UnionRegistry {
     private static final Pattern SUBTYPE_LINE = Pattern.compile("(?m)^\\s*-\\s+(\\w+)\\s*$");
 
     private static final Map<String, UnionInfo> UNIONS = new LinkedHashMap<>();
-    private static final Map<String, String> SUBTYPE_TO_PARENT = new HashMap<>();
+    private static final Map<String, List<String>> SUBTYPE_TO_PARENTS = new HashMap<>();
 
     static {
         // 1. ChatMember — discriminator: "status"
@@ -121,13 +121,15 @@ public final class UnionRegistry {
                 "video", "InputMediaVideo",
                 "animation", "InputMediaAnimation",
                 "audio", "InputMediaAudio",
-                "document", "InputMediaDocument"
+                "document", "InputMediaDocument",
+                "live_photo", "InputMediaLivePhoto"
         ));
 
         // 10. InputPaidMedia — discriminator: "type"
         register("InputPaidMedia", "type", Map.of(
                 "photo", "InputPaidMediaPhoto",
-                "video", "InputPaidMediaVideo"
+                "video", "InputPaidMediaVideo",
+                "live_photo", "InputPaidMediaLivePhoto"
         ));
 
         // 11. InlineQueryResult — discriminator: "type"
@@ -193,7 +195,8 @@ public final class UnionRegistry {
         register("PaidMedia", "type", Map.of(
                 "preview", "PaidMediaPreview",
                 "photo", "PaidMediaPhoto",
-                "video", "PaidMediaVideo"
+                "video", "PaidMediaVideo",
+                "live_photo", "PaidMediaLivePhoto"
         ));
 
         // 16. OwnedGift — discriminator: "type"
@@ -232,6 +235,136 @@ public final class UnionRegistry {
 
         // 21. InputMessageContent — empty subtypes (special case)
         register("InputMessageContent", "type", Map.of());
+
+        // 22. ChatShareTheme — discriminator: "type"
+        register("ChatShareTheme", "type", Map.of(
+                "emoji", "ChatShareThemeEmoji",
+                "unique_gift", "ChatShareThemeUniqueGift"
+        ));
+
+        // 23. EmojiType — discriminator: "type"
+        register("EmojiType", "type", Map.of(
+                "emoji", "EmojiTypeEmoji",
+                "custom_emoji", "EmojiTypeCustomEmoji"
+        ));
+
+        // 24. InputPollMedia — discriminator: "type" (shares InputMedia* subtypes)
+        register("InputPollMedia", "type", Map.of(
+                "animation", "InputMediaAnimation",
+                "audio", "InputMediaAudio",
+                "document", "InputMediaDocument",
+                "live_photo", "InputMediaLivePhoto",
+                "location", "InputMediaLocation",
+                "photo", "InputMediaPhoto",
+                "venue", "InputMediaVenue",
+                "video", "InputMediaVideo"
+        ));
+
+        // 25. InputPollOptionMedia — discriminator: "type" (shares InputMedia* subtypes)
+        register("InputPollOptionMedia", "type", Map.of(
+                "animation", "InputMediaAnimation",
+                "link", "InputMediaLink",
+                "live_photo", "InputMediaLivePhoto",
+                "location", "InputMediaLocation",
+                "photo", "InputMediaPhoto",
+                "sticker", "InputMediaSticker",
+                "venue", "InputMediaVenue",
+                "video", "InputMediaVideo"
+        ));
+
+        // 26. InputRichBlock — discriminator: "type"
+        Map<String, String> inputRichBlockSubtypes = new LinkedHashMap<>();
+        inputRichBlockSubtypes.put("paragraph", "InputRichBlockParagraph");
+        inputRichBlockSubtypes.put("heading", "InputRichBlockSectionHeading");
+        inputRichBlockSubtypes.put("pre", "InputRichBlockPreformatted");
+        inputRichBlockSubtypes.put("footer", "InputRichBlockFooter");
+        inputRichBlockSubtypes.put("divider", "InputRichBlockDivider");
+        inputRichBlockSubtypes.put("mathematical_expression", "InputRichBlockMathematicalExpression");
+        inputRichBlockSubtypes.put("anchor", "InputRichBlockAnchor");
+        inputRichBlockSubtypes.put("list", "InputRichBlockList");
+        inputRichBlockSubtypes.put("blockquote", "InputRichBlockBlockQuotation");
+        inputRichBlockSubtypes.put("expandable_blockquote", "InputRichBlockExpandableBlockQuotation");
+        inputRichBlockSubtypes.put("pullquote", "InputRichBlockPullQuotation");
+        inputRichBlockSubtypes.put("collage", "InputRichBlockCollage");
+        inputRichBlockSubtypes.put("slideshow", "InputRichBlockSlideshow");
+        inputRichBlockSubtypes.put("table", "InputRichBlockTable");
+        inputRichBlockSubtypes.put("details", "InputRichBlockDetails");
+        inputRichBlockSubtypes.put("map", "InputRichBlockMap");
+        inputRichBlockSubtypes.put("buttons", "InputRichBlockButtons");
+        inputRichBlockSubtypes.put("animation", "InputRichBlockAnimation");
+        inputRichBlockSubtypes.put("audio", "InputRichBlockAudio");
+        inputRichBlockSubtypes.put("document", "InputRichBlockDocument");
+        inputRichBlockSubtypes.put("photo", "InputRichBlockPhoto");
+        inputRichBlockSubtypes.put("video", "InputRichBlockVideo");
+        inputRichBlockSubtypes.put("voice_note", "InputRichBlockVoiceNote");
+        inputRichBlockSubtypes.put("thinking", "InputRichBlockThinking");
+        register("InputRichBlock", "type", inputRichBlockSubtypes);
+
+        // 27. RichBlock — discriminator: "type"
+        Map<String, String> richBlockSubtypes = new LinkedHashMap<>();
+        richBlockSubtypes.put("paragraph", "RichBlockParagraph");
+        richBlockSubtypes.put("heading", "RichBlockSectionHeading");
+        richBlockSubtypes.put("pre", "RichBlockPreformatted");
+        richBlockSubtypes.put("footer", "RichBlockFooter");
+        richBlockSubtypes.put("divider", "RichBlockDivider");
+        richBlockSubtypes.put("mathematical_expression", "RichBlockMathematicalExpression");
+        richBlockSubtypes.put("anchor", "RichBlockAnchor");
+        richBlockSubtypes.put("list", "RichBlockList");
+        richBlockSubtypes.put("blockquote", "RichBlockBlockQuotation");
+        richBlockSubtypes.put("expandable_blockquote", "RichBlockExpandableBlockQuotation");
+        richBlockSubtypes.put("pullquote", "RichBlockPullQuotation");
+        richBlockSubtypes.put("collage", "RichBlockCollage");
+        richBlockSubtypes.put("slideshow", "RichBlockSlideshow");
+        richBlockSubtypes.put("table", "RichBlockTable");
+        richBlockSubtypes.put("details", "RichBlockDetails");
+        richBlockSubtypes.put("map", "RichBlockMap");
+        richBlockSubtypes.put("buttons", "RichBlockButtons");
+        richBlockSubtypes.put("animation", "RichBlockAnimation");
+        richBlockSubtypes.put("audio", "RichBlockAudio");
+        richBlockSubtypes.put("document", "RichBlockDocument");
+        richBlockSubtypes.put("photo", "RichBlockPhoto");
+        richBlockSubtypes.put("video", "RichBlockVideo");
+        richBlockSubtypes.put("voice_note", "RichBlockVoiceNote");
+        richBlockSubtypes.put("thinking", "RichBlockThinking");
+        register("RichBlock", "type", richBlockSubtypes);
+
+        // 28. RichText — discriminator: "type" (also accepts JSON String and Array of RichText)
+        Map<String, String> richTextSubtypes = new LinkedHashMap<>();
+        richTextSubtypes.put("bold", "RichTextBold");
+        richTextSubtypes.put("italic", "RichTextItalic");
+        richTextSubtypes.put("underline", "RichTextUnderline");
+        richTextSubtypes.put("strikethrough", "RichTextStrikethrough");
+        richTextSubtypes.put("spoiler", "RichTextSpoiler");
+        richTextSubtypes.put("date_time", "RichTextDateTime");
+        richTextSubtypes.put("text_mention", "RichTextTextMention");
+        richTextSubtypes.put("subscript", "RichTextSubscript");
+        richTextSubtypes.put("superscript", "RichTextSuperscript");
+        richTextSubtypes.put("marked", "RichTextMarked");
+        richTextSubtypes.put("code", "RichTextCode");
+        richTextSubtypes.put("custom_emoji", "RichTextCustomEmoji");
+        richTextSubtypes.put("mathematical_expression", "RichTextMathematicalExpression");
+        richTextSubtypes.put("url", "RichTextUrl");
+        richTextSubtypes.put("email_address", "RichTextEmailAddress");
+        richTextSubtypes.put("phone_number", "RichTextPhoneNumber");
+        richTextSubtypes.put("bank_card_number", "RichTextBankCardNumber");
+        richTextSubtypes.put("ton_address", "RichTextTonAddress");
+        richTextSubtypes.put("mention", "RichTextMention");
+        richTextSubtypes.put("hashtag", "RichTextHashtag");
+        richTextSubtypes.put("cashtag", "RichTextCashtag");
+        richTextSubtypes.put("bot_command", "RichTextBotCommand");
+        richTextSubtypes.put("button", "RichTextButton");
+        richTextSubtypes.put("anchor", "RichTextAnchor");
+        richTextSubtypes.put("anchor_link", "RichTextAnchorLink");
+        richTextSubtypes.put("reference", "RichTextReference");
+        richTextSubtypes.put("reference_link", "RichTextReferenceLink");
+        register("RichText", "type", richTextSubtypes);
+
+        // 29. WidgetQueryType — discriminator: "type"
+        register("WidgetQueryType", "type", Map.of(
+                "data", "WidgetQueryTypeData",
+                "sign_data", "WidgetQueryTypeSignData",
+                "sent_transaction", "WidgetQueryTypeSentTransaction"
+        ));
     }
 
     private UnionRegistry() {
@@ -265,18 +398,31 @@ public final class UnionRegistry {
      * @return true if it is a union subtype
      */
     public static boolean isSubtype(String typeName) {
-        return SUBTYPE_TO_PARENT.containsKey(typeName);
+        return SUBTYPE_TO_PARENTS.containsKey(typeName);
     }
 
     /**
-     * Returns the parent union type name for the given subtype, or {@code null}
-     * if the type is not a registered subtype.
+     * Returns the primary (first registered) parent union type name for the given subtype,
+     * or {@code null} if the type is not a registered subtype.
      *
      * @param typeName the subtype name (e.g. "ChatMemberOwner")
      * @return the parent type name (e.g. "ChatMember"), or null
      */
     public static String parentOf(String typeName) {
-        return SUBTYPE_TO_PARENT.get(typeName);
+        List<String> parents = SUBTYPE_TO_PARENTS.get(typeName);
+        return (parents == null || parents.isEmpty()) ? null : parents.get(0);
+    }
+
+    /**
+     * Returns all parent union type names for the given subtype in registration order,
+     * or an empty list if the type is not a registered subtype.
+     *
+     * @param typeName the subtype name (e.g. "InputMediaPhoto")
+     * @return unmodifiable list of parent union names
+     */
+    public static List<String> parentsOf(String typeName) {
+        List<String> parents = SUBTYPE_TO_PARENTS.get(typeName);
+        return parents == null ? List.of() : Collections.unmodifiableList(parents);
     }
 
     /**
@@ -362,7 +508,7 @@ public final class UnionRegistry {
     private static void register(String parentType, String discriminator, Map<String, String> subtypes) {
         UNIONS.put(parentType, new UnionInfo(discriminator, subtypes));
         for (String subtype : subtypes.values()) {
-            SUBTYPE_TO_PARENT.put(subtype, parentType);
+            SUBTYPE_TO_PARENTS.computeIfAbsent(subtype, k -> new ArrayList<>()).add(parentType);
         }
     }
 }

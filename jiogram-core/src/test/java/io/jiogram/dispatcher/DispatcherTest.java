@@ -43,45 +43,20 @@ class DispatcherTest {
     private static final Bot TEST_BOT = new Bot("123456:ABC", new StubSession());
 
     static Message testMessage(String text) {
-        var chat = new Chat(1L, ChatType.PRIVATE, null, null, null, null, null, null);
-        return new Message(
-                1L, null, null, null, null, null, null, null,
-                0L, null, chat, null, null, null, null, null,
-                null, null, null, null, null, null, null, null,
-                null, null, null, null,
-                text,
-                null, null, null, null, null, null, null, null,
-                null, null, null, null, null, null, null, null,
-                null, null, null, null, null, null, null, null,
-                null, null, null, null, null, null, null, null,
-                null, null, null, null, null, null, null, null,
-                null, null, null, null, null, null, null, null,
-                null, null, null, null, null, null, null, null,
-                null, null, null, null, null, null, null, null,
-                null, null, null, null, null, null, null, null,
-                null, null, null, null, null, null, null, null, null
-        );
+        var chat = Chat.of(1L, ChatType.PRIVATE);
+        return Message.of(1L, 0L, chat).withText(text);
     }
 
     static Update messageUpdate(Message message) {
-        return new Update(1L, message,
-                null, null, null, null, null, null, null, null, null,
-                null, null, null, null, null, null, null, null,
-                null, null, null, null, null, null);
+        return Update.of(1L).withMessage(message);
     }
 
     static Update callbackQueryUpdate(CallbackQuery cq) {
-        return new Update(2L, null,
-                null, null, null, null, null, null, null, null, null,
-                null, null, cq, null, null, null, null, null,
-                null, null, null, null, null, null);
+        return Update.of(2L).withCallbackQuery(cq);
     }
 
     static Update emptyUpdate() {
-        return new Update(3L, null,
-                null, null, null, null, null, null, null, null, null,
-                null, null, null, null, null, null, null, null,
-                null, null, null, null, null, null);
+        return Update.of(3L);
     }
 
     @Test
@@ -114,7 +89,7 @@ class DispatcherTest {
             return Mono.empty();
         });
 
-        var user = new User(1L, false, "Test", null, null, null, null, null, null, null, null, null, null, null, null, null);
+        var user = User.of(1L, false, "Test");
         var cq = new CallbackQuery("cq1", user, null, null, "instance", "button_data", null);
         var update = callbackQueryUpdate(cq);
 
@@ -297,7 +272,7 @@ class DispatcherTest {
         assertEquals("message", dispatcher.resolveEventType(messageUpdate(msg)));
         assertNull(dispatcher.resolveEventType(emptyUpdate()));
 
-        var user = new User(1L, false, "Test", null, null, null, null, null, null, null, null, null, null, null, null, null);
+        var user = User.of(1L, false, "Test");
         var cq = new CallbackQuery("cq1", user, null, null, "instance", "data", null);
         assertEquals("callback_query", dispatcher.resolveEventType(callbackQueryUpdate(cq)));
     }
