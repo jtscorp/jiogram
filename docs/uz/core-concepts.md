@@ -414,7 +414,7 @@ annotationining o'zi `jiogram-fsm` bilan keladi):
 
 ```groovy
 dependencies {
-    annotationProcessor 'uz.jtscorp.jiogram:jiogram-fsm-processor-sb4:0.2.1'
+    annotationProcessor 'uz.jtscorp.jiogram:jiogram-fsm-processor-sb4:0.3.0'
 }
 ```
 
