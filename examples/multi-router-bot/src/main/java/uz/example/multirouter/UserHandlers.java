@@ -47,29 +47,15 @@ public class UserHandlers {
     @OnMessage
     @Command("menu")
     public Mono<Void> onMenu(Message message, Bot bot) {
-        var keyboard = new InlineKeyboardMarkup(List.of(
+        var keyboard = InlineKeyboardMarkup.of(List.of(
             List.of(
-                new InlineKeyboardButton(
-                    "Profile", null, null, null,
-                    "menu_profile", null, null, null,
-                    null, null, null, null, null
-                ),
-                new InlineKeyboardButton(
-                    "Settings", null, null, null,
-                    "menu_settings", null, null, null,
-                    null, null, null, null, null
-                )
+                InlineKeyboardButton.of("Profile").withCallbackData("menu_profile"),
+                InlineKeyboardButton.of("Settings").withCallbackData("menu_settings")
             )
         ));
 
-        var send = new SendMessage(
-            null,
-            ChatId.of(message.chat().id()),
-            null, null,
-            "Main menu:",
-            null, null, null, null, null, null, null, null, null,
-            keyboard
-        );
+        var send = SendMessage.of(ChatId.of(message.chat().id()), "Main menu:")
+            .withReplyMarkup(keyboard);
 
         return bot.execute(send).then();
     }

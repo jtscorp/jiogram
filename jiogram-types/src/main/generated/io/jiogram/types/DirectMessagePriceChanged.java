@@ -26,7 +26,7 @@ public final class DirectMessagePriceChanged {
      * Creates a new {@code DirectMessagePriceChanged} instance.
      *
      * @param areDirectMessagesEnabled True, if direct messages are enabled for the channel chat;
-     *     false otherwise
+     *     False otherwise
      * @param directMessageStarCount The new number of Telegram Stars that must be paid by users for
      *     each direct message sent to the channel. Does not apply to users who have been exempted
      *     by administrators. Defaults to 0.
@@ -44,7 +44,7 @@ public final class DirectMessagePriceChanged {
     }
 
     /**
-     * True, if direct messages are enabled for the channel chat; false otherwise
+     * True, if direct messages are enabled for the channel chat; False otherwise
      */
     public boolean areDirectMessagesEnabled() {
         return areDirectMessagesEnabled;

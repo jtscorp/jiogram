@@ -36,9 +36,9 @@ public final class SuggestedPostPaid {
      *     object in this field will not contain the reply_to_message field even if it itself is a
      *     reply.
      * @param currency Currency in which the payment was made. Currently, one of 'XTR' for Telegram
-     *     Stars or 'TON' for toncoins
-     * @param amount The amount of the currency that was received by the channel in nanotoncoins;
-     *     for payments in toncoins only
+     *     Stars or 'TON' for TON grams.
+     * @param amount The amount of the currency that was received by the channel in nanograms; for
+     *     payments in TON grams only
      * @param starAmount The amount of Telegram Stars that was received by the channel; for payments
      *     in Telegram Stars only
      */
@@ -68,15 +68,15 @@ public final class SuggestedPostPaid {
 
     /**
      * Currency in which the payment was made. Currently, one of 'XTR' for Telegram Stars or 'TON'
-     * for toncoins
+     * for TON grams.
      */
     public String currency() {
         return currency;
     }
 
     /**
-     * The amount of the currency that was received by the channel in nanotoncoins; for payments in
-     * toncoins only
+     * The amount of the currency that was received by the channel in nanograms; for payments in TON
+     * grams only
      */
     public @Nullable Long amount() {
         return amount;

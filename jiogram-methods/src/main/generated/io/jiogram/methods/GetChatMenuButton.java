@@ -24,8 +24,8 @@ public final class GetChatMenuButton implements TelegramMethod<MenuButton> {
     /**
      * Creates a new {@code GetChatMenuButton} instance.
      *
-     * @param chatId Unique identifier for the target private chat. If not specified, default bot's
-     *     menu button will be returned
+     * @param chatId Unique identifier for the target private chat. If not specified, the bot's
+     *     default menu button will be returned.
      */
     @JsonCreator
     public GetChatMenuButton(
@@ -48,8 +48,8 @@ public final class GetChatMenuButton implements TelegramMethod<MenuButton> {
     }
 
     /**
-     * Unique identifier for the target private chat. If not specified, default bot's menu button
-     * will be returned
+     * Unique identifier for the target private chat. If not specified, the bot's default menu
+     * button will be returned.
      */
     public @Nullable Long chatId() {
         return chatId;

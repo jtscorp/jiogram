@@ -59,6 +59,9 @@ public final class ChatMemberRestricted implements ChatMember {
     @JsonProperty("can_add_web_page_previews")
     private final boolean canAddWebPagePreviews;
 
+    @JsonProperty("can_react_to_messages")
+    private final boolean canReactToMessages;
+
     @JsonProperty("can_edit_tag")
     private final boolean canEditTag;
 
@@ -84,8 +87,8 @@ public final class ChatMemberRestricted implements ChatMember {
      * @param tag Tag of the member
      * @param user Information about the user
      * @param isMember True, if the user is a member of the chat at the moment of the request
-     * @param canSendMessages True, if the user is allowed to send text messages, contacts,
-     *     giveaways, giveaway winners, invoices, locations and venues
+     * @param canSendMessages True, if the user is allowed to send text messages, rich messages,
+     *     contacts, giveaways, giveaway winners, invoices, locations and venues
      * @param canSendAudios True, if the user is allowed to send audios
      * @param canSendDocuments True, if the user is allowed to send documents
      * @param canSendPhotos True, if the user is allowed to send photos
@@ -93,10 +96,11 @@ public final class ChatMemberRestricted implements ChatMember {
      * @param canSendVideoNotes True, if the user is allowed to send video notes
      * @param canSendVoiceNotes True, if the user is allowed to send voice notes
      * @param canSendPolls True, if the user is allowed to send polls and checklists
-     * @param canSendOtherMessages True, if the user is allowed to send animations, games, stickers
-     *     and use inline bots
+     * @param canSendOtherMessages True, if the user is allowed to send animations, games, stickers,
+     *     widgets and use inline bots
      * @param canAddWebPagePreviews True, if the user is allowed to add web page previews to their
      *     messages
+     * @param canReactToMessages True, if the user is allowed to react to messages
      * @param canEditTag True, if the user is allowed to edit their own tag
      * @param canChangeInfo True, if the user is allowed to change the chat title, photo and other
      *     settings
@@ -104,7 +108,7 @@ public final class ChatMemberRestricted implements ChatMember {
      * @param canPinMessages True, if the user is allowed to pin messages
      * @param canManageTopics True, if the user is allowed to create forum topics
      * @param untilDate Date when restrictions will be lifted for this user; Unix time. If 0, then
-     *     the user is restricted forever
+     *     the user is restricted forever.
      */
     @JsonCreator
     public ChatMemberRestricted(
@@ -122,6 +126,7 @@ public final class ChatMemberRestricted implements ChatMember {
             @JsonProperty("can_send_polls") boolean canSendPolls,
             @JsonProperty("can_send_other_messages") boolean canSendOtherMessages,
             @JsonProperty("can_add_web_page_previews") boolean canAddWebPagePreviews,
+            @JsonProperty("can_react_to_messages") boolean canReactToMessages,
             @JsonProperty("can_edit_tag") boolean canEditTag,
             @JsonProperty("can_change_info") boolean canChangeInfo,
             @JsonProperty("can_invite_users") boolean canInviteUsers,
@@ -142,6 +147,7 @@ public final class ChatMemberRestricted implements ChatMember {
         this.canSendPolls = canSendPolls;
         this.canSendOtherMessages = canSendOtherMessages;
         this.canAddWebPagePreviews = canAddWebPagePreviews;
+        this.canReactToMessages = canReactToMessages;
         this.canEditTag = canEditTag;
         this.canChangeInfo = canChangeInfo;
         this.canInviteUsers = canInviteUsers;
@@ -150,8 +156,8 @@ public final class ChatMemberRestricted implements ChatMember {
         this.untilDate = untilDate;
     }
 
-    public static ChatMemberRestricted of(User user, boolean isMember, boolean canSendMessages, boolean canSendAudios, boolean canSendDocuments, boolean canSendPhotos, boolean canSendVideos, boolean canSendVideoNotes, boolean canSendVoiceNotes, boolean canSendPolls, boolean canSendOtherMessages, boolean canAddWebPagePreviews, boolean canEditTag, boolean canChangeInfo, boolean canInviteUsers, boolean canPinMessages, boolean canManageTopics, long untilDate) {
-        return new ChatMemberRestricted(ChatMemberType.RESTRICTED, null, user, isMember, canSendMessages, canSendAudios, canSendDocuments, canSendPhotos, canSendVideos, canSendVideoNotes, canSendVoiceNotes, canSendPolls, canSendOtherMessages, canAddWebPagePreviews, canEditTag, canChangeInfo, canInviteUsers, canPinMessages, canManageTopics, untilDate);
+    public static ChatMemberRestricted of(User user, boolean isMember, boolean canSendMessages, boolean canSendAudios, boolean canSendDocuments, boolean canSendPhotos, boolean canSendVideos, boolean canSendVideoNotes, boolean canSendVoiceNotes, boolean canSendPolls, boolean canSendOtherMessages, boolean canAddWebPagePreviews, boolean canReactToMessages, boolean canEditTag, boolean canChangeInfo, boolean canInviteUsers, boolean canPinMessages, boolean canManageTopics, long untilDate) {
+        return new ChatMemberRestricted(ChatMemberType.RESTRICTED, null, user, isMember, canSendMessages, canSendAudios, canSendDocuments, canSendPhotos, canSendVideos, canSendVideoNotes, canSendVoiceNotes, canSendPolls, canSendOtherMessages, canAddWebPagePreviews, canReactToMessages, canEditTag, canChangeInfo, canInviteUsers, canPinMessages, canManageTopics, untilDate);
     }
 
     /**
@@ -183,8 +189,8 @@ public final class ChatMemberRestricted implements ChatMember {
     }
 
     /**
-     * True, if the user is allowed to send text messages, contacts, giveaways, giveaway winners,
-     * invoices, locations and venues
+     * True, if the user is allowed to send text messages, rich messages, contacts, giveaways,
+     * giveaway winners, invoices, locations and venues
      */
     public boolean canSendMessages() {
         return canSendMessages;
@@ -240,7 +246,7 @@ public final class ChatMemberRestricted implements ChatMember {
     }
 
     /**
-     * True, if the user is allowed to send animations, games, stickers and use inline bots
+     * True, if the user is allowed to send animations, games, stickers, widgets and use inline bots
      */
     public boolean canSendOtherMessages() {
         return canSendOtherMessages;
@@ -251,6 +257,13 @@ public final class ChatMemberRestricted implements ChatMember {
      */
     public boolean canAddWebPagePreviews() {
         return canAddWebPagePreviews;
+    }
+
+    /**
+     * True, if the user is allowed to react to messages
+     */
+    public boolean canReactToMessages() {
+        return canReactToMessages;
     }
 
     /**
@@ -290,86 +303,90 @@ public final class ChatMemberRestricted implements ChatMember {
 
     /**
      * Date when restrictions will be lifted for this user; Unix time. If 0, then the user is
-     * restricted forever
+     * restricted forever.
      */
     public long untilDate() {
         return untilDate;
     }
 
     public ChatMemberRestricted withTag(@Nullable String tag) {
-        return new ChatMemberRestricted(status, tag, user, isMember, canSendMessages, canSendAudios, canSendDocuments, canSendPhotos, canSendVideos, canSendVideoNotes, canSendVoiceNotes, canSendPolls, canSendOtherMessages, canAddWebPagePreviews, canEditTag, canChangeInfo, canInviteUsers, canPinMessages, canManageTopics, untilDate);
+        return new ChatMemberRestricted(status, tag, user, isMember, canSendMessages, canSendAudios, canSendDocuments, canSendPhotos, canSendVideos, canSendVideoNotes, canSendVoiceNotes, canSendPolls, canSendOtherMessages, canAddWebPagePreviews, canReactToMessages, canEditTag, canChangeInfo, canInviteUsers, canPinMessages, canManageTopics, untilDate);
     }
 
     public ChatMemberRestricted withUser(User user) {
-        return new ChatMemberRestricted(status, tag, user, isMember, canSendMessages, canSendAudios, canSendDocuments, canSendPhotos, canSendVideos, canSendVideoNotes, canSendVoiceNotes, canSendPolls, canSendOtherMessages, canAddWebPagePreviews, canEditTag, canChangeInfo, canInviteUsers, canPinMessages, canManageTopics, untilDate);
+        return new ChatMemberRestricted(status, tag, user, isMember, canSendMessages, canSendAudios, canSendDocuments, canSendPhotos, canSendVideos, canSendVideoNotes, canSendVoiceNotes, canSendPolls, canSendOtherMessages, canAddWebPagePreviews, canReactToMessages, canEditTag, canChangeInfo, canInviteUsers, canPinMessages, canManageTopics, untilDate);
     }
 
     public ChatMemberRestricted withIsMember(boolean isMember) {
-        return new ChatMemberRestricted(status, tag, user, isMember, canSendMessages, canSendAudios, canSendDocuments, canSendPhotos, canSendVideos, canSendVideoNotes, canSendVoiceNotes, canSendPolls, canSendOtherMessages, canAddWebPagePreviews, canEditTag, canChangeInfo, canInviteUsers, canPinMessages, canManageTopics, untilDate);
+        return new ChatMemberRestricted(status, tag, user, isMember, canSendMessages, canSendAudios, canSendDocuments, canSendPhotos, canSendVideos, canSendVideoNotes, canSendVoiceNotes, canSendPolls, canSendOtherMessages, canAddWebPagePreviews, canReactToMessages, canEditTag, canChangeInfo, canInviteUsers, canPinMessages, canManageTopics, untilDate);
     }
 
     public ChatMemberRestricted withCanSendMessages(boolean canSendMessages) {
-        return new ChatMemberRestricted(status, tag, user, isMember, canSendMessages, canSendAudios, canSendDocuments, canSendPhotos, canSendVideos, canSendVideoNotes, canSendVoiceNotes, canSendPolls, canSendOtherMessages, canAddWebPagePreviews, canEditTag, canChangeInfo, canInviteUsers, canPinMessages, canManageTopics, untilDate);
+        return new ChatMemberRestricted(status, tag, user, isMember, canSendMessages, canSendAudios, canSendDocuments, canSendPhotos, canSendVideos, canSendVideoNotes, canSendVoiceNotes, canSendPolls, canSendOtherMessages, canAddWebPagePreviews, canReactToMessages, canEditTag, canChangeInfo, canInviteUsers, canPinMessages, canManageTopics, untilDate);
     }
 
     public ChatMemberRestricted withCanSendAudios(boolean canSendAudios) {
-        return new ChatMemberRestricted(status, tag, user, isMember, canSendMessages, canSendAudios, canSendDocuments, canSendPhotos, canSendVideos, canSendVideoNotes, canSendVoiceNotes, canSendPolls, canSendOtherMessages, canAddWebPagePreviews, canEditTag, canChangeInfo, canInviteUsers, canPinMessages, canManageTopics, untilDate);
+        return new ChatMemberRestricted(status, tag, user, isMember, canSendMessages, canSendAudios, canSendDocuments, canSendPhotos, canSendVideos, canSendVideoNotes, canSendVoiceNotes, canSendPolls, canSendOtherMessages, canAddWebPagePreviews, canReactToMessages, canEditTag, canChangeInfo, canInviteUsers, canPinMessages, canManageTopics, untilDate);
     }
 
     public ChatMemberRestricted withCanSendDocuments(boolean canSendDocuments) {
-        return new ChatMemberRestricted(status, tag, user, isMember, canSendMessages, canSendAudios, canSendDocuments, canSendPhotos, canSendVideos, canSendVideoNotes, canSendVoiceNotes, canSendPolls, canSendOtherMessages, canAddWebPagePreviews, canEditTag, canChangeInfo, canInviteUsers, canPinMessages, canManageTopics, untilDate);
+        return new ChatMemberRestricted(status, tag, user, isMember, canSendMessages, canSendAudios, canSendDocuments, canSendPhotos, canSendVideos, canSendVideoNotes, canSendVoiceNotes, canSendPolls, canSendOtherMessages, canAddWebPagePreviews, canReactToMessages, canEditTag, canChangeInfo, canInviteUsers, canPinMessages, canManageTopics, untilDate);
     }
 
     public ChatMemberRestricted withCanSendPhotos(boolean canSendPhotos) {
-        return new ChatMemberRestricted(status, tag, user, isMember, canSendMessages, canSendAudios, canSendDocuments, canSendPhotos, canSendVideos, canSendVideoNotes, canSendVoiceNotes, canSendPolls, canSendOtherMessages, canAddWebPagePreviews, canEditTag, canChangeInfo, canInviteUsers, canPinMessages, canManageTopics, untilDate);
+        return new ChatMemberRestricted(status, tag, user, isMember, canSendMessages, canSendAudios, canSendDocuments, canSendPhotos, canSendVideos, canSendVideoNotes, canSendVoiceNotes, canSendPolls, canSendOtherMessages, canAddWebPagePreviews, canReactToMessages, canEditTag, canChangeInfo, canInviteUsers, canPinMessages, canManageTopics, untilDate);
     }
 
     public ChatMemberRestricted withCanSendVideos(boolean canSendVideos) {
-        return new ChatMemberRestricted(status, tag, user, isMember, canSendMessages, canSendAudios, canSendDocuments, canSendPhotos, canSendVideos, canSendVideoNotes, canSendVoiceNotes, canSendPolls, canSendOtherMessages, canAddWebPagePreviews, canEditTag, canChangeInfo, canInviteUsers, canPinMessages, canManageTopics, untilDate);
+        return new ChatMemberRestricted(status, tag, user, isMember, canSendMessages, canSendAudios, canSendDocuments, canSendPhotos, canSendVideos, canSendVideoNotes, canSendVoiceNotes, canSendPolls, canSendOtherMessages, canAddWebPagePreviews, canReactToMessages, canEditTag, canChangeInfo, canInviteUsers, canPinMessages, canManageTopics, untilDate);
     }
 
     public ChatMemberRestricted withCanSendVideoNotes(boolean canSendVideoNotes) {
-        return new ChatMemberRestricted(status, tag, user, isMember, canSendMessages, canSendAudios, canSendDocuments, canSendPhotos, canSendVideos, canSendVideoNotes, canSendVoiceNotes, canSendPolls, canSendOtherMessages, canAddWebPagePreviews, canEditTag, canChangeInfo, canInviteUsers, canPinMessages, canManageTopics, untilDate);
+        return new ChatMemberRestricted(status, tag, user, isMember, canSendMessages, canSendAudios, canSendDocuments, canSendPhotos, canSendVideos, canSendVideoNotes, canSendVoiceNotes, canSendPolls, canSendOtherMessages, canAddWebPagePreviews, canReactToMessages, canEditTag, canChangeInfo, canInviteUsers, canPinMessages, canManageTopics, untilDate);
     }
 
     public ChatMemberRestricted withCanSendVoiceNotes(boolean canSendVoiceNotes) {
-        return new ChatMemberRestricted(status, tag, user, isMember, canSendMessages, canSendAudios, canSendDocuments, canSendPhotos, canSendVideos, canSendVideoNotes, canSendVoiceNotes, canSendPolls, canSendOtherMessages, canAddWebPagePreviews, canEditTag, canChangeInfo, canInviteUsers, canPinMessages, canManageTopics, untilDate);
+        return new ChatMemberRestricted(status, tag, user, isMember, canSendMessages, canSendAudios, canSendDocuments, canSendPhotos, canSendVideos, canSendVideoNotes, canSendVoiceNotes, canSendPolls, canSendOtherMessages, canAddWebPagePreviews, canReactToMessages, canEditTag, canChangeInfo, canInviteUsers, canPinMessages, canManageTopics, untilDate);
     }
 
     public ChatMemberRestricted withCanSendPolls(boolean canSendPolls) {
-        return new ChatMemberRestricted(status, tag, user, isMember, canSendMessages, canSendAudios, canSendDocuments, canSendPhotos, canSendVideos, canSendVideoNotes, canSendVoiceNotes, canSendPolls, canSendOtherMessages, canAddWebPagePreviews, canEditTag, canChangeInfo, canInviteUsers, canPinMessages, canManageTopics, untilDate);
+        return new ChatMemberRestricted(status, tag, user, isMember, canSendMessages, canSendAudios, canSendDocuments, canSendPhotos, canSendVideos, canSendVideoNotes, canSendVoiceNotes, canSendPolls, canSendOtherMessages, canAddWebPagePreviews, canReactToMessages, canEditTag, canChangeInfo, canInviteUsers, canPinMessages, canManageTopics, untilDate);
     }
 
     public ChatMemberRestricted withCanSendOtherMessages(boolean canSendOtherMessages) {
-        return new ChatMemberRestricted(status, tag, user, isMember, canSendMessages, canSendAudios, canSendDocuments, canSendPhotos, canSendVideos, canSendVideoNotes, canSendVoiceNotes, canSendPolls, canSendOtherMessages, canAddWebPagePreviews, canEditTag, canChangeInfo, canInviteUsers, canPinMessages, canManageTopics, untilDate);
+        return new ChatMemberRestricted(status, tag, user, isMember, canSendMessages, canSendAudios, canSendDocuments, canSendPhotos, canSendVideos, canSendVideoNotes, canSendVoiceNotes, canSendPolls, canSendOtherMessages, canAddWebPagePreviews, canReactToMessages, canEditTag, canChangeInfo, canInviteUsers, canPinMessages, canManageTopics, untilDate);
     }
 
     public ChatMemberRestricted withCanAddWebPagePreviews(boolean canAddWebPagePreviews) {
-        return new ChatMemberRestricted(status, tag, user, isMember, canSendMessages, canSendAudios, canSendDocuments, canSendPhotos, canSendVideos, canSendVideoNotes, canSendVoiceNotes, canSendPolls, canSendOtherMessages, canAddWebPagePreviews, canEditTag, canChangeInfo, canInviteUsers, canPinMessages, canManageTopics, untilDate);
+        return new ChatMemberRestricted(status, tag, user, isMember, canSendMessages, canSendAudios, canSendDocuments, canSendPhotos, canSendVideos, canSendVideoNotes, canSendVoiceNotes, canSendPolls, canSendOtherMessages, canAddWebPagePreviews, canReactToMessages, canEditTag, canChangeInfo, canInviteUsers, canPinMessages, canManageTopics, untilDate);
+    }
+
+    public ChatMemberRestricted withCanReactToMessages(boolean canReactToMessages) {
+        return new ChatMemberRestricted(status, tag, user, isMember, canSendMessages, canSendAudios, canSendDocuments, canSendPhotos, canSendVideos, canSendVideoNotes, canSendVoiceNotes, canSendPolls, canSendOtherMessages, canAddWebPagePreviews, canReactToMessages, canEditTag, canChangeInfo, canInviteUsers, canPinMessages, canManageTopics, untilDate);
     }
 
     public ChatMemberRestricted withCanEditTag(boolean canEditTag) {
-        return new ChatMemberRestricted(status, tag, user, isMember, canSendMessages, canSendAudios, canSendDocuments, canSendPhotos, canSendVideos, canSendVideoNotes, canSendVoiceNotes, canSendPolls, canSendOtherMessages, canAddWebPagePreviews, canEditTag, canChangeInfo, canInviteUsers, canPinMessages, canManageTopics, untilDate);
+        return new ChatMemberRestricted(status, tag, user, isMember, canSendMessages, canSendAudios, canSendDocuments, canSendPhotos, canSendVideos, canSendVideoNotes, canSendVoiceNotes, canSendPolls, canSendOtherMessages, canAddWebPagePreviews, canReactToMessages, canEditTag, canChangeInfo, canInviteUsers, canPinMessages, canManageTopics, untilDate);
     }
 
     public ChatMemberRestricted withCanChangeInfo(boolean canChangeInfo) {
-        return new ChatMemberRestricted(status, tag, user, isMember, canSendMessages, canSendAudios, canSendDocuments, canSendPhotos, canSendVideos, canSendVideoNotes, canSendVoiceNotes, canSendPolls, canSendOtherMessages, canAddWebPagePreviews, canEditTag, canChangeInfo, canInviteUsers, canPinMessages, canManageTopics, untilDate);
+        return new ChatMemberRestricted(status, tag, user, isMember, canSendMessages, canSendAudios, canSendDocuments, canSendPhotos, canSendVideos, canSendVideoNotes, canSendVoiceNotes, canSendPolls, canSendOtherMessages, canAddWebPagePreviews, canReactToMessages, canEditTag, canChangeInfo, canInviteUsers, canPinMessages, canManageTopics, untilDate);
     }
 
     public ChatMemberRestricted withCanInviteUsers(boolean canInviteUsers) {
-        return new ChatMemberRestricted(status, tag, user, isMember, canSendMessages, canSendAudios, canSendDocuments, canSendPhotos, canSendVideos, canSendVideoNotes, canSendVoiceNotes, canSendPolls, canSendOtherMessages, canAddWebPagePreviews, canEditTag, canChangeInfo, canInviteUsers, canPinMessages, canManageTopics, untilDate);
+        return new ChatMemberRestricted(status, tag, user, isMember, canSendMessages, canSendAudios, canSendDocuments, canSendPhotos, canSendVideos, canSendVideoNotes, canSendVoiceNotes, canSendPolls, canSendOtherMessages, canAddWebPagePreviews, canReactToMessages, canEditTag, canChangeInfo, canInviteUsers, canPinMessages, canManageTopics, untilDate);
     }
 
     public ChatMemberRestricted withCanPinMessages(boolean canPinMessages) {
-        return new ChatMemberRestricted(status, tag, user, isMember, canSendMessages, canSendAudios, canSendDocuments, canSendPhotos, canSendVideos, canSendVideoNotes, canSendVoiceNotes, canSendPolls, canSendOtherMessages, canAddWebPagePreviews, canEditTag, canChangeInfo, canInviteUsers, canPinMessages, canManageTopics, untilDate);
+        return new ChatMemberRestricted(status, tag, user, isMember, canSendMessages, canSendAudios, canSendDocuments, canSendPhotos, canSendVideos, canSendVideoNotes, canSendVoiceNotes, canSendPolls, canSendOtherMessages, canAddWebPagePreviews, canReactToMessages, canEditTag, canChangeInfo, canInviteUsers, canPinMessages, canManageTopics, untilDate);
     }
 
     public ChatMemberRestricted withCanManageTopics(boolean canManageTopics) {
-        return new ChatMemberRestricted(status, tag, user, isMember, canSendMessages, canSendAudios, canSendDocuments, canSendPhotos, canSendVideos, canSendVideoNotes, canSendVoiceNotes, canSendPolls, canSendOtherMessages, canAddWebPagePreviews, canEditTag, canChangeInfo, canInviteUsers, canPinMessages, canManageTopics, untilDate);
+        return new ChatMemberRestricted(status, tag, user, isMember, canSendMessages, canSendAudios, canSendDocuments, canSendPhotos, canSendVideos, canSendVideoNotes, canSendVoiceNotes, canSendPolls, canSendOtherMessages, canAddWebPagePreviews, canReactToMessages, canEditTag, canChangeInfo, canInviteUsers, canPinMessages, canManageTopics, untilDate);
     }
 
     public ChatMemberRestricted withUntilDate(long untilDate) {
-        return new ChatMemberRestricted(status, tag, user, isMember, canSendMessages, canSendAudios, canSendDocuments, canSendPhotos, canSendVideos, canSendVideoNotes, canSendVoiceNotes, canSendPolls, canSendOtherMessages, canAddWebPagePreviews, canEditTag, canChangeInfo, canInviteUsers, canPinMessages, canManageTopics, untilDate);
+        return new ChatMemberRestricted(status, tag, user, isMember, canSendMessages, canSendAudios, canSendDocuments, canSendPhotos, canSendVideos, canSendVideoNotes, canSendVoiceNotes, canSendPolls, canSendOtherMessages, canAddWebPagePreviews, canReactToMessages, canEditTag, canChangeInfo, canInviteUsers, canPinMessages, canManageTopics, untilDate);
     }
 
     @Override
@@ -395,6 +412,7 @@ public final class ChatMemberRestricted implements ChatMember {
                 && this.canSendPolls == that.canSendPolls
                 && this.canSendOtherMessages == that.canSendOtherMessages
                 && this.canAddWebPagePreviews == that.canAddWebPagePreviews
+                && this.canReactToMessages == that.canReactToMessages
                 && this.canEditTag == that.canEditTag
                 && this.canChangeInfo == that.canChangeInfo
                 && this.canInviteUsers == that.canInviteUsers
@@ -405,7 +423,7 @@ public final class ChatMemberRestricted implements ChatMember {
 
     @Override
     public int hashCode() {
-        return Objects.hash(this.status, this.tag, this.user, this.isMember, this.canSendMessages, this.canSendAudios, this.canSendDocuments, this.canSendPhotos, this.canSendVideos, this.canSendVideoNotes, this.canSendVoiceNotes, this.canSendPolls, this.canSendOtherMessages, this.canAddWebPagePreviews, this.canEditTag, this.canChangeInfo, this.canInviteUsers, this.canPinMessages, this.canManageTopics, this.untilDate);
+        return Objects.hash(this.status, this.tag, this.user, this.isMember, this.canSendMessages, this.canSendAudios, this.canSendDocuments, this.canSendPhotos, this.canSendVideos, this.canSendVideoNotes, this.canSendVoiceNotes, this.canSendPolls, this.canSendOtherMessages, this.canAddWebPagePreviews, this.canReactToMessages, this.canEditTag, this.canChangeInfo, this.canInviteUsers, this.canPinMessages, this.canManageTopics, this.untilDate);
     }
 
     @Override
@@ -424,6 +442,7 @@ public final class ChatMemberRestricted implements ChatMember {
                 + ", canSendPolls=" + this.canSendPolls
                 + ", canSendOtherMessages=" + this.canSendOtherMessages
                 + ", canAddWebPagePreviews=" + this.canAddWebPagePreviews
+                + ", canReactToMessages=" + this.canReactToMessages
                 + ", canEditTag=" + this.canEditTag
                 + ", canChangeInfo=" + this.canChangeInfo
                 + ", canInviteUsers=" + this.canInviteUsers

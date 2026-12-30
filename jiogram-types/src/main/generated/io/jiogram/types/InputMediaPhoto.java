@@ -18,7 +18,7 @@ import org.jspecify.annotations.Nullable;
  * @see <a href="https://core.telegram.org/bots/api#inputmediaphoto">InputMediaPhoto in the Bot API</a>
  */
 @JsonAutoDetect(getterVisibility = Visibility.NONE, isGetterVisibility = Visibility.NONE)
-public final class InputMediaPhoto implements InputMedia {
+public final class InputMediaPhoto implements InputMedia, InputPollMedia, InputPollOptionMedia {
 
     @JsonProperty(value = "type", access = JsonProperty.Access.WRITE_ONLY)
     private final InputMediaType type;
@@ -44,7 +44,7 @@ public final class InputMediaPhoto implements InputMedia {
     /**
      * Creates a new {@code InputMediaPhoto} instance.
      *
-     * @param type Type of the result, must be photo
+     * @param type Type of the media, must be photo
      * @param media File to send. Pass a file_id to send a file that exists on the Telegram servers
      *     (recommended), pass an HTTP URL for Telegram to get a file from the Internet, or pass
      *     'attach://&lt;file_attach_name&gt;' to upload a new one using multipart/form-data under
@@ -54,7 +54,7 @@ public final class InputMediaPhoto implements InputMedia {
      *     more details.
      * @param captionEntities List of special entities that appear in the caption, which can be
      *     specified instead of parse_mode
-     * @param showCaptionAboveMedia Pass True, if the caption must be shown above the message media
+     * @param showCaptionAboveMedia Pass True if the caption must be shown above the message media
      * @param hasSpoiler Pass True if the photo needs to be covered with a spoiler animation
      */
     @JsonCreator
@@ -80,7 +80,7 @@ public final class InputMediaPhoto implements InputMedia {
     }
 
     /**
-     * Type of the result, must be photo
+     * Type of the media, must be photo
      */
     public InputMediaType type() {
         return type;
@@ -119,7 +119,7 @@ public final class InputMediaPhoto implements InputMedia {
     }
 
     /**
-     * Pass True, if the caption must be shown above the message media
+     * Pass True if the caption must be shown above the message media
      */
     public @Nullable Boolean showCaptionAboveMedia() {
         return showCaptionAboveMedia;

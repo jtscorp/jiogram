@@ -14,7 +14,7 @@ import org.jspecify.annotations.Nullable;
 /**
  * Use this method to forward multiple messages of any kind. If some of the specified messages can't
  * be found or forwarded, they are skipped. Service messages and messages with protected content
- * can't be forwarded. Album grouping is kept for forwarded messages. On success, an array of
+ * can't be forwarded. Album grouping is kept for forwarded messages. On success, an Array of
  * MessageId of the sent messages is returned.
  *
  * @see <a href="https://core.telegram.org/bots/api#forwardmessages">forwardMessages in the Bot API</a>
@@ -46,14 +46,14 @@ public final class ForwardMessages implements TelegramMethod<List<MessageId>> {
     /**
      * Creates a new {@code ForwardMessages} instance.
      *
-     * @param chatId Unique identifier for the target chat or username of the target channel (in the
-     *     format &#64;channelusername)
+     * @param chatId Unique identifier for the target chat or username of the target bot,
+     *     supergroup, or channel in the format &#64;username
      * @param messageThreadId Unique identifier for the target message thread (topic) of a forum;
      *     for forum supergroups and private chats of bots with forum topic mode enabled only
      * @param directMessagesTopicId Identifier of the direct messages topic to which the messages
      *     will be forwarded; required if the messages are forwarded to a direct messages chat
      * @param fromChatId Unique identifier for the chat where the original messages were sent (or
-     *     channel username in the format &#64;channelusername)
+     *     username of the target bot, supergroup, or channel in the format &#64;username)
      * @param messageIds A JSON-serialized list of 1-100 identifiers of messages in the chat
      *     from_chat_id to forward. The identifiers must be specified in a strictly increasing
      *     order.
@@ -95,8 +95,8 @@ public final class ForwardMessages implements TelegramMethod<List<MessageId>> {
     }
 
     /**
-     * Unique identifier for the target chat or username of the target channel (in the format
-     * &#64;channelusername)
+     * Unique identifier for the target chat or username of the target bot, supergroup, or channel
+     * in the format &#64;username
      */
     public ChatId chatId() {
         return chatId;
@@ -119,8 +119,8 @@ public final class ForwardMessages implements TelegramMethod<List<MessageId>> {
     }
 
     /**
-     * Unique identifier for the chat where the original messages were sent (or channel username in
-     * the format &#64;channelusername)
+     * Unique identifier for the chat where the original messages were sent (or username of the
+     * target bot, supergroup, or channel in the format &#64;username)
      */
     public ChatId fromChatId() {
         return fromChatId;

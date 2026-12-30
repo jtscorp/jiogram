@@ -31,7 +31,7 @@ public final class DeleteBusinessMessages implements TelegramMethod<Boolean> {
      *     to delete the messages
      * @param messageIds A JSON-serialized list of 1-100 identifiers of messages to delete. All
      *     messages must be from the same chat. See deleteMessage for limitations on which messages
-     *     can be deleted
+     *     can be deleted.
      */
     @JsonCreator
     public DeleteBusinessMessages(
@@ -60,7 +60,7 @@ public final class DeleteBusinessMessages implements TelegramMethod<Boolean> {
 
     /**
      * A JSON-serialized list of 1-100 identifiers of messages to delete. All messages must be from
-     * the same chat. See deleteMessage for limitations on which messages can be deleted
+     * the same chat. See deleteMessage for limitations on which messages can be deleted.
      */
     public List<Long> messageIds() {
         return messageIds;

@@ -64,7 +64,7 @@ class AnswerFactoriesTest {
     void numericChatIdMethods_takeTheChatId() throws Exception {
         Message message = message("\"chat\": {\"id\": 7, \"type\": \"private\"}");
 
-        assertEquals(7L, SendGame.answer(message, "game").chatId());
+        assertEquals(7L, SendMessageDraft.answer(message, 1L).chatId());
     }
 
     private static Message message(String fields) throws Exception {

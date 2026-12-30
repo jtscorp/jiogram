@@ -24,8 +24,8 @@ public final class CloseGeneralForumTopic implements TelegramMethod<Boolean> {
     /**
      * Creates a new {@code CloseGeneralForumTopic} instance.
      *
-     * @param chatId Unique identifier for the target chat or username of the target supergroup (in
-     *     the format &#64;supergroupusername)
+     * @param chatId Unique identifier for the target chat or username of the target supergroup in
+     *     the format &#64;username
      */
     @JsonCreator
     public CloseGeneralForumTopic(
@@ -44,8 +44,8 @@ public final class CloseGeneralForumTopic implements TelegramMethod<Boolean> {
     }
 
     /**
-     * Unique identifier for the target chat or username of the target supergroup (in the format
-     * &#64;supergroupusername)
+     * Unique identifier for the target chat or username of the target supergroup in the format
+     * &#64;username
      */
     public ChatId chatId() {
         return chatId;

@@ -15,11 +15,14 @@ public enum UpdateType {
     BUSINESS_MESSAGE("business_message"),
     EDITED_BUSINESS_MESSAGE("edited_business_message"),
     DELETED_BUSINESS_MESSAGES("deleted_business_messages"),
+    GUEST_MESSAGE("guest_message"),
     MESSAGE_REACTION("message_reaction"),
     MESSAGE_REACTION_COUNT("message_reaction_count"),
     INLINE_QUERY("inline_query"),
     CHOSEN_INLINE_RESULT("chosen_inline_result"),
     CALLBACK_QUERY("callback_query"),
+    WIDGET_QUERY("widget_query"),
+    SHARED_WIDGET_QUERY("shared_widget_query"),
     SHIPPING_QUERY("shipping_query"),
     PRE_CHECKOUT_QUERY("pre_checkout_query"),
     PURCHASED_PAID_MEDIA("purchased_paid_media"),
@@ -31,6 +34,8 @@ public enum UpdateType {
     CHAT_BOOST("chat_boost"),
     REMOVED_CHAT_BOOST("removed_chat_boost"),
     MANAGED_BOT("managed_bot"),
+    SUBSCRIPTION("subscription"),
+    STOPPED_MESSAGE_GENERATION("stopped_message_generation"),
     /** A value unknown to this library version; {@link #value()} returns {@code null}. */
     UNKNOWN(null);
 

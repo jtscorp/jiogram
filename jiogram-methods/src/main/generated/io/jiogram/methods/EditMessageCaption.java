@@ -58,19 +58,20 @@ public final class EditMessageCaption implements TelegramMethod<Message> {
      * @param businessConnectionId Unique identifier of the business connection on behalf of which
      *     the message to be edited was sent
      * @param chatId Required if inline_message_id is not specified. Unique identifier for the
-     *     target chat or username of the target channel (in the format &#64;channelusername)
+     *     target chat or username of the target bot, supergroup, or channel in the format
+     *     &#64;username.
      * @param messageId Required if inline_message_id is not specified. Identifier of the message to
-     *     edit
+     *     edit.
      * @param inlineMessageId Required if chat_id and message_id are not specified. Identifier of
-     *     the inline message
+     *     the inline message.
      * @param caption New caption of the message, 0-1024 characters after entities parsing
      * @param parseMode Mode for parsing entities in the message caption. See formatting options for
      *     more details.
      * @param captionEntities A JSON-serialized list of special entities that appear in the caption,
      *     which can be specified instead of parse_mode
-     * @param showCaptionAboveMedia Pass True, if the caption must be shown above the message media.
+     * @param showCaptionAboveMedia Pass True if the caption must be shown above the message media.
      *     Supported only for animation, photo and video messages.
-     * @param replyMarkup A JSON-serialized object for an inline keyboard.
+     * @param replyMarkup A JSON-serialized object for an inline keyboard
      */
     @JsonCreator
     public EditMessageCaption(
@@ -118,21 +119,21 @@ public final class EditMessageCaption implements TelegramMethod<Message> {
 
     /**
      * Required if inline_message_id is not specified. Unique identifier for the target chat or
-     * username of the target channel (in the format &#64;channelusername)
+     * username of the target bot, supergroup, or channel in the format &#64;username.
      */
     public @Nullable ChatId chatId() {
         return chatId;
     }
 
     /**
-     * Required if inline_message_id is not specified. Identifier of the message to edit
+     * Required if inline_message_id is not specified. Identifier of the message to edit.
      */
     public @Nullable Long messageId() {
         return messageId;
     }
 
     /**
-     * Required if chat_id and message_id are not specified. Identifier of the inline message
+     * Required if chat_id and message_id are not specified. Identifier of the inline message.
      */
     public @Nullable String inlineMessageId() {
         return inlineMessageId;
@@ -161,15 +162,15 @@ public final class EditMessageCaption implements TelegramMethod<Message> {
     }
 
     /**
-     * Pass True, if the caption must be shown above the message media. Supported only for
-     * animation, photo and video messages.
+     * Pass True if the caption must be shown above the message media. Supported only for animation,
+     * photo and video messages.
      */
     public @Nullable Boolean showCaptionAboveMedia() {
         return showCaptionAboveMedia;
     }
 
     /**
-     * A JSON-serialized object for an inline keyboard.
+     * A JSON-serialized object for an inline keyboard
      */
     public @Nullable InlineKeyboardMarkup replyMarkup() {
         return replyMarkup;

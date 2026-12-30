@@ -39,9 +39,10 @@ public final class TypeGenerator {
      */
     private static final Map<String, Set<String>> INTERFACE_IMPLEMENTATIONS = Map.of(
             "InputMessageContent", Set.of(
-                    "InputTextMessageContent", "InputLocationMessageContent",
-                    "InputVenueMessageContent", "InputContactMessageContent",
-                    "InputInvoiceMessageContent"
+                    "InputTextMessageContent", "InputRichMessageContent",
+                    "InputLocationMessageContent", "InputVenueMessageContent",
+                    "InputContactMessageContent", "InputInvoiceMessageContent",
+                    "InputWidgetMessageContent", "InputSharedWidgetMessageContent"
             )
     );
 
@@ -102,7 +103,7 @@ public final class TypeGenerator {
 
     private String generateClass(TypeDefinition type) {
         Set<String> imports = new TreeSet<>();
-        List<ValueClass.Field> fields = buildFields(type.name(), type.fields(), null, imports);
+        List<ValueClass.Field> fields = buildFields(type.name(), type.fields(), null, null, imports);
 
         // Collect all interfaces this type should implement
         List<String> interfaces = new ArrayList<>();
@@ -114,12 +115,12 @@ public final class TypeGenerator {
             interfaces.add(additionalIface);
         }
 
-        return classSource(type, interfaces, fields, imports, staticFactory(type.name(), fields, null, null));
+        return classSource(type, interfaces, fields, imports, staticFactory(type.name(), fields, null, null), "");
     }
 
     /** The source file of a value class: package, imports, class comment and declaration. */
     private String classSource(TypeDefinition type, List<String> interfaces, List<ValueClass.Field> fields,
-                               Set<String> imports, String extraMembers) {
+                               Set<String> imports, String extraMembers, String extraAnnotations) {
         ValueClass.addImports(fields, imports);
         StringBuilder sb = new StringBuilder();
         sb.append("package ").append(basePackage).append(";\n\n");
@@ -129,6 +130,7 @@ public final class TypeGenerator {
         sb.append("\n");
         // A class cannot take @param tags: the fields are documented on the constructor and accessors.
         sb.append(Javadoc.render(type.description(), List.of(), type.name()));
+        sb.append(extraAnnotations);
         sb.append(ValueClass.render(type.name(), interfaces, fields, extraMembers));
         return sb.toString();
     }
@@ -141,6 +143,10 @@ public final class TypeGenerator {
         // (e.g. InputMessageContent which has subtypes but no discriminator)
         if (!hasSubtypes) {
             return generatePlainInterface(type);
+        }
+
+        if (isRichTextUnion(type.name())) {
+            return generateRichTextInterface(type);
         }
 
         boolean isValueBasedDiscriminator = isValueBasedDiscriminator(unionInfo);
@@ -275,21 +281,102 @@ public final class TypeGenerator {
         return null;
     }
 
+    private String generateRichTextInterface(TypeDefinition type) {
+        StringBuilder sb = new StringBuilder();
+        sb.append("package ").append(basePackage).append(";\n\n");
+        sb.append("import ").append(JACKSON_ANNOTATION_PACKAGE).append(".JsonValue;\n");
+        sb.append("import ").append(JACKSON_DATABIND_ANNOTATION_PACKAGE).append(".JsonDeserialize;\n");
+        sb.append("import java.util.List;\n");
+        sb.append("import java.util.Objects;\n\n");
+        sb.append(Javadoc.render(type.description(), List.of(), type.name()));
+        sb.append("@JsonDeserialize(using = RichTextDeserializer.class)\n");
+        sb.append("public interface ").append(type.name()).append(" {\n\n");
+        sb.append("    /** Creates a plain-text {@link RichText} value. */\n");
+        sb.append("    static RichText plain(String text) {\n");
+        sb.append("        return new Plain(text);\n");
+        sb.append("    }\n\n");
+        sb.append("    /** Creates a sequence of {@link RichText} values. */\n");
+        sb.append("    static RichText of(List<RichText> items) {\n");
+        sb.append("        return new Sequence(items);\n");
+        sb.append("    }\n\n");
+        sb.append("    /** Creates a sequence of {@link RichText} values. */\n");
+        sb.append("    static RichText of(RichText... items) {\n");
+        sb.append("        return new Sequence(List.of(items));\n");
+        sb.append("    }\n\n");
+        sb.append("    /** Plain string variant of {@link RichText}. */\n");
+        sb.append("    final class Plain implements RichText {\n");
+        sb.append("        private final String text;\n\n");
+        sb.append("        public Plain(String text) {\n");
+        sb.append("            this.text = Objects.requireNonNull(text, \"text must not be null\");\n");
+        sb.append("        }\n\n");
+        sb.append("        @JsonValue\n");
+        sb.append("        public String text() {\n");
+        sb.append("            return text;\n");
+        sb.append("        }\n\n");
+        sb.append("        @Override\n");
+        sb.append("        public boolean equals(Object o) {\n");
+        sb.append("            if (this == o) return true;\n");
+        sb.append("            if (!(o instanceof Plain)) return false;\n");
+        sb.append("            return text.equals(((Plain) o).text);\n");
+        sb.append("        }\n\n");
+        sb.append("        @Override\n");
+        sb.append("        public int hashCode() {\n");
+        sb.append("            return text.hashCode();\n");
+        sb.append("        }\n\n");
+        sb.append("        @Override\n");
+        sb.append("        public String toString() {\n");
+        sb.append("            return \"Plain[text=\" + text + \"]\";\n");
+        sb.append("        }\n");
+        sb.append("    }\n\n");
+        sb.append("    /** Array-of-RichText variant of {@link RichText}. */\n");
+        sb.append("    final class Sequence implements RichText {\n");
+        sb.append("        private final List<RichText> items;\n\n");
+        sb.append("        public Sequence(List<RichText> items) {\n");
+        sb.append("            this.items = List.copyOf(Objects.requireNonNull(items, \"items must not be null\"));\n");
+        sb.append("        }\n\n");
+        sb.append("        @JsonValue\n");
+        sb.append("        public List<RichText> items() {\n");
+        sb.append("            return items;\n");
+        sb.append("        }\n\n");
+        sb.append("        @Override\n");
+        sb.append("        public boolean equals(Object o) {\n");
+        sb.append("            if (this == o) return true;\n");
+        sb.append("            if (!(o instanceof Sequence)) return false;\n");
+        sb.append("            return items.equals(((Sequence) o).items);\n");
+        sb.append("        }\n\n");
+        sb.append("        @Override\n");
+        sb.append("        public int hashCode() {\n");
+        sb.append("            return items.hashCode();\n");
+        sb.append("        }\n\n");
+        sb.append("        @Override\n");
+        sb.append("        public String toString() {\n");
+        sb.append("            return \"Sequence[items=\" + items + \"]\";\n");
+        sb.append("        }\n");
+        sb.append("    }\n");
+        sb.append("}\n");
+        return sb.toString();
+    }
+
     private String generateSubtypeClass(TypeDefinition type) {
-        String parentName = UnionRegistry.parentOf(type.name());
+        List<String> parents = UnionRegistry.parentsOf(type.name());
+        String parentName = parents.get(0);
         UnionRegistry.UnionInfo parentInfo = UnionRegistry.get(parentName);
 
-        // The discriminator is read into the field (the union is visible = true)
-        // but never written from it: Jackson already writes the type id for the
-        // concrete class, so serializing the field too would duplicate the key.
-        String writeOnlyField = isValueBasedDiscriminator(parentInfo) ? null : parentInfo.discriminator();
+        boolean skipWriteDiscriminator = !isValueBasedDiscriminator(parentInfo) && !isRichTextUnion(parentName);
+        String writeOnlyField = skipWriteDiscriminator ? parentInfo.discriminator() : null;
+        String fixedField = isValueBasedDiscriminator(parentInfo) ? null : parentInfo.discriminator();
 
         Set<String> imports = new TreeSet<>();
-        List<ValueClass.Field> fields = buildFields(type.name(), type.fields(), writeOnlyField, imports);
-        String factory = staticFactory(type.name(), fields, writeOnlyField,
-                writeOnlyField == null ? null : discriminatorValue(type.name(), parentName, fields));
+        String extraAnnotations = "";
+        if (isRichTextUnion(parentName)) {
+            imports.add(JACKSON_DATABIND_ANNOTATION_PACKAGE + ".JsonDeserialize");
+            extraAnnotations = "@JsonDeserialize\n";
+        }
+        List<ValueClass.Field> fields = buildFields(type.name(), type.fields(), writeOnlyField, fixedField, imports);
+        String factory = staticFactory(type.name(), fields, fixedField,
+                fixedField == null ? null : discriminatorValue(type.name(), parentName, fields));
 
-        return classSource(type, List.of(parentName), fields, imports, factory);
+        return classSource(type, parents, fields, imports, factory, extraAnnotations);
     }
 
     /**
@@ -310,6 +397,9 @@ public final class TypeGenerator {
         sb.append("import ").append(JACKSON_ANNOTATION_PACKAGE).append(".JsonAnySetter;\n");
         sb.append("import ").append(JACKSON_ANNOTATION_PACKAGE).append(".JsonCreator;\n");
         sb.append("import ").append(JACKSON_ANNOTATION_PACKAGE).append(".JsonProperty;\n");
+        if (isRichTextUnion(parentName)) {
+            sb.append("import ").append(JACKSON_DATABIND_ANNOTATION_PACKAGE).append(".JsonDeserialize;\n");
+        }
         sb.append("import ").append(JACKSON_DATABIND_ANNOTATION_PACKAGE).append(".JsonSerialize;\n");
         sb.append("import java.util.Collections;\n");
         sb.append("import java.util.LinkedHashMap;\n");
@@ -321,6 +411,9 @@ public final class TypeGenerator {
         sb.append(" * Holds the raw {@code ").append(discriminator)
                 .append("} value and all other fields as they were received.\n");
         sb.append(" */\n");
+        if (isRichTextUnion(parentName)) {
+            sb.append("@JsonDeserialize\n");
+        }
         sb.append("@JsonSerialize(using = UnknownVariant.Serializer.class)\n");
         sb.append("public final class ").append(name).append(" implements ").append(parentName)
                 .append(", UnknownVariant {\n\n");
@@ -409,6 +502,10 @@ public final class TypeGenerator {
         return unionInfo.subtypes().containsKey("nonzero");
     }
 
+    private static boolean isRichTextUnion(String typeName) {
+        return "RichText".equals(typeName);
+    }
+
     /**
      * Resolves the type of each schema field, collecting the imports the types need.
      *
@@ -416,13 +513,14 @@ public final class TypeGenerator {
      *                       discriminator of a subtype), or {@code null}
      */
     private List<ValueClass.Field> buildFields(String ownerTypeName, List<FieldDefinition> fields,
-                                               String writeOnlyField, Set<String> imports) {
+                                               String writeOnlyField, String fixedField, Set<String> imports) {
         List<ValueClass.Field> result = new ArrayList<>();
         for (FieldDefinition field : fields) {
             TypeName javaType = typeMapper.resolveTypeField(ownerTypeName, field);
             String typeString = resolveTypeString(javaType, imports);
             boolean nullable = !field.required() && !javaType.isPrimitive();
-            result.add(new ValueClass.Field(field, typeString, nullable, field.name().equals(writeOnlyField)));
+            result.add(new ValueClass.Field(field, typeString, nullable,
+                    field.name().equals(writeOnlyField), field.name().equals(fixedField)));
         }
         return result;
     }

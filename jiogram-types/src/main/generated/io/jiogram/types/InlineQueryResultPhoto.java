@@ -71,7 +71,7 @@ public final class InlineQueryResultPhoto implements InlineQueryResult {
      * @param type Type of the result, must be photo
      * @param id Unique identifier for this result, 1-64 bytes
      * @param photoUrl A valid URL of the photo. Photo must be in JPEG format. Photo size must not
-     *     exceed 5MB
+     *     exceed 5MB.
      * @param thumbnailUrl URL of the thumbnail for the photo
      * @param photoWidth Width of the photo
      * @param photoHeight Height of the photo
@@ -82,7 +82,7 @@ public final class InlineQueryResultPhoto implements InlineQueryResult {
      *     more details.
      * @param captionEntities List of special entities that appear in the caption, which can be
      *     specified instead of parse_mode
-     * @param showCaptionAboveMedia Pass True, if the caption must be shown above the message media
+     * @param showCaptionAboveMedia Pass True if the caption must be shown above the message media
      * @param replyMarkup Inline keyboard attached to the message
      * @param inputMessageContent Content of the message to be sent instead of the photo
      */
@@ -137,7 +137,7 @@ public final class InlineQueryResultPhoto implements InlineQueryResult {
     }
 
     /**
-     * A valid URL of the photo. Photo must be in JPEG format. Photo size must not exceed 5MB
+     * A valid URL of the photo. Photo must be in JPEG format. Photo size must not exceed 5MB.
      */
     public String photoUrl() {
         return photoUrl;
@@ -201,7 +201,7 @@ public final class InlineQueryResultPhoto implements InlineQueryResult {
     }
 
     /**
-     * Pass True, if the caption must be shown above the message media
+     * Pass True if the caption must be shown above the message media
      */
     public @Nullable Boolean showCaptionAboveMedia() {
         return showCaptionAboveMedia;

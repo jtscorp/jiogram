@@ -47,8 +47,8 @@ public final class SendGift implements TelegramMethod<Boolean> {
      *
      * @param userId Required if chat_id is not specified. Unique identifier of the target user who
      *     will receive the gift.
-     * @param chatId Required if user_id is not specified. Unique identifier for the chat or
-     *     username of the channel (in the format &#64;channelusername) that will receive the gift.
+     * @param chatId Required if user_id is not specified. Unique identifier for the chat that will
+     *     receive the gift or username of the channel in the format &#64;username.
      * @param giftId Identifier of the gift; limited gifts can't be sent to channel chats
      * @param payForUpgrade Pass True to pay for the gift upgrade from the bot's balance, thereby
      *     making the upgrade free for the receiver
@@ -101,8 +101,8 @@ public final class SendGift implements TelegramMethod<Boolean> {
     }
 
     /**
-     * Required if user_id is not specified. Unique identifier for the chat or username of the
-     * channel (in the format &#64;channelusername) that will receive the gift.
+     * Required if user_id is not specified. Unique identifier for the chat that will receive the
+     * gift or username of the channel in the format &#64;username.
      */
     public @Nullable ChatId chatId() {
         return chatId;

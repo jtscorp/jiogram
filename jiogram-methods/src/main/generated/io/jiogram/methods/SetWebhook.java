@@ -58,7 +58,7 @@ public final class SetWebhook implements TelegramMethod<Boolean> {
     /**
      * Creates a new {@code SetWebhook} instance.
      *
-     * @param url HTTPS URL to send updates to. Use an empty string to remove webhook integration
+     * @param url HTTPS URL to send updates to. Use an empty string to remove webhook integration.
      * @param certificate Upload your public key certificate so that the root certificate in use can
      *     be checked. See our self-signed guide for details.
      * @param ipAddress The fixed IP address which will be used to send webhook requests instead of
@@ -112,7 +112,7 @@ public final class SetWebhook implements TelegramMethod<Boolean> {
     }
 
     /**
-     * HTTPS URL to send updates to. Use an empty string to remove webhook integration
+     * HTTPS URL to send updates to. Use an empty string to remove webhook integration.
      */
     public String url() {
         return url;

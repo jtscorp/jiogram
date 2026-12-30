@@ -1,5 +1,6 @@
 package io.jiogram.dispatcher;
 
+import io.jiogram.types.BotSubscriptionUpdated;
 import io.jiogram.types.CallbackQuery;
 import io.jiogram.types.BusinessConnection;
 import io.jiogram.types.BusinessMessagesDeleted;
@@ -11,13 +12,16 @@ import io.jiogram.types.ChosenInlineResult;
 import io.jiogram.types.InlineQuery;
 import io.jiogram.types.ManagedBotUpdated;
 import io.jiogram.types.Message;
+import io.jiogram.types.MessageGenerationStopped;
 import io.jiogram.types.MessageReactionCountUpdated;
 import io.jiogram.types.MessageReactionUpdated;
 import io.jiogram.types.PaidMediaPurchased;
 import io.jiogram.types.Poll;
 import io.jiogram.types.PollAnswer;
 import io.jiogram.types.PreCheckoutQuery;
+import io.jiogram.types.SharedWidgetQuery;
 import io.jiogram.types.ShippingQuery;
+import io.jiogram.types.WidgetQuery;
 import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 
@@ -166,6 +170,26 @@ public class Router {
         return new HandlerBuilder<>(managedBotObserver());
     }
 
+    public HandlerBuilder<Message> onGuestMessage() {
+        return new HandlerBuilder<>(guestMessageObserver());
+    }
+
+    public HandlerBuilder<WidgetQuery> onWidgetQuery() {
+        return new HandlerBuilder<>(widgetQueryObserver());
+    }
+
+    public HandlerBuilder<SharedWidgetQuery> onSharedWidgetQuery() {
+        return new HandlerBuilder<>(sharedWidgetQueryObserver());
+    }
+
+    public HandlerBuilder<MessageGenerationStopped> onStoppedMessageGeneration() {
+        return new HandlerBuilder<>(stoppedMessageGenerationObserver());
+    }
+
+    public HandlerBuilder<BotSubscriptionUpdated> onSubscription() {
+        return new HandlerBuilder<>(subscriptionObserver());
+    }
+
     // -- Direct observer access --
 
     @SuppressWarnings("unchecked")
@@ -286,6 +310,31 @@ public class Router {
     @SuppressWarnings("unchecked")
     public EventObserver<ManagedBotUpdated> managedBotObserver() {
         return (EventObserver<ManagedBotUpdated>) observer(EventType.MANAGED_BOT);
+    }
+
+    @SuppressWarnings("unchecked")
+    public EventObserver<Message> guestMessageObserver() {
+        return (EventObserver<Message>) observer(EventType.GUEST_MESSAGE);
+    }
+
+    @SuppressWarnings("unchecked")
+    public EventObserver<WidgetQuery> widgetQueryObserver() {
+        return (EventObserver<WidgetQuery>) observer(EventType.WIDGET_QUERY);
+    }
+
+    @SuppressWarnings("unchecked")
+    public EventObserver<SharedWidgetQuery> sharedWidgetQueryObserver() {
+        return (EventObserver<SharedWidgetQuery>) observer(EventType.SHARED_WIDGET_QUERY);
+    }
+
+    @SuppressWarnings("unchecked")
+    public EventObserver<MessageGenerationStopped> stoppedMessageGenerationObserver() {
+        return (EventObserver<MessageGenerationStopped>) observer(EventType.STOPPED_MESSAGE_GENERATION);
+    }
+
+    @SuppressWarnings("unchecked")
+    public EventObserver<BotSubscriptionUpdated> subscriptionObserver() {
+        return (EventObserver<BotSubscriptionUpdated>) observer(EventType.SUBSCRIPTION);
     }
 
     /**

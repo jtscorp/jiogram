@@ -23,8 +23,8 @@ public final class LeaveChat implements TelegramMethod<Boolean> {
      * Creates a new {@code LeaveChat} instance.
      *
      * @param chatId Unique identifier for the target chat or username of the target supergroup or
-     *     channel (in the format &#64;channelusername). Channel direct messages chats aren't
-     *     supported; leave the corresponding channel instead.
+     *     channel in the format &#64;username. Channel direct messages chats aren't supported;
+     *     leave the corresponding channel instead.
      */
     @JsonCreator
     public LeaveChat(
@@ -43,9 +43,9 @@ public final class LeaveChat implements TelegramMethod<Boolean> {
     }
 
     /**
-     * Unique identifier for the target chat or username of the target supergroup or channel (in the
-     * format &#64;channelusername). Channel direct messages chats aren't supported; leave the
-     * corresponding channel instead.
+     * Unique identifier for the target chat or username of the target supergroup or channel in the
+     * format &#64;username. Channel direct messages chats aren't supported; leave the corresponding
+     * channel instead.
      */
     public ChatId chatId() {
         return chatId;

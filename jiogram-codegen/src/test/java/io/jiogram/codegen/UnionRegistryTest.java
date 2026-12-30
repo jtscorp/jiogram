@@ -130,9 +130,20 @@ class UnionRegistryTest {
     // ---- all() ----
 
     @Test
-    void all_returns21Unions() {
+    void all_returns29Unions() {
         Map<String, UnionInfo> allUnions = UnionRegistry.all();
-        assertEquals(21, allUnions.size());
+        assertEquals(29, allUnions.size());
+    }
+
+    @Test
+    void sharedSubtypes_reportAllParentsInRegistrationOrder() {
+        assertEquals("InputMedia", UnionRegistry.parentOf("InputMediaPhoto"));
+        assertEquals(List.of("InputMedia", "InputPollMedia", "InputPollOptionMedia"),
+                UnionRegistry.parentsOf("InputMediaPhoto"));
+        assertEquals(List.of("InputPollMedia", "InputPollOptionMedia"),
+                UnionRegistry.parentsOf("InputMediaLocation"));
+        assertEquals(List.of("InputPollOptionMedia"),
+                UnionRegistry.parentsOf("InputMediaSticker"));
     }
 
     @Test

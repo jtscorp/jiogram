@@ -9,7 +9,7 @@ import java.util.Objects;
 import org.jspecify.annotations.Nullable;
 
 /**
- * This object represents a video message (available in Telegram apps as of v.4.0).
+ * This object represents a video message.
  *
  * @see <a href="https://core.telegram.org/bots/api#videonote">VideoNote in the Bot API</a>
  */

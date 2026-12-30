@@ -36,6 +36,9 @@ public final class ChatJoinRequest {
     @JsonProperty("invite_link")
     private final @Nullable ChatInviteLink inviteLink;
 
+    @JsonProperty("query_id")
+    private final @Nullable String queryId;
+
     /**
      * Creates a new {@code ChatJoinRequest} instance.
      *
@@ -48,8 +51,11 @@ public final class ChatJoinRequest {
      *     bot can use this identifier for 5 minutes to send messages until the join request is
      *     processed, assuming no other administrator contacted the user.
      * @param date Date the request was sent in Unix time
-     * @param bio Bio of the user.
+     * @param bio Bio of the user
      * @param inviteLink Chat invite link that was used by the user to send the join request
+     * @param queryId Identifier of the join request query; for bots assigned to process join
+     *     requests only. If present, then the bot must call sendChatJoinRequestWebApp or directly
+     *     call answerChatJoinRequestQuery within 10 seconds.
      */
     @JsonCreator
     public ChatJoinRequest(
@@ -58,17 +64,19 @@ public final class ChatJoinRequest {
             @JsonProperty("user_chat_id") long userChatId,
             @JsonProperty("date") long date,
             @JsonProperty("bio") @Nullable String bio,
-            @JsonProperty("invite_link") @Nullable ChatInviteLink inviteLink) {
+            @JsonProperty("invite_link") @Nullable ChatInviteLink inviteLink,
+            @JsonProperty("query_id") @Nullable String queryId) {
         this.chat = chat;
         this.from = from;
         this.userChatId = userChatId;
         this.date = date;
         this.bio = bio;
         this.inviteLink = inviteLink;
+        this.queryId = queryId;
     }
 
     public static ChatJoinRequest of(Chat chat, User from, long userChatId, long date) {
-        return new ChatJoinRequest(chat, from, userChatId, date, null, null);
+        return new ChatJoinRequest(chat, from, userChatId, date, null, null, null);
     }
 
     /**
@@ -105,7 +113,7 @@ public final class ChatJoinRequest {
     }
 
     /**
-     * Bio of the user.
+     * Bio of the user
      */
     public @Nullable String bio() {
         return bio;
@@ -118,28 +126,41 @@ public final class ChatJoinRequest {
         return inviteLink;
     }
 
+    /**
+     * Identifier of the join request query; for bots assigned to process join requests only. If
+     * present, then the bot must call sendChatJoinRequestWebApp or directly call
+     * answerChatJoinRequestQuery within 10 seconds.
+     */
+    public @Nullable String queryId() {
+        return queryId;
+    }
+
     public ChatJoinRequest withChat(Chat chat) {
-        return new ChatJoinRequest(chat, from, userChatId, date, bio, inviteLink);
+        return new ChatJoinRequest(chat, from, userChatId, date, bio, inviteLink, queryId);
     }
 
     public ChatJoinRequest withFrom(User from) {
-        return new ChatJoinRequest(chat, from, userChatId, date, bio, inviteLink);
+        return new ChatJoinRequest(chat, from, userChatId, date, bio, inviteLink, queryId);
     }
 
     public ChatJoinRequest withUserChatId(long userChatId) {
-        return new ChatJoinRequest(chat, from, userChatId, date, bio, inviteLink);
+        return new ChatJoinRequest(chat, from, userChatId, date, bio, inviteLink, queryId);
     }
 
     public ChatJoinRequest withDate(long date) {
-        return new ChatJoinRequest(chat, from, userChatId, date, bio, inviteLink);
+        return new ChatJoinRequest(chat, from, userChatId, date, bio, inviteLink, queryId);
     }
 
     public ChatJoinRequest withBio(@Nullable String bio) {
-        return new ChatJoinRequest(chat, from, userChatId, date, bio, inviteLink);
+        return new ChatJoinRequest(chat, from, userChatId, date, bio, inviteLink, queryId);
     }
 
     public ChatJoinRequest withInviteLink(@Nullable ChatInviteLink inviteLink) {
-        return new ChatJoinRequest(chat, from, userChatId, date, bio, inviteLink);
+        return new ChatJoinRequest(chat, from, userChatId, date, bio, inviteLink, queryId);
+    }
+
+    public ChatJoinRequest withQueryId(@Nullable String queryId) {
+        return new ChatJoinRequest(chat, from, userChatId, date, bio, inviteLink, queryId);
     }
 
     @Override
@@ -156,12 +177,13 @@ public final class ChatJoinRequest {
                 && this.userChatId == that.userChatId
                 && this.date == that.date
                 && Objects.equals(this.bio, that.bio)
-                && Objects.equals(this.inviteLink, that.inviteLink);
+                && Objects.equals(this.inviteLink, that.inviteLink)
+                && Objects.equals(this.queryId, that.queryId);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(this.chat, this.from, this.userChatId, this.date, this.bio, this.inviteLink);
+        return Objects.hash(this.chat, this.from, this.userChatId, this.date, this.bio, this.inviteLink, this.queryId);
     }
 
     @Override
@@ -172,6 +194,7 @@ public final class ChatJoinRequest {
                 + ", date=" + this.date
                 + ", bio=" + this.bio
                 + ", inviteLink=" + this.inviteLink
+                + ", queryId=" + this.queryId
                 + "]";
     }
 }

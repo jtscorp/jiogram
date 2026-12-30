@@ -81,7 +81,7 @@ public final class InlineQueryResultMpeg4Gif implements InlineQueryResult {
      * @param thumbnailUrl URL of the static (JPEG or GIF) or animated (MPEG4) thumbnail for the
      *     result
      * @param thumbnailMimeType MIME type of the thumbnail, must be one of 'image/jpeg',
-     *     'image/gif', or 'video/mp4'. Defaults to 'image/jpeg'
+     *     'image/gif', or 'video/mp4'. Defaults to 'image/jpeg'.
      * @param title Title for the result
      * @param caption Caption of the MPEG-4 file to be sent, 0-1024 characters after entities
      *     parsing
@@ -89,7 +89,7 @@ public final class InlineQueryResultMpeg4Gif implements InlineQueryResult {
      *     details.
      * @param captionEntities List of special entities that appear in the caption, which can be
      *     specified instead of parse_mode
-     * @param showCaptionAboveMedia Pass True, if the caption must be shown above the message media
+     * @param showCaptionAboveMedia Pass True if the caption must be shown above the message media
      * @param replyMarkup Inline keyboard attached to the message
      * @param inputMessageContent Content of the message to be sent instead of the video animation
      */
@@ -182,7 +182,7 @@ public final class InlineQueryResultMpeg4Gif implements InlineQueryResult {
 
     /**
      * MIME type of the thumbnail, must be one of 'image/jpeg', 'image/gif', or 'video/mp4'.
-     * Defaults to 'image/jpeg'
+     * Defaults to 'image/jpeg'.
      */
     public @Nullable ThumbnailMimeType thumbnailMimeType() {
         return thumbnailMimeType;
@@ -218,7 +218,7 @@ public final class InlineQueryResultMpeg4Gif implements InlineQueryResult {
     }
 
     /**
-     * Pass True, if the caption must be shown above the message media
+     * Pass True if the caption must be shown above the message media
      */
     public @Nullable Boolean showCaptionAboveMedia() {
         return showCaptionAboveMedia;

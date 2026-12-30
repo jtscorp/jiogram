@@ -22,24 +22,8 @@ class RouterTest {
      * Creates a minimal Message for testing. All nullable fields are null.
      */
     static Message testMessage(String text) {
-        var chat = new Chat(1L, ChatType.PRIVATE, null, null, null, null, null, null);
-        return new Message(
-                1L, null, null, null, null, null, null, null,
-                0L, null, chat, null, null, null, null, null,
-                null, null, null, null, null, null, null, null,
-                null, null, null, null,
-                text,
-                null, null, null, null, null, null, null, null,
-                null, null, null, null, null, null, null, null,
-                null, null, null, null, null, null, null, null,
-                null, null, null, null, null, null, null, null,
-                null, null, null, null, null, null, null, null,
-                null, null, null, null, null, null, null, null,
-                null, null, null, null, null, null, null, null,
-                null, null, null, null, null, null, null, null,
-                null, null, null, null, null, null, null, null,
-                null, null, null, null, null, null, null, null, null
-        );
+        var chat = Chat.of(1L, ChatType.PRIVATE);
+        return Message.of(1L, 0L, chat).withText(text);
     }
 
     @Test

@@ -27,10 +27,10 @@ public final class SetChatMenuButton implements TelegramMethod<Boolean> {
     /**
      * Creates a new {@code SetChatMenuButton} instance.
      *
-     * @param chatId Unique identifier for the target private chat. If not specified, default bot's
-     *     menu button will be changed
+     * @param chatId Unique identifier for the target private chat. If not specified, the bot's
+     *     default menu button will be changed.
      * @param menuButton A JSON-serialized object for the bot's new menu button. Defaults to
-     *     MenuButtonDefault
+     *     MenuButtonDefault.
      */
     @JsonCreator
     public SetChatMenuButton(
@@ -55,15 +55,15 @@ public final class SetChatMenuButton implements TelegramMethod<Boolean> {
     }
 
     /**
-     * Unique identifier for the target private chat. If not specified, default bot's menu button
-     * will be changed
+     * Unique identifier for the target private chat. If not specified, the bot's default menu
+     * button will be changed.
      */
     public @Nullable Long chatId() {
         return chatId;
     }
 
     /**
-     * A JSON-serialized object for the bot's new menu button. Defaults to MenuButtonDefault
+     * A JSON-serialized object for the bot's new menu button. Defaults to MenuButtonDefault.
      */
     public @Nullable MenuButton menuButton() {
         return menuButton;

@@ -42,12 +42,13 @@ public final class StopMessageLiveLocation implements TelegramMethod<Message> {
      * @param businessConnectionId Unique identifier of the business connection on behalf of which
      *     the message to be edited was sent
      * @param chatId Required if inline_message_id is not specified. Unique identifier for the
-     *     target chat or username of the target channel (in the format &#64;channelusername)
+     *     target chat or username of the target bot, supergroup, or channel in the format
+     *     &#64;username.
      * @param messageId Required if inline_message_id is not specified. Identifier of the message
-     *     with live location to stop
+     *     with live location to stop.
      * @param inlineMessageId Required if chat_id and message_id are not specified. Identifier of
-     *     the inline message
-     * @param replyMarkup A JSON-serialized object for a new inline keyboard.
+     *     the inline message.
+     * @param replyMarkup A JSON-serialized object for a new inline keyboard
      */
     @JsonCreator
     public StopMessageLiveLocation(
@@ -87,7 +88,7 @@ public final class StopMessageLiveLocation implements TelegramMethod<Message> {
 
     /**
      * Required if inline_message_id is not specified. Unique identifier for the target chat or
-     * username of the target channel (in the format &#64;channelusername)
+     * username of the target bot, supergroup, or channel in the format &#64;username.
      */
     public @Nullable ChatId chatId() {
         return chatId;
@@ -95,21 +96,21 @@ public final class StopMessageLiveLocation implements TelegramMethod<Message> {
 
     /**
      * Required if inline_message_id is not specified. Identifier of the message with live location
-     * to stop
+     * to stop.
      */
     public @Nullable Long messageId() {
         return messageId;
     }
 
     /**
-     * Required if chat_id and message_id are not specified. Identifier of the inline message
+     * Required if chat_id and message_id are not specified. Identifier of the inline message.
      */
     public @Nullable String inlineMessageId() {
         return inlineMessageId;
     }
 
     /**
-     * A JSON-serialized object for a new inline keyboard.
+     * A JSON-serialized object for a new inline keyboard
      */
     public @Nullable InlineKeyboardMarkup replyMarkup() {
         return replyMarkup;

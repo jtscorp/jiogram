@@ -47,8 +47,10 @@ public final class InlineQuery {
      * @param chatType Type of the chat from which the inline query was sent. Can be either 'sender'
      *     for a private chat with the inline query sender, 'private', 'group', 'supergroup', or
      *     'channel'. The chat type should be always known for requests sent from official clients
-     *     and most third-party clients, unless the request was sent from a secret chat
-     * @param location Sender location, only for bots that request user location
+     *     and most third-party clients, unless the request was sent from a secret chat.
+     * @param location Sender location, only for bots that enabled user location requests via
+     *     &#64;BotFather or using the parameter needs_inline_query_location of the method
+     *     setMySettings
      */
     @JsonCreator
     public InlineQuery(
@@ -102,14 +104,15 @@ public final class InlineQuery {
      * Type of the chat from which the inline query was sent. Can be either 'sender' for a private
      * chat with the inline query sender, 'private', 'group', 'supergroup', or 'channel'. The chat
      * type should be always known for requests sent from official clients and most third-party
-     * clients, unless the request was sent from a secret chat
+     * clients, unless the request was sent from a secret chat.
      */
     public @Nullable InlineQueryChatType chatType() {
         return chatType;
     }
 
     /**
-     * Sender location, only for bots that request user location
+     * Sender location, only for bots that enabled user location requests via &#64;BotFather or
+     * using the parameter needs_inline_query_location of the method setMySettings
      */
     public @Nullable Location location() {
         return location;

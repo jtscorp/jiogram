@@ -35,7 +35,7 @@ public final class LinkPreviewOptions {
      *
      * @param isDisabled True, if the link preview is disabled
      * @param url URL to use for the link preview. If empty, then the first URL found in the message
-     *     text will be used
+     *     text will be used.
      * @param preferSmallMedia True, if the media in the link preview is supposed to be shrunk;
      *     ignored if the URL isn't explicitly specified or media size change isn't supported for
      *     the preview
@@ -72,7 +72,7 @@ public final class LinkPreviewOptions {
 
     /**
      * URL to use for the link preview. If empty, then the first URL found in the message text will
-     * be used
+     * be used.
      */
     public @Nullable String url() {
         return url;

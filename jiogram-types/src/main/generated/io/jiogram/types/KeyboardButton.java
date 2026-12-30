@@ -56,7 +56,7 @@ public final class KeyboardButton {
      * Creates a new {@code KeyboardButton} instance.
      *
      * @param text Text of the button. If none of the fields other than text, icon_custom_emoji_id,
-     *     and style are used, it will be sent as a message when the button is pressed
+     *     and style are used, it will be sent as a message when the button is pressed.
      * @param iconCustomEmojiId Unique identifier of the custom emoji shown before the text of the
      *     button. Can only be used by bots that purchased additional usernames on Fragment or in
      *     the messages directly sent by the bot to private, group and supergroup chats if the owner
@@ -71,7 +71,8 @@ public final class KeyboardButton {
      *     Available in private chats only.
      * @param requestManagedBot If specified, pressing the button will ask the user to create and
      *     share a bot that will be managed by the current bot. Available for bots that enabled
-     *     management of other bots in the &#64;BotFather Mini App. Available in private chats only.
+     *     management of other bots in the &#64;BotFather Mini App or using the parameter
+     *     can_manage_bots of the method setMySettings. Available in private chats only.
      * @param requestContact If True, the user's phone number will be sent as a contact when the
      *     button is pressed. Available in private chats only.
      * @param requestLocation If True, the user's current location will be sent when the button is
@@ -112,7 +113,7 @@ public final class KeyboardButton {
 
     /**
      * Text of the button. If none of the fields other than text, icon_custom_emoji_id, and style
-     * are used, it will be sent as a message when the button is pressed
+     * are used, it will be sent as a message when the button is pressed.
      */
     public String text() {
         return text;
@@ -157,7 +158,8 @@ public final class KeyboardButton {
     /**
      * If specified, pressing the button will ask the user to create and share a bot that will be
      * managed by the current bot. Available for bots that enabled management of other bots in the
-     * &#64;BotFather Mini App. Available in private chats only.
+     * &#64;BotFather Mini App or using the parameter can_manage_bots of the method setMySettings.
+     * Available in private chats only.
      */
     public @Nullable KeyboardButtonRequestManagedBot requestManagedBot() {
         return requestManagedBot;

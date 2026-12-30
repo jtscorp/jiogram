@@ -37,8 +37,8 @@ public final class PinChatMessage implements TelegramMethod<Boolean> {
      *
      * @param businessConnectionId Unique identifier of the business connection on behalf of which
      *     the message will be pinned
-     * @param chatId Unique identifier for the target chat or username of the target channel (in the
-     *     format &#64;channelusername)
+     * @param chatId Unique identifier for the target chat or username of the target channel in the
+     *     format &#64;username
      * @param messageId Identifier of a message to pin
      * @param disableNotification Pass True if it is not necessary to send a notification to all
      *     chat members about the new pinned message. Notifications are always disabled in channels
@@ -78,8 +78,8 @@ public final class PinChatMessage implements TelegramMethod<Boolean> {
     }
 
     /**
-     * Unique identifier for the target chat or username of the target channel (in the format
-     * &#64;channelusername)
+     * Unique identifier for the target chat or username of the target channel in the format
+     * &#64;username
      */
     public ChatId chatId() {
         return chatId;

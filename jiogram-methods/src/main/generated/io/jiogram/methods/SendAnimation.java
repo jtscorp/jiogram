@@ -5,6 +5,7 @@ import com.fasterxml.jackson.annotation.JsonAutoDetect.Visibility;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import io.jiogram.types.ChatId;
+import io.jiogram.types.EphemeralMessageParameters;
 import io.jiogram.types.InputFileOrString;
 import io.jiogram.types.Message;
 import io.jiogram.types.MessageEntity;
@@ -31,13 +32,16 @@ public final class SendAnimation implements TelegramMethod<Message> {
     private final @Nullable String businessConnectionId;
 
     @JsonProperty("chat_id")
-    private final ChatId chatId;
+    private final @Nullable ChatId chatId;
 
     @JsonProperty("message_thread_id")
     private final @Nullable Long messageThreadId;
 
     @JsonProperty("direct_messages_topic_id")
     private final @Nullable Long directMessagesTopicId;
+
+    @JsonProperty("ephemeral_message_parameters")
+    private final @Nullable EphemeralMessageParameters ephemeralMessageParameters;
 
     @JsonProperty("animation")
     private final InputFileOrString animation;
@@ -95,12 +99,15 @@ public final class SendAnimation implements TelegramMethod<Message> {
      *
      * @param businessConnectionId Unique identifier of the business connection on behalf of which
      *     the message will be sent
-     * @param chatId Unique identifier for the target chat or username of the target channel (in the
-     *     format &#64;channelusername)
+     * @param chatId Unique identifier for the target chat or username of the target bot,
+     *     supergroup, or channel in the format &#64;username; required unless the message is sent
+     *     as an ephemeral reply to a callback query
      * @param messageThreadId Unique identifier for the target message thread (topic) of a forum;
      *     for forum supergroups and private chats of bots with forum topic mode enabled only
      * @param directMessagesTopicId Identifier of the direct messages topic to which the message
      *     will be sent; required if the message is sent to a direct messages chat
+     * @param ephemeralMessageParameters A JSON-serialized object containing the parameters of the
+     *     ephemeral message to send
      * @param animation Animation to send. Pass a file_id as String to send an animation that exists
      *     on the Telegram servers (recommended), pass an HTTP URL as a String for Telegram to get
      *     an animation from the Internet, or upload a new animation using multipart/form-data. More
@@ -121,14 +128,14 @@ public final class SendAnimation implements TelegramMethod<Message> {
      *     for more details.
      * @param captionEntities A JSON-serialized list of special entities that appear in the caption,
      *     which can be specified instead of parse_mode
-     * @param showCaptionAboveMedia Pass True, if the caption must be shown above the message media
+     * @param showCaptionAboveMedia Pass True if the caption must be shown above the message media
      * @param hasSpoiler Pass True if the animation needs to be covered with a spoiler animation
      * @param disableNotification Sends the message silently. Users will receive a notification with
      *     no sound.
      * @param protectContent Protects the contents of the sent message from forwarding and saving
      * @param allowPaidBroadcast Pass True to allow up to 1000 messages per second, ignoring
      *     broadcasting limits for a fee of 0.1 Telegram Stars per message. The relevant Stars will
-     *     be withdrawn from the bot's balance
+     *     be withdrawn from the bot's balance.
      * @param messageEffectId Unique identifier of the message effect to be added to the message;
      *     for private chats only
      * @param suggestedPostParameters A JSON-serialized object containing the parameters of the
@@ -137,14 +144,15 @@ public final class SendAnimation implements TelegramMethod<Message> {
      * @param replyParameters Description of the message to reply to
      * @param replyMarkup Additional interface options. A JSON-serialized object for an inline
      *     keyboard, custom reply keyboard, instructions to remove a reply keyboard or to force a
-     *     reply from the user
+     *     reply from the user.
      */
     @JsonCreator
     public SendAnimation(
             @JsonProperty("business_connection_id") @Nullable String businessConnectionId,
-            @JsonProperty("chat_id") ChatId chatId,
+            @JsonProperty("chat_id") @Nullable ChatId chatId,
             @JsonProperty("message_thread_id") @Nullable Long messageThreadId,
             @JsonProperty("direct_messages_topic_id") @Nullable Long directMessagesTopicId,
+            @JsonProperty("ephemeral_message_parameters") @Nullable EphemeralMessageParameters ephemeralMessageParameters,
             @JsonProperty("animation") InputFileOrString animation,
             @JsonProperty("duration") @Nullable Long duration,
             @JsonProperty("width") @Nullable Long width,
@@ -166,6 +174,7 @@ public final class SendAnimation implements TelegramMethod<Message> {
         this.chatId = chatId;
         this.messageThreadId = messageThreadId;
         this.directMessagesTopicId = directMessagesTopicId;
+        this.ephemeralMessageParameters = ephemeralMessageParameters;
         this.animation = animation;
         this.duration = duration;
         this.width = width;
@@ -195,8 +204,12 @@ public final class SendAnimation implements TelegramMethod<Message> {
         return "Message";
     }
 
+    public static SendAnimation of(InputFileOrString animation) {
+        return new SendAnimation(null, null, null, null, null, animation, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null);
+    }
+
     public static SendAnimation of(ChatId chatId, InputFileOrString animation) {
-        return new SendAnimation(null, chatId, null, null, animation, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null);
+        return new SendAnimation(null, chatId, null, null, null, animation, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null);
     }
 
     /**
@@ -204,14 +217,14 @@ public final class SendAnimation implements TelegramMethod<Message> {
      * messages topic when it came from one.
      */
     public static SendAnimation answer(Message message, InputFileOrString animation) {
-        return new SendAnimation(ReplyTarget.businessConnectionId(message), ReplyTarget.chatId(message), ReplyTarget.messageThreadId(message), ReplyTarget.directMessagesTopicId(message), animation, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null);
+        return new SendAnimation(ReplyTarget.businessConnectionId(message), ReplyTarget.chatId(message), ReplyTarget.messageThreadId(message), ReplyTarget.directMessagesTopicId(message), null, animation, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null);
     }
 
     /**
      * Like {@code answer}, as a reply to {@code message}.
      */
     public static SendAnimation reply(Message message, InputFileOrString animation) {
-        return new SendAnimation(ReplyTarget.businessConnectionId(message), ReplyTarget.chatId(message), ReplyTarget.messageThreadId(message), ReplyTarget.directMessagesTopicId(message), animation, null, null, null, null, null, null, null, null, null, null, null, null, null, null, ReplyTarget.replyTo(message), null);
+        return new SendAnimation(ReplyTarget.businessConnectionId(message), ReplyTarget.chatId(message), ReplyTarget.messageThreadId(message), ReplyTarget.directMessagesTopicId(message), null, animation, null, null, null, null, null, null, null, null, null, null, null, null, null, null, ReplyTarget.replyTo(message), null);
     }
 
     /**
@@ -222,10 +235,11 @@ public final class SendAnimation implements TelegramMethod<Message> {
     }
 
     /**
-     * Unique identifier for the target chat or username of the target channel (in the format
-     * &#64;channelusername)
+     * Unique identifier for the target chat or username of the target bot, supergroup, or channel
+     * in the format &#64;username; required unless the message is sent as an ephemeral reply to a
+     * callback query
      */
-    public ChatId chatId() {
+    public @Nullable ChatId chatId() {
         return chatId;
     }
 
@@ -243,6 +257,13 @@ public final class SendAnimation implements TelegramMethod<Message> {
      */
     public @Nullable Long directMessagesTopicId() {
         return directMessagesTopicId;
+    }
+
+    /**
+     * A JSON-serialized object containing the parameters of the ephemeral message to send
+     */
+    public @Nullable EphemeralMessageParameters ephemeralMessageParameters() {
+        return ephemeralMessageParameters;
     }
 
     /**
@@ -312,7 +333,7 @@ public final class SendAnimation implements TelegramMethod<Message> {
     }
 
     /**
-     * Pass True, if the caption must be shown above the message media
+     * Pass True if the caption must be shown above the message media
      */
     public @Nullable Boolean showCaptionAboveMedia() {
         return showCaptionAboveMedia;
@@ -341,7 +362,7 @@ public final class SendAnimation implements TelegramMethod<Message> {
 
     /**
      * Pass True to allow up to 1000 messages per second, ignoring broadcasting limits for a fee of
-     * 0.1 Telegram Stars per message. The relevant Stars will be withdrawn from the bot's balance
+     * 0.1 Telegram Stars per message. The relevant Stars will be withdrawn from the bot's balance.
      */
     public @Nullable Boolean allowPaidBroadcast() {
         return allowPaidBroadcast;
@@ -372,94 +393,98 @@ public final class SendAnimation implements TelegramMethod<Message> {
 
     /**
      * Additional interface options. A JSON-serialized object for an inline keyboard, custom reply
-     * keyboard, instructions to remove a reply keyboard or to force a reply from the user
+     * keyboard, instructions to remove a reply keyboard or to force a reply from the user.
      */
     public @Nullable ReplyMarkup replyMarkup() {
         return replyMarkup;
     }
 
     public SendAnimation withBusinessConnectionId(@Nullable String businessConnectionId) {
-        return new SendAnimation(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, animation, duration, width, height, thumbnail, caption, parseMode, captionEntities, showCaptionAboveMedia, hasSpoiler, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
+        return new SendAnimation(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, ephemeralMessageParameters, animation, duration, width, height, thumbnail, caption, parseMode, captionEntities, showCaptionAboveMedia, hasSpoiler, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
     }
 
-    public SendAnimation withChatId(ChatId chatId) {
-        return new SendAnimation(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, animation, duration, width, height, thumbnail, caption, parseMode, captionEntities, showCaptionAboveMedia, hasSpoiler, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
+    public SendAnimation withChatId(@Nullable ChatId chatId) {
+        return new SendAnimation(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, ephemeralMessageParameters, animation, duration, width, height, thumbnail, caption, parseMode, captionEntities, showCaptionAboveMedia, hasSpoiler, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
     }
 
     public SendAnimation withMessageThreadId(@Nullable Long messageThreadId) {
-        return new SendAnimation(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, animation, duration, width, height, thumbnail, caption, parseMode, captionEntities, showCaptionAboveMedia, hasSpoiler, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
+        return new SendAnimation(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, ephemeralMessageParameters, animation, duration, width, height, thumbnail, caption, parseMode, captionEntities, showCaptionAboveMedia, hasSpoiler, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
     }
 
     public SendAnimation withDirectMessagesTopicId(@Nullable Long directMessagesTopicId) {
-        return new SendAnimation(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, animation, duration, width, height, thumbnail, caption, parseMode, captionEntities, showCaptionAboveMedia, hasSpoiler, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
+        return new SendAnimation(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, ephemeralMessageParameters, animation, duration, width, height, thumbnail, caption, parseMode, captionEntities, showCaptionAboveMedia, hasSpoiler, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
+    }
+
+    public SendAnimation withEphemeralMessageParameters(@Nullable EphemeralMessageParameters ephemeralMessageParameters) {
+        return new SendAnimation(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, ephemeralMessageParameters, animation, duration, width, height, thumbnail, caption, parseMode, captionEntities, showCaptionAboveMedia, hasSpoiler, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
     }
 
     public SendAnimation withAnimation(InputFileOrString animation) {
-        return new SendAnimation(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, animation, duration, width, height, thumbnail, caption, parseMode, captionEntities, showCaptionAboveMedia, hasSpoiler, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
+        return new SendAnimation(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, ephemeralMessageParameters, animation, duration, width, height, thumbnail, caption, parseMode, captionEntities, showCaptionAboveMedia, hasSpoiler, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
     }
 
     public SendAnimation withDuration(@Nullable Long duration) {
-        return new SendAnimation(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, animation, duration, width, height, thumbnail, caption, parseMode, captionEntities, showCaptionAboveMedia, hasSpoiler, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
+        return new SendAnimation(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, ephemeralMessageParameters, animation, duration, width, height, thumbnail, caption, parseMode, captionEntities, showCaptionAboveMedia, hasSpoiler, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
     }
 
     public SendAnimation withWidth(@Nullable Long width) {
-        return new SendAnimation(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, animation, duration, width, height, thumbnail, caption, parseMode, captionEntities, showCaptionAboveMedia, hasSpoiler, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
+        return new SendAnimation(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, ephemeralMessageParameters, animation, duration, width, height, thumbnail, caption, parseMode, captionEntities, showCaptionAboveMedia, hasSpoiler, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
     }
 
     public SendAnimation withHeight(@Nullable Long height) {
-        return new SendAnimation(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, animation, duration, width, height, thumbnail, caption, parseMode, captionEntities, showCaptionAboveMedia, hasSpoiler, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
+        return new SendAnimation(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, ephemeralMessageParameters, animation, duration, width, height, thumbnail, caption, parseMode, captionEntities, showCaptionAboveMedia, hasSpoiler, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
     }
 
     public SendAnimation withThumbnail(@Nullable InputFileOrString thumbnail) {
-        return new SendAnimation(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, animation, duration, width, height, thumbnail, caption, parseMode, captionEntities, showCaptionAboveMedia, hasSpoiler, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
+        return new SendAnimation(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, ephemeralMessageParameters, animation, duration, width, height, thumbnail, caption, parseMode, captionEntities, showCaptionAboveMedia, hasSpoiler, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
     }
 
     public SendAnimation withCaption(@Nullable String caption) {
-        return new SendAnimation(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, animation, duration, width, height, thumbnail, caption, parseMode, captionEntities, showCaptionAboveMedia, hasSpoiler, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
+        return new SendAnimation(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, ephemeralMessageParameters, animation, duration, width, height, thumbnail, caption, parseMode, captionEntities, showCaptionAboveMedia, hasSpoiler, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
     }
 
     public SendAnimation withParseMode(@Nullable ParseMode parseMode) {
-        return new SendAnimation(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, animation, duration, width, height, thumbnail, caption, parseMode, captionEntities, showCaptionAboveMedia, hasSpoiler, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
+        return new SendAnimation(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, ephemeralMessageParameters, animation, duration, width, height, thumbnail, caption, parseMode, captionEntities, showCaptionAboveMedia, hasSpoiler, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
     }
 
     public SendAnimation withCaptionEntities(@Nullable List<MessageEntity> captionEntities) {
-        return new SendAnimation(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, animation, duration, width, height, thumbnail, caption, parseMode, captionEntities, showCaptionAboveMedia, hasSpoiler, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
+        return new SendAnimation(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, ephemeralMessageParameters, animation, duration, width, height, thumbnail, caption, parseMode, captionEntities, showCaptionAboveMedia, hasSpoiler, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
     }
 
     public SendAnimation withShowCaptionAboveMedia(@Nullable Boolean showCaptionAboveMedia) {
-        return new SendAnimation(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, animation, duration, width, height, thumbnail, caption, parseMode, captionEntities, showCaptionAboveMedia, hasSpoiler, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
+        return new SendAnimation(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, ephemeralMessageParameters, animation, duration, width, height, thumbnail, caption, parseMode, captionEntities, showCaptionAboveMedia, hasSpoiler, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
     }
 
     public SendAnimation withHasSpoiler(@Nullable Boolean hasSpoiler) {
-        return new SendAnimation(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, animation, duration, width, height, thumbnail, caption, parseMode, captionEntities, showCaptionAboveMedia, hasSpoiler, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
+        return new SendAnimation(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, ephemeralMessageParameters, animation, duration, width, height, thumbnail, caption, parseMode, captionEntities, showCaptionAboveMedia, hasSpoiler, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
     }
 
     public SendAnimation withDisableNotification(@Nullable Boolean disableNotification) {
-        return new SendAnimation(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, animation, duration, width, height, thumbnail, caption, parseMode, captionEntities, showCaptionAboveMedia, hasSpoiler, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
+        return new SendAnimation(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, ephemeralMessageParameters, animation, duration, width, height, thumbnail, caption, parseMode, captionEntities, showCaptionAboveMedia, hasSpoiler, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
     }
 
     public SendAnimation withProtectContent(@Nullable Boolean protectContent) {
-        return new SendAnimation(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, animation, duration, width, height, thumbnail, caption, parseMode, captionEntities, showCaptionAboveMedia, hasSpoiler, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
+        return new SendAnimation(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, ephemeralMessageParameters, animation, duration, width, height, thumbnail, caption, parseMode, captionEntities, showCaptionAboveMedia, hasSpoiler, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
     }
 
     public SendAnimation withAllowPaidBroadcast(@Nullable Boolean allowPaidBroadcast) {
-        return new SendAnimation(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, animation, duration, width, height, thumbnail, caption, parseMode, captionEntities, showCaptionAboveMedia, hasSpoiler, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
+        return new SendAnimation(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, ephemeralMessageParameters, animation, duration, width, height, thumbnail, caption, parseMode, captionEntities, showCaptionAboveMedia, hasSpoiler, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
     }
 
     public SendAnimation withMessageEffectId(@Nullable String messageEffectId) {
-        return new SendAnimation(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, animation, duration, width, height, thumbnail, caption, parseMode, captionEntities, showCaptionAboveMedia, hasSpoiler, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
+        return new SendAnimation(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, ephemeralMessageParameters, animation, duration, width, height, thumbnail, caption, parseMode, captionEntities, showCaptionAboveMedia, hasSpoiler, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
     }
 
     public SendAnimation withSuggestedPostParameters(@Nullable SuggestedPostParameters suggestedPostParameters) {
-        return new SendAnimation(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, animation, duration, width, height, thumbnail, caption, parseMode, captionEntities, showCaptionAboveMedia, hasSpoiler, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
+        return new SendAnimation(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, ephemeralMessageParameters, animation, duration, width, height, thumbnail, caption, parseMode, captionEntities, showCaptionAboveMedia, hasSpoiler, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
     }
 
     public SendAnimation withReplyParameters(@Nullable ReplyParameters replyParameters) {
-        return new SendAnimation(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, animation, duration, width, height, thumbnail, caption, parseMode, captionEntities, showCaptionAboveMedia, hasSpoiler, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
+        return new SendAnimation(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, ephemeralMessageParameters, animation, duration, width, height, thumbnail, caption, parseMode, captionEntities, showCaptionAboveMedia, hasSpoiler, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
     }
 
     public SendAnimation withReplyMarkup(@Nullable ReplyMarkup replyMarkup) {
-        return new SendAnimation(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, animation, duration, width, height, thumbnail, caption, parseMode, captionEntities, showCaptionAboveMedia, hasSpoiler, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
+        return new SendAnimation(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, ephemeralMessageParameters, animation, duration, width, height, thumbnail, caption, parseMode, captionEntities, showCaptionAboveMedia, hasSpoiler, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
     }
 
     @Override
@@ -475,6 +500,7 @@ public final class SendAnimation implements TelegramMethod<Message> {
                 && Objects.equals(this.chatId, that.chatId)
                 && Objects.equals(this.messageThreadId, that.messageThreadId)
                 && Objects.equals(this.directMessagesTopicId, that.directMessagesTopicId)
+                && Objects.equals(this.ephemeralMessageParameters, that.ephemeralMessageParameters)
                 && Objects.equals(this.animation, that.animation)
                 && Objects.equals(this.duration, that.duration)
                 && Objects.equals(this.width, that.width)
@@ -496,7 +522,7 @@ public final class SendAnimation implements TelegramMethod<Message> {
 
     @Override
     public int hashCode() {
-        return Objects.hash(this.businessConnectionId, this.chatId, this.messageThreadId, this.directMessagesTopicId, this.animation, this.duration, this.width, this.height, this.thumbnail, this.caption, this.parseMode, this.captionEntities, this.showCaptionAboveMedia, this.hasSpoiler, this.disableNotification, this.protectContent, this.allowPaidBroadcast, this.messageEffectId, this.suggestedPostParameters, this.replyParameters, this.replyMarkup);
+        return Objects.hash(this.businessConnectionId, this.chatId, this.messageThreadId, this.directMessagesTopicId, this.ephemeralMessageParameters, this.animation, this.duration, this.width, this.height, this.thumbnail, this.caption, this.parseMode, this.captionEntities, this.showCaptionAboveMedia, this.hasSpoiler, this.disableNotification, this.protectContent, this.allowPaidBroadcast, this.messageEffectId, this.suggestedPostParameters, this.replyParameters, this.replyMarkup);
     }
 
     @Override
@@ -505,6 +531,7 @@ public final class SendAnimation implements TelegramMethod<Message> {
                 + ", chatId=" + this.chatId
                 + ", messageThreadId=" + this.messageThreadId
                 + ", directMessagesTopicId=" + this.directMessagesTopicId
+                + ", ephemeralMessageParameters=" + this.ephemeralMessageParameters
                 + ", animation=" + this.animation
                 + ", duration=" + this.duration
                 + ", width=" + this.width

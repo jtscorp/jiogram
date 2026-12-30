@@ -48,9 +48,9 @@ public final class StarTransaction {
      *     transaction; from 0 to 999999999
      * @param date Date the transaction was created in Unix time
      * @param source Source of an incoming transaction (e.g., a user purchasing goods or services,
-     *     Fragment refunding a failed withdrawal). Only for incoming transactions
+     *     Fragment refunding a failed withdrawal). Only for incoming transactions.
      * @param receiver Receiver of an outgoing transaction (e.g., a user for a purchase refund,
-     *     Fragment for a withdrawal). Only for outgoing transactions
+     *     Fragment for a withdrawal). Only for outgoing transactions.
      */
     @JsonCreator
     public StarTransaction(
@@ -105,7 +105,7 @@ public final class StarTransaction {
 
     /**
      * Source of an incoming transaction (e.g., a user purchasing goods or services, Fragment
-     * refunding a failed withdrawal). Only for incoming transactions
+     * refunding a failed withdrawal). Only for incoming transactions.
      */
     public @Nullable TransactionPartner source() {
         return source;
@@ -113,7 +113,7 @@ public final class StarTransaction {
 
     /**
      * Receiver of an outgoing transaction (e.g., a user for a purchase refund, Fragment for a
-     * withdrawal). Only for outgoing transactions
+     * withdrawal). Only for outgoing transactions.
      */
     public @Nullable TransactionPartner receiver() {
         return receiver;

@@ -33,7 +33,7 @@ public final class SetPassportDataErrors implements TelegramMethod<Boolean> {
      * Creates a new {@code SetPassportDataErrors} instance.
      *
      * @param userId User identifier
-     * @param errors A JSON-serialized array describing the errors
+     * @param errors A JSON-serialized Array describing the errors
      */
     @JsonCreator
     public SetPassportDataErrors(
@@ -61,7 +61,7 @@ public final class SetPassportDataErrors implements TelegramMethod<Boolean> {
     }
 
     /**
-     * A JSON-serialized array describing the errors
+     * A JSON-serialized Array describing the errors
      */
     public List<PassportElementError> errors() {
         return errors;

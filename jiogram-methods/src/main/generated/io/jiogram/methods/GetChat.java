@@ -25,7 +25,7 @@ public final class GetChat implements TelegramMethod<ChatFullInfo> {
      * Creates a new {@code GetChat} instance.
      *
      * @param chatId Unique identifier for the target chat or username of the target supergroup or
-     *     channel (in the format &#64;channelusername)
+     *     channel in the format &#64;username
      */
     @JsonCreator
     public GetChat(
@@ -44,8 +44,8 @@ public final class GetChat implements TelegramMethod<ChatFullInfo> {
     }
 
     /**
-     * Unique identifier for the target chat or username of the target supergroup or channel (in the
-     * format &#64;channelusername)
+     * Unique identifier for the target chat or username of the target supergroup or channel in the
+     * format &#64;username
      */
     public ChatId chatId() {
         return chatId;

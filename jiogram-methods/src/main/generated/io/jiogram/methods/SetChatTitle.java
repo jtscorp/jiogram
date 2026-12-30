@@ -27,8 +27,8 @@ public final class SetChatTitle implements TelegramMethod<Boolean> {
     /**
      * Creates a new {@code SetChatTitle} instance.
      *
-     * @param chatId Unique identifier for the target chat or username of the target channel (in the
-     *     format &#64;channelusername)
+     * @param chatId Unique identifier for the target chat or username of the target channel in the
+     *     format &#64;username
      * @param title New chat title, 1-128 characters
      */
     @JsonCreator
@@ -50,8 +50,8 @@ public final class SetChatTitle implements TelegramMethod<Boolean> {
     }
 
     /**
-     * Unique identifier for the target chat or username of the target channel (in the format
-     * &#64;channelusername)
+     * Unique identifier for the target chat or username of the target channel in the format
+     * &#64;username
      */
     public ChatId chatId() {
         return chatId;

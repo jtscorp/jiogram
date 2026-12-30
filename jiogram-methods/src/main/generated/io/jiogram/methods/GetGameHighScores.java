@@ -39,11 +39,11 @@ public final class GetGameHighScores implements TelegramMethod<List<GameHighScor
      *
      * @param userId Target user id
      * @param chatId Required if inline_message_id is not specified. Unique identifier for the
-     *     target chat
+     *     target chat.
      * @param messageId Required if inline_message_id is not specified. Identifier of the sent
-     *     message
+     *     message.
      * @param inlineMessageId Required if chat_id and message_id are not specified. Identifier of
-     *     the inline message
+     *     the inline message.
      */
     @JsonCreator
     public GetGameHighScores(
@@ -79,21 +79,21 @@ public final class GetGameHighScores implements TelegramMethod<List<GameHighScor
     }
 
     /**
-     * Required if inline_message_id is not specified. Unique identifier for the target chat
+     * Required if inline_message_id is not specified. Unique identifier for the target chat.
      */
     public @Nullable Long chatId() {
         return chatId;
     }
 
     /**
-     * Required if inline_message_id is not specified. Identifier of the sent message
+     * Required if inline_message_id is not specified. Identifier of the sent message.
      */
     public @Nullable Long messageId() {
         return messageId;
     }
 
     /**
-     * Required if chat_id and message_id are not specified. Identifier of the inline message
+     * Required if chat_id and message_id are not specified. Identifier of the inline message.
      */
     public @Nullable String inlineMessageId() {
         return inlineMessageId;

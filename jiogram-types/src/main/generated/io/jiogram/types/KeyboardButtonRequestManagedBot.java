@@ -29,9 +29,13 @@ public final class KeyboardButtonRequestManagedBot {
     /**
      * Creates a new {@code KeyboardButtonRequestManagedBot} instance.
      *
-     * @param requestId Signed 32-bit identifier of the request. Must be unique within the message
+     * @param requestId Signed 32-bit identifier of the request. Must be unique within the message.
      * @param suggestedName Suggested name for the bot
-     * @param suggestedUsername Suggested username for the bot
+     * @param suggestedUsername Suggested username for the bot. The username must end with 'bot'. If
+     *     the user creating the bot has a Telegram Premium subscription, then the username can also
+     *     end with 'agent', 'ai', 'app', 'game', or 'gay'; in this case, the username will be
+     *     assigned to the bot as a secondary username, and a regular username ending with 'bot'
+     *     will be assigned to the bot automatically.
      */
     @JsonCreator
     public KeyboardButtonRequestManagedBot(
@@ -48,7 +52,7 @@ public final class KeyboardButtonRequestManagedBot {
     }
 
     /**
-     * Signed 32-bit identifier of the request. Must be unique within the message
+     * Signed 32-bit identifier of the request. Must be unique within the message.
      */
     public long requestId() {
         return requestId;
@@ -62,7 +66,11 @@ public final class KeyboardButtonRequestManagedBot {
     }
 
     /**
-     * Suggested username for the bot
+     * Suggested username for the bot. The username must end with 'bot'. If the user creating the
+     * bot has a Telegram Premium subscription, then the username can also end with 'agent', 'ai',
+     * 'app', 'game', or 'gay'; in this case, the username will be assigned to the bot as a
+     * secondary username, and a regular username ending with 'bot' will be assigned to the bot
+     * automatically.
      */
     public @Nullable String suggestedUsername() {
         return suggestedUsername;

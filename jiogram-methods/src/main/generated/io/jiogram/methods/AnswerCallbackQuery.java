@@ -9,9 +9,9 @@ import java.util.Objects;
 import org.jspecify.annotations.Nullable;
 
 /**
- * Use this method to send answers to callback queries sent from inline keyboards. The answer will
- * be displayed to the user as a notification at the top of the chat screen or as an alert. On
- * success, True is returned.
+ * Use this method to send answers to callback queries sent from inline keyboards or rich messages.
+ * The answer will be displayed to the user as a notification at the top of the chat screen or as an
+ * alert. On success, True is returned.
  * <br>Alternatively, the user can be redirected to the specified Game URL. For this option to work,
  * you must first create a game for your bot via &#64;BotFather and accept the terms. Otherwise, you
  * may use links like t.me/your_bot?start=XXXX that open your bot with a parameter.
@@ -41,16 +41,15 @@ public final class AnswerCallbackQuery implements TelegramMethod<Boolean> {
      *
      * @param callbackQueryId Unique identifier for the query to be answered
      * @param text Text of the notification. If not specified, nothing will be shown to the user,
-     *     0-200 characters
+     *     0-200 characters.
      * @param showAlert If True, an alert will be shown by the client instead of a notification at
-     *     the top of the chat screen. Defaults to false.
+     *     the top of the chat screen. Defaults to False.
      * @param url URL that will be opened by the user's client. If you have created a Game and
      *     accepted the conditions via &#64;BotFather, specify the URL that opens your game - note
      *     that this will only work if the query comes from a callback_game button. Otherwise, you
      *     may use links like t.me/your_bot?start=XXXX that open your bot with a parameter.
      * @param cacheTime The maximum amount of time in seconds that the result of the callback query
-     *     may be cached client-side. Telegram apps will support caching starting in version 3.14.
-     *     Defaults to 0.
+     *     may be cached client-side. Defaults to 0.
      */
     @JsonCreator
     public AnswerCallbackQuery(
@@ -89,7 +88,7 @@ public final class AnswerCallbackQuery implements TelegramMethod<Boolean> {
 
     /**
      * Text of the notification. If not specified, nothing will be shown to the user, 0-200
-     * characters
+     * characters.
      */
     public @Nullable String text() {
         return text;
@@ -97,7 +96,7 @@ public final class AnswerCallbackQuery implements TelegramMethod<Boolean> {
 
     /**
      * If True, an alert will be shown by the client instead of a notification at the top of the
-     * chat screen. Defaults to false.
+     * chat screen. Defaults to False.
      */
     public @Nullable Boolean showAlert() {
         return showAlert;
@@ -115,7 +114,7 @@ public final class AnswerCallbackQuery implements TelegramMethod<Boolean> {
 
     /**
      * The maximum amount of time in seconds that the result of the callback query may be cached
-     * client-side. Telegram apps will support caching starting in version 3.14. Defaults to 0.
+     * client-side. Defaults to 0.
      */
     public @Nullable Long cacheTime() {
         return cacheTime;

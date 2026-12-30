@@ -5,6 +5,7 @@ import com.fasterxml.jackson.annotation.JsonAutoDetect.Visibility;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import io.jiogram.types.ChatId;
+import io.jiogram.types.EphemeralMessageParameters;
 import io.jiogram.types.Message;
 import io.jiogram.types.ReplyMarkup;
 import io.jiogram.types.ReplyParameters;
@@ -25,13 +26,16 @@ public final class SendLocation implements TelegramMethod<Message> {
     private final @Nullable String businessConnectionId;
 
     @JsonProperty("chat_id")
-    private final ChatId chatId;
+    private final @Nullable ChatId chatId;
 
     @JsonProperty("message_thread_id")
     private final @Nullable Long messageThreadId;
 
     @JsonProperty("direct_messages_topic_id")
     private final @Nullable Long directMessagesTopicId;
+
+    @JsonProperty("ephemeral_message_parameters")
+    private final @Nullable EphemeralMessageParameters ephemeralMessageParameters;
 
     @JsonProperty("latitude")
     private final double latitude;
@@ -77,19 +81,22 @@ public final class SendLocation implements TelegramMethod<Message> {
      *
      * @param businessConnectionId Unique identifier of the business connection on behalf of which
      *     the message will be sent
-     * @param chatId Unique identifier for the target chat or username of the target channel (in the
-     *     format &#64;channelusername)
+     * @param chatId Unique identifier for the target chat or username of the target bot,
+     *     supergroup, or channel in the format &#64;username; required unless the message is sent
+     *     as an ephemeral reply to a callback query
      * @param messageThreadId Unique identifier for the target message thread (topic) of a forum;
      *     for forum supergroups and private chats of bots with forum topic mode enabled only
      * @param directMessagesTopicId Identifier of the direct messages topic to which the message
      *     will be sent; required if the message is sent to a direct messages chat
+     * @param ephemeralMessageParameters A JSON-serialized object containing the parameters of the
+     *     ephemeral message to send
      * @param latitude Latitude of the location
      * @param longitude Longitude of the location
      * @param horizontalAccuracy The radius of uncertainty for the location, measured in meters;
      *     0-1500
      * @param livePeriod Period in seconds during which the location will be updated (see Live
-     *     Locations, should be between 60 and 86400, or 0x7FFFFFFF for live locations that can be
-     *     edited indefinitely.
+     *     Locations), must be between 60 and 86400, or 0x7FFFFFFF for live locations that can be
+     *     edited indefinitely. Must be 0 for ephemeral messages.
      * @param heading For live locations, a direction in which the user is moving, in degrees. Must
      *     be between 1 and 360 if specified.
      * @param proximityAlertRadius For live locations, a maximum distance for proximity alerts about
@@ -99,7 +106,7 @@ public final class SendLocation implements TelegramMethod<Message> {
      * @param protectContent Protects the contents of the sent message from forwarding and saving
      * @param allowPaidBroadcast Pass True to allow up to 1000 messages per second, ignoring
      *     broadcasting limits for a fee of 0.1 Telegram Stars per message. The relevant Stars will
-     *     be withdrawn from the bot's balance
+     *     be withdrawn from the bot's balance.
      * @param messageEffectId Unique identifier of the message effect to be added to the message;
      *     for private chats only
      * @param suggestedPostParameters A JSON-serialized object containing the parameters of the
@@ -108,14 +115,15 @@ public final class SendLocation implements TelegramMethod<Message> {
      * @param replyParameters Description of the message to reply to
      * @param replyMarkup Additional interface options. A JSON-serialized object for an inline
      *     keyboard, custom reply keyboard, instructions to remove a reply keyboard or to force a
-     *     reply from the user
+     *     reply from the user.
      */
     @JsonCreator
     public SendLocation(
             @JsonProperty("business_connection_id") @Nullable String businessConnectionId,
-            @JsonProperty("chat_id") ChatId chatId,
+            @JsonProperty("chat_id") @Nullable ChatId chatId,
             @JsonProperty("message_thread_id") @Nullable Long messageThreadId,
             @JsonProperty("direct_messages_topic_id") @Nullable Long directMessagesTopicId,
+            @JsonProperty("ephemeral_message_parameters") @Nullable EphemeralMessageParameters ephemeralMessageParameters,
             @JsonProperty("latitude") double latitude,
             @JsonProperty("longitude") double longitude,
             @JsonProperty("horizontal_accuracy") @Nullable Double horizontalAccuracy,
@@ -133,6 +141,7 @@ public final class SendLocation implements TelegramMethod<Message> {
         this.chatId = chatId;
         this.messageThreadId = messageThreadId;
         this.directMessagesTopicId = directMessagesTopicId;
+        this.ephemeralMessageParameters = ephemeralMessageParameters;
         this.latitude = latitude;
         this.longitude = longitude;
         this.horizontalAccuracy = horizontalAccuracy;
@@ -158,8 +167,12 @@ public final class SendLocation implements TelegramMethod<Message> {
         return "Message";
     }
 
+    public static SendLocation of(double latitude, double longitude) {
+        return new SendLocation(null, null, null, null, null, latitude, longitude, null, null, null, null, null, null, null, null, null, null, null);
+    }
+
     public static SendLocation of(ChatId chatId, double latitude, double longitude) {
-        return new SendLocation(null, chatId, null, null, latitude, longitude, null, null, null, null, null, null, null, null, null, null, null);
+        return new SendLocation(null, chatId, null, null, null, latitude, longitude, null, null, null, null, null, null, null, null, null, null, null);
     }
 
     /**
@@ -167,14 +180,14 @@ public final class SendLocation implements TelegramMethod<Message> {
      * messages topic when it came from one.
      */
     public static SendLocation answer(Message message, double latitude, double longitude) {
-        return new SendLocation(ReplyTarget.businessConnectionId(message), ReplyTarget.chatId(message), ReplyTarget.messageThreadId(message), ReplyTarget.directMessagesTopicId(message), latitude, longitude, null, null, null, null, null, null, null, null, null, null, null);
+        return new SendLocation(ReplyTarget.businessConnectionId(message), ReplyTarget.chatId(message), ReplyTarget.messageThreadId(message), ReplyTarget.directMessagesTopicId(message), null, latitude, longitude, null, null, null, null, null, null, null, null, null, null, null);
     }
 
     /**
      * Like {@code answer}, as a reply to {@code message}.
      */
     public static SendLocation reply(Message message, double latitude, double longitude) {
-        return new SendLocation(ReplyTarget.businessConnectionId(message), ReplyTarget.chatId(message), ReplyTarget.messageThreadId(message), ReplyTarget.directMessagesTopicId(message), latitude, longitude, null, null, null, null, null, null, null, null, null, ReplyTarget.replyTo(message), null);
+        return new SendLocation(ReplyTarget.businessConnectionId(message), ReplyTarget.chatId(message), ReplyTarget.messageThreadId(message), ReplyTarget.directMessagesTopicId(message), null, latitude, longitude, null, null, null, null, null, null, null, null, null, ReplyTarget.replyTo(message), null);
     }
 
     /**
@@ -185,10 +198,11 @@ public final class SendLocation implements TelegramMethod<Message> {
     }
 
     /**
-     * Unique identifier for the target chat or username of the target channel (in the format
-     * &#64;channelusername)
+     * Unique identifier for the target chat or username of the target bot, supergroup, or channel
+     * in the format &#64;username; required unless the message is sent as an ephemeral reply to a
+     * callback query
      */
-    public ChatId chatId() {
+    public @Nullable ChatId chatId() {
         return chatId;
     }
 
@@ -206,6 +220,13 @@ public final class SendLocation implements TelegramMethod<Message> {
      */
     public @Nullable Long directMessagesTopicId() {
         return directMessagesTopicId;
+    }
+
+    /**
+     * A JSON-serialized object containing the parameters of the ephemeral message to send
+     */
+    public @Nullable EphemeralMessageParameters ephemeralMessageParameters() {
+        return ephemeralMessageParameters;
     }
 
     /**
@@ -230,8 +251,9 @@ public final class SendLocation implements TelegramMethod<Message> {
     }
 
     /**
-     * Period in seconds during which the location will be updated (see Live Locations, should be
-     * between 60 and 86400, or 0x7FFFFFFF for live locations that can be edited indefinitely.
+     * Period in seconds during which the location will be updated (see Live Locations), must be
+     * between 60 and 86400, or 0x7FFFFFFF for live locations that can be edited indefinitely. Must
+     * be 0 for ephemeral messages.
      */
     public @Nullable Long livePeriod() {
         return livePeriod;
@@ -269,7 +291,7 @@ public final class SendLocation implements TelegramMethod<Message> {
 
     /**
      * Pass True to allow up to 1000 messages per second, ignoring broadcasting limits for a fee of
-     * 0.1 Telegram Stars per message. The relevant Stars will be withdrawn from the bot's balance
+     * 0.1 Telegram Stars per message. The relevant Stars will be withdrawn from the bot's balance.
      */
     public @Nullable Boolean allowPaidBroadcast() {
         return allowPaidBroadcast;
@@ -300,78 +322,82 @@ public final class SendLocation implements TelegramMethod<Message> {
 
     /**
      * Additional interface options. A JSON-serialized object for an inline keyboard, custom reply
-     * keyboard, instructions to remove a reply keyboard or to force a reply from the user
+     * keyboard, instructions to remove a reply keyboard or to force a reply from the user.
      */
     public @Nullable ReplyMarkup replyMarkup() {
         return replyMarkup;
     }
 
     public SendLocation withBusinessConnectionId(@Nullable String businessConnectionId) {
-        return new SendLocation(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, latitude, longitude, horizontalAccuracy, livePeriod, heading, proximityAlertRadius, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
+        return new SendLocation(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, ephemeralMessageParameters, latitude, longitude, horizontalAccuracy, livePeriod, heading, proximityAlertRadius, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
     }
 
-    public SendLocation withChatId(ChatId chatId) {
-        return new SendLocation(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, latitude, longitude, horizontalAccuracy, livePeriod, heading, proximityAlertRadius, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
+    public SendLocation withChatId(@Nullable ChatId chatId) {
+        return new SendLocation(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, ephemeralMessageParameters, latitude, longitude, horizontalAccuracy, livePeriod, heading, proximityAlertRadius, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
     }
 
     public SendLocation withMessageThreadId(@Nullable Long messageThreadId) {
-        return new SendLocation(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, latitude, longitude, horizontalAccuracy, livePeriod, heading, proximityAlertRadius, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
+        return new SendLocation(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, ephemeralMessageParameters, latitude, longitude, horizontalAccuracy, livePeriod, heading, proximityAlertRadius, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
     }
 
     public SendLocation withDirectMessagesTopicId(@Nullable Long directMessagesTopicId) {
-        return new SendLocation(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, latitude, longitude, horizontalAccuracy, livePeriod, heading, proximityAlertRadius, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
+        return new SendLocation(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, ephemeralMessageParameters, latitude, longitude, horizontalAccuracy, livePeriod, heading, proximityAlertRadius, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
+    }
+
+    public SendLocation withEphemeralMessageParameters(@Nullable EphemeralMessageParameters ephemeralMessageParameters) {
+        return new SendLocation(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, ephemeralMessageParameters, latitude, longitude, horizontalAccuracy, livePeriod, heading, proximityAlertRadius, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
     }
 
     public SendLocation withLatitude(double latitude) {
-        return new SendLocation(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, latitude, longitude, horizontalAccuracy, livePeriod, heading, proximityAlertRadius, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
+        return new SendLocation(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, ephemeralMessageParameters, latitude, longitude, horizontalAccuracy, livePeriod, heading, proximityAlertRadius, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
     }
 
     public SendLocation withLongitude(double longitude) {
-        return new SendLocation(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, latitude, longitude, horizontalAccuracy, livePeriod, heading, proximityAlertRadius, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
+        return new SendLocation(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, ephemeralMessageParameters, latitude, longitude, horizontalAccuracy, livePeriod, heading, proximityAlertRadius, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
     }
 
     public SendLocation withHorizontalAccuracy(@Nullable Double horizontalAccuracy) {
-        return new SendLocation(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, latitude, longitude, horizontalAccuracy, livePeriod, heading, proximityAlertRadius, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
+        return new SendLocation(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, ephemeralMessageParameters, latitude, longitude, horizontalAccuracy, livePeriod, heading, proximityAlertRadius, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
     }
 
     public SendLocation withLivePeriod(@Nullable Long livePeriod) {
-        return new SendLocation(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, latitude, longitude, horizontalAccuracy, livePeriod, heading, proximityAlertRadius, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
+        return new SendLocation(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, ephemeralMessageParameters, latitude, longitude, horizontalAccuracy, livePeriod, heading, proximityAlertRadius, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
     }
 
     public SendLocation withHeading(@Nullable Long heading) {
-        return new SendLocation(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, latitude, longitude, horizontalAccuracy, livePeriod, heading, proximityAlertRadius, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
+        return new SendLocation(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, ephemeralMessageParameters, latitude, longitude, horizontalAccuracy, livePeriod, heading, proximityAlertRadius, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
     }
 
     public SendLocation withProximityAlertRadius(@Nullable Long proximityAlertRadius) {
-        return new SendLocation(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, latitude, longitude, horizontalAccuracy, livePeriod, heading, proximityAlertRadius, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
+        return new SendLocation(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, ephemeralMessageParameters, latitude, longitude, horizontalAccuracy, livePeriod, heading, proximityAlertRadius, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
     }
 
     public SendLocation withDisableNotification(@Nullable Boolean disableNotification) {
-        return new SendLocation(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, latitude, longitude, horizontalAccuracy, livePeriod, heading, proximityAlertRadius, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
+        return new SendLocation(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, ephemeralMessageParameters, latitude, longitude, horizontalAccuracy, livePeriod, heading, proximityAlertRadius, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
     }
 
     public SendLocation withProtectContent(@Nullable Boolean protectContent) {
-        return new SendLocation(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, latitude, longitude, horizontalAccuracy, livePeriod, heading, proximityAlertRadius, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
+        return new SendLocation(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, ephemeralMessageParameters, latitude, longitude, horizontalAccuracy, livePeriod, heading, proximityAlertRadius, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
     }
 
     public SendLocation withAllowPaidBroadcast(@Nullable Boolean allowPaidBroadcast) {
-        return new SendLocation(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, latitude, longitude, horizontalAccuracy, livePeriod, heading, proximityAlertRadius, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
+        return new SendLocation(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, ephemeralMessageParameters, latitude, longitude, horizontalAccuracy, livePeriod, heading, proximityAlertRadius, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
     }
 
     public SendLocation withMessageEffectId(@Nullable String messageEffectId) {
-        return new SendLocation(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, latitude, longitude, horizontalAccuracy, livePeriod, heading, proximityAlertRadius, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
+        return new SendLocation(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, ephemeralMessageParameters, latitude, longitude, horizontalAccuracy, livePeriod, heading, proximityAlertRadius, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
     }
 
     public SendLocation withSuggestedPostParameters(@Nullable SuggestedPostParameters suggestedPostParameters) {
-        return new SendLocation(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, latitude, longitude, horizontalAccuracy, livePeriod, heading, proximityAlertRadius, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
+        return new SendLocation(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, ephemeralMessageParameters, latitude, longitude, horizontalAccuracy, livePeriod, heading, proximityAlertRadius, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
     }
 
     public SendLocation withReplyParameters(@Nullable ReplyParameters replyParameters) {
-        return new SendLocation(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, latitude, longitude, horizontalAccuracy, livePeriod, heading, proximityAlertRadius, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
+        return new SendLocation(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, ephemeralMessageParameters, latitude, longitude, horizontalAccuracy, livePeriod, heading, proximityAlertRadius, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
     }
 
     public SendLocation withReplyMarkup(@Nullable ReplyMarkup replyMarkup) {
-        return new SendLocation(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, latitude, longitude, horizontalAccuracy, livePeriod, heading, proximityAlertRadius, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
+        return new SendLocation(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, ephemeralMessageParameters, latitude, longitude, horizontalAccuracy, livePeriod, heading, proximityAlertRadius, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
     }
 
     @Override
@@ -387,6 +413,7 @@ public final class SendLocation implements TelegramMethod<Message> {
                 && Objects.equals(this.chatId, that.chatId)
                 && Objects.equals(this.messageThreadId, that.messageThreadId)
                 && Objects.equals(this.directMessagesTopicId, that.directMessagesTopicId)
+                && Objects.equals(this.ephemeralMessageParameters, that.ephemeralMessageParameters)
                 && Double.compare(this.latitude, that.latitude) == 0
                 && Double.compare(this.longitude, that.longitude) == 0
                 && Objects.equals(this.horizontalAccuracy, that.horizontalAccuracy)
@@ -404,7 +431,7 @@ public final class SendLocation implements TelegramMethod<Message> {
 
     @Override
     public int hashCode() {
-        return Objects.hash(this.businessConnectionId, this.chatId, this.messageThreadId, this.directMessagesTopicId, this.latitude, this.longitude, this.horizontalAccuracy, this.livePeriod, this.heading, this.proximityAlertRadius, this.disableNotification, this.protectContent, this.allowPaidBroadcast, this.messageEffectId, this.suggestedPostParameters, this.replyParameters, this.replyMarkup);
+        return Objects.hash(this.businessConnectionId, this.chatId, this.messageThreadId, this.directMessagesTopicId, this.ephemeralMessageParameters, this.latitude, this.longitude, this.horizontalAccuracy, this.livePeriod, this.heading, this.proximityAlertRadius, this.disableNotification, this.protectContent, this.allowPaidBroadcast, this.messageEffectId, this.suggestedPostParameters, this.replyParameters, this.replyMarkup);
     }
 
     @Override
@@ -413,6 +440,7 @@ public final class SendLocation implements TelegramMethod<Message> {
                 + ", chatId=" + this.chatId
                 + ", messageThreadId=" + this.messageThreadId
                 + ", directMessagesTopicId=" + this.directMessagesTopicId
+                + ", ephemeralMessageParameters=" + this.ephemeralMessageParameters
                 + ", latitude=" + this.latitude
                 + ", longitude=" + this.longitude
                 + ", horizontalAccuracy=" + this.horizontalAccuracy

@@ -5,6 +5,7 @@ import com.fasterxml.jackson.annotation.JsonAutoDetect.Visibility;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import io.jiogram.types.ChatId;
+import io.jiogram.types.EphemeralMessageParameters;
 import io.jiogram.types.InputFileOrString;
 import io.jiogram.types.Message;
 import io.jiogram.types.ReplyMarkup;
@@ -15,8 +16,8 @@ import java.util.Objects;
 import org.jspecify.annotations.Nullable;
 
 /**
- * As of v.4.0, Telegram clients support rounded square MPEG4 videos of up to 1 minute long. Use
- * this method to send video messages. On success, the sent Message is returned.
+ * Use this method to send a rounded square MPEG4 video of up to 1 minute long. On success, the sent
+ * Message is returned.
  *
  * @see <a href="https://core.telegram.org/bots/api#sendvideonote">sendVideoNote in the Bot API</a>
  */
@@ -27,13 +28,16 @@ public final class SendVideoNote implements TelegramMethod<Message> {
     private final @Nullable String businessConnectionId;
 
     @JsonProperty("chat_id")
-    private final ChatId chatId;
+    private final @Nullable ChatId chatId;
 
     @JsonProperty("message_thread_id")
     private final @Nullable Long messageThreadId;
 
     @JsonProperty("direct_messages_topic_id")
     private final @Nullable Long directMessagesTopicId;
+
+    @JsonProperty("ephemeral_message_parameters")
+    private final @Nullable EphemeralMessageParameters ephemeralMessageParameters;
 
     @JsonProperty("video_note")
     private final InputFileOrString videoNote;
@@ -73,16 +77,19 @@ public final class SendVideoNote implements TelegramMethod<Message> {
      *
      * @param businessConnectionId Unique identifier of the business connection on behalf of which
      *     the message will be sent
-     * @param chatId Unique identifier for the target chat or username of the target channel (in the
-     *     format &#64;channelusername)
+     * @param chatId Unique identifier for the target chat or username of the target bot,
+     *     supergroup, or channel in the format &#64;username; required unless the message is sent
+     *     as an ephemeral reply to a callback query
      * @param messageThreadId Unique identifier for the target message thread (topic) of a forum;
      *     for forum supergroups and private chats of bots with forum topic mode enabled only
      * @param directMessagesTopicId Identifier of the direct messages topic to which the message
      *     will be sent; required if the message is sent to a direct messages chat
+     * @param ephemeralMessageParameters A JSON-serialized object containing the parameters of the
+     *     ephemeral message to send
      * @param videoNote Video note to send. Pass a file_id as String to send a video note that
      *     exists on the Telegram servers (recommended) or upload a new video using
      *     multipart/form-data. More information on Sending Files. Sending video notes by a URL is
-     *     currently unsupported
+     *     currently unsupported.
      * @param duration Duration of sent video in seconds
      * @param length Video width and height, i.e. diameter of the video message
      * @param thumbnail Thumbnail of the file sent; can be ignored if thumbnail generation for the
@@ -97,7 +104,7 @@ public final class SendVideoNote implements TelegramMethod<Message> {
      * @param protectContent Protects the contents of the sent message from forwarding and saving
      * @param allowPaidBroadcast Pass True to allow up to 1000 messages per second, ignoring
      *     broadcasting limits for a fee of 0.1 Telegram Stars per message. The relevant Stars will
-     *     be withdrawn from the bot's balance
+     *     be withdrawn from the bot's balance.
      * @param messageEffectId Unique identifier of the message effect to be added to the message;
      *     for private chats only
      * @param suggestedPostParameters A JSON-serialized object containing the parameters of the
@@ -106,14 +113,15 @@ public final class SendVideoNote implements TelegramMethod<Message> {
      * @param replyParameters Description of the message to reply to
      * @param replyMarkup Additional interface options. A JSON-serialized object for an inline
      *     keyboard, custom reply keyboard, instructions to remove a reply keyboard or to force a
-     *     reply from the user
+     *     reply from the user.
      */
     @JsonCreator
     public SendVideoNote(
             @JsonProperty("business_connection_id") @Nullable String businessConnectionId,
-            @JsonProperty("chat_id") ChatId chatId,
+            @JsonProperty("chat_id") @Nullable ChatId chatId,
             @JsonProperty("message_thread_id") @Nullable Long messageThreadId,
             @JsonProperty("direct_messages_topic_id") @Nullable Long directMessagesTopicId,
+            @JsonProperty("ephemeral_message_parameters") @Nullable EphemeralMessageParameters ephemeralMessageParameters,
             @JsonProperty("video_note") InputFileOrString videoNote,
             @JsonProperty("duration") @Nullable Long duration,
             @JsonProperty("length") @Nullable Long length,
@@ -129,6 +137,7 @@ public final class SendVideoNote implements TelegramMethod<Message> {
         this.chatId = chatId;
         this.messageThreadId = messageThreadId;
         this.directMessagesTopicId = directMessagesTopicId;
+        this.ephemeralMessageParameters = ephemeralMessageParameters;
         this.videoNote = videoNote;
         this.duration = duration;
         this.length = length;
@@ -152,8 +161,12 @@ public final class SendVideoNote implements TelegramMethod<Message> {
         return "Message";
     }
 
+    public static SendVideoNote of(InputFileOrString videoNote) {
+        return new SendVideoNote(null, null, null, null, null, videoNote, null, null, null, null, null, null, null, null, null, null);
+    }
+
     public static SendVideoNote of(ChatId chatId, InputFileOrString videoNote) {
-        return new SendVideoNote(null, chatId, null, null, videoNote, null, null, null, null, null, null, null, null, null, null);
+        return new SendVideoNote(null, chatId, null, null, null, videoNote, null, null, null, null, null, null, null, null, null, null);
     }
 
     /**
@@ -161,14 +174,14 @@ public final class SendVideoNote implements TelegramMethod<Message> {
      * messages topic when it came from one.
      */
     public static SendVideoNote answer(Message message, InputFileOrString videoNote) {
-        return new SendVideoNote(ReplyTarget.businessConnectionId(message), ReplyTarget.chatId(message), ReplyTarget.messageThreadId(message), ReplyTarget.directMessagesTopicId(message), videoNote, null, null, null, null, null, null, null, null, null, null);
+        return new SendVideoNote(ReplyTarget.businessConnectionId(message), ReplyTarget.chatId(message), ReplyTarget.messageThreadId(message), ReplyTarget.directMessagesTopicId(message), null, videoNote, null, null, null, null, null, null, null, null, null, null);
     }
 
     /**
      * Like {@code answer}, as a reply to {@code message}.
      */
     public static SendVideoNote reply(Message message, InputFileOrString videoNote) {
-        return new SendVideoNote(ReplyTarget.businessConnectionId(message), ReplyTarget.chatId(message), ReplyTarget.messageThreadId(message), ReplyTarget.directMessagesTopicId(message), videoNote, null, null, null, null, null, null, null, null, ReplyTarget.replyTo(message), null);
+        return new SendVideoNote(ReplyTarget.businessConnectionId(message), ReplyTarget.chatId(message), ReplyTarget.messageThreadId(message), ReplyTarget.directMessagesTopicId(message), null, videoNote, null, null, null, null, null, null, null, null, ReplyTarget.replyTo(message), null);
     }
 
     /**
@@ -179,10 +192,11 @@ public final class SendVideoNote implements TelegramMethod<Message> {
     }
 
     /**
-     * Unique identifier for the target chat or username of the target channel (in the format
-     * &#64;channelusername)
+     * Unique identifier for the target chat or username of the target bot, supergroup, or channel
+     * in the format &#64;username; required unless the message is sent as an ephemeral reply to a
+     * callback query
      */
-    public ChatId chatId() {
+    public @Nullable ChatId chatId() {
         return chatId;
     }
 
@@ -203,9 +217,16 @@ public final class SendVideoNote implements TelegramMethod<Message> {
     }
 
     /**
+     * A JSON-serialized object containing the parameters of the ephemeral message to send
+     */
+    public @Nullable EphemeralMessageParameters ephemeralMessageParameters() {
+        return ephemeralMessageParameters;
+    }
+
+    /**
      * Video note to send. Pass a file_id as String to send a video note that exists on the Telegram
      * servers (recommended) or upload a new video using multipart/form-data. More information on
-     * Sending Files. Sending video notes by a URL is currently unsupported
+     * Sending Files. Sending video notes by a URL is currently unsupported.
      */
     public InputFileOrString videoNote() {
         return videoNote;
@@ -253,7 +274,7 @@ public final class SendVideoNote implements TelegramMethod<Message> {
 
     /**
      * Pass True to allow up to 1000 messages per second, ignoring broadcasting limits for a fee of
-     * 0.1 Telegram Stars per message. The relevant Stars will be withdrawn from the bot's balance
+     * 0.1 Telegram Stars per message. The relevant Stars will be withdrawn from the bot's balance.
      */
     public @Nullable Boolean allowPaidBroadcast() {
         return allowPaidBroadcast;
@@ -284,70 +305,74 @@ public final class SendVideoNote implements TelegramMethod<Message> {
 
     /**
      * Additional interface options. A JSON-serialized object for an inline keyboard, custom reply
-     * keyboard, instructions to remove a reply keyboard or to force a reply from the user
+     * keyboard, instructions to remove a reply keyboard or to force a reply from the user.
      */
     public @Nullable ReplyMarkup replyMarkup() {
         return replyMarkup;
     }
 
     public SendVideoNote withBusinessConnectionId(@Nullable String businessConnectionId) {
-        return new SendVideoNote(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, videoNote, duration, length, thumbnail, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
+        return new SendVideoNote(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, ephemeralMessageParameters, videoNote, duration, length, thumbnail, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
     }
 
-    public SendVideoNote withChatId(ChatId chatId) {
-        return new SendVideoNote(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, videoNote, duration, length, thumbnail, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
+    public SendVideoNote withChatId(@Nullable ChatId chatId) {
+        return new SendVideoNote(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, ephemeralMessageParameters, videoNote, duration, length, thumbnail, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
     }
 
     public SendVideoNote withMessageThreadId(@Nullable Long messageThreadId) {
-        return new SendVideoNote(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, videoNote, duration, length, thumbnail, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
+        return new SendVideoNote(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, ephemeralMessageParameters, videoNote, duration, length, thumbnail, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
     }
 
     public SendVideoNote withDirectMessagesTopicId(@Nullable Long directMessagesTopicId) {
-        return new SendVideoNote(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, videoNote, duration, length, thumbnail, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
+        return new SendVideoNote(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, ephemeralMessageParameters, videoNote, duration, length, thumbnail, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
+    }
+
+    public SendVideoNote withEphemeralMessageParameters(@Nullable EphemeralMessageParameters ephemeralMessageParameters) {
+        return new SendVideoNote(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, ephemeralMessageParameters, videoNote, duration, length, thumbnail, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
     }
 
     public SendVideoNote withVideoNote(InputFileOrString videoNote) {
-        return new SendVideoNote(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, videoNote, duration, length, thumbnail, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
+        return new SendVideoNote(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, ephemeralMessageParameters, videoNote, duration, length, thumbnail, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
     }
 
     public SendVideoNote withDuration(@Nullable Long duration) {
-        return new SendVideoNote(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, videoNote, duration, length, thumbnail, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
+        return new SendVideoNote(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, ephemeralMessageParameters, videoNote, duration, length, thumbnail, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
     }
 
     public SendVideoNote withLength(@Nullable Long length) {
-        return new SendVideoNote(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, videoNote, duration, length, thumbnail, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
+        return new SendVideoNote(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, ephemeralMessageParameters, videoNote, duration, length, thumbnail, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
     }
 
     public SendVideoNote withThumbnail(@Nullable InputFileOrString thumbnail) {
-        return new SendVideoNote(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, videoNote, duration, length, thumbnail, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
+        return new SendVideoNote(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, ephemeralMessageParameters, videoNote, duration, length, thumbnail, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
     }
 
     public SendVideoNote withDisableNotification(@Nullable Boolean disableNotification) {
-        return new SendVideoNote(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, videoNote, duration, length, thumbnail, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
+        return new SendVideoNote(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, ephemeralMessageParameters, videoNote, duration, length, thumbnail, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
     }
 
     public SendVideoNote withProtectContent(@Nullable Boolean protectContent) {
-        return new SendVideoNote(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, videoNote, duration, length, thumbnail, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
+        return new SendVideoNote(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, ephemeralMessageParameters, videoNote, duration, length, thumbnail, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
     }
 
     public SendVideoNote withAllowPaidBroadcast(@Nullable Boolean allowPaidBroadcast) {
-        return new SendVideoNote(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, videoNote, duration, length, thumbnail, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
+        return new SendVideoNote(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, ephemeralMessageParameters, videoNote, duration, length, thumbnail, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
     }
 
     public SendVideoNote withMessageEffectId(@Nullable String messageEffectId) {
-        return new SendVideoNote(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, videoNote, duration, length, thumbnail, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
+        return new SendVideoNote(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, ephemeralMessageParameters, videoNote, duration, length, thumbnail, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
     }
 
     public SendVideoNote withSuggestedPostParameters(@Nullable SuggestedPostParameters suggestedPostParameters) {
-        return new SendVideoNote(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, videoNote, duration, length, thumbnail, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
+        return new SendVideoNote(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, ephemeralMessageParameters, videoNote, duration, length, thumbnail, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
     }
 
     public SendVideoNote withReplyParameters(@Nullable ReplyParameters replyParameters) {
-        return new SendVideoNote(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, videoNote, duration, length, thumbnail, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
+        return new SendVideoNote(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, ephemeralMessageParameters, videoNote, duration, length, thumbnail, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
     }
 
     public SendVideoNote withReplyMarkup(@Nullable ReplyMarkup replyMarkup) {
-        return new SendVideoNote(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, videoNote, duration, length, thumbnail, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
+        return new SendVideoNote(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, ephemeralMessageParameters, videoNote, duration, length, thumbnail, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
     }
 
     @Override
@@ -363,6 +388,7 @@ public final class SendVideoNote implements TelegramMethod<Message> {
                 && Objects.equals(this.chatId, that.chatId)
                 && Objects.equals(this.messageThreadId, that.messageThreadId)
                 && Objects.equals(this.directMessagesTopicId, that.directMessagesTopicId)
+                && Objects.equals(this.ephemeralMessageParameters, that.ephemeralMessageParameters)
                 && Objects.equals(this.videoNote, that.videoNote)
                 && Objects.equals(this.duration, that.duration)
                 && Objects.equals(this.length, that.length)
@@ -378,7 +404,7 @@ public final class SendVideoNote implements TelegramMethod<Message> {
 
     @Override
     public int hashCode() {
-        return Objects.hash(this.businessConnectionId, this.chatId, this.messageThreadId, this.directMessagesTopicId, this.videoNote, this.duration, this.length, this.thumbnail, this.disableNotification, this.protectContent, this.allowPaidBroadcast, this.messageEffectId, this.suggestedPostParameters, this.replyParameters, this.replyMarkup);
+        return Objects.hash(this.businessConnectionId, this.chatId, this.messageThreadId, this.directMessagesTopicId, this.ephemeralMessageParameters, this.videoNote, this.duration, this.length, this.thumbnail, this.disableNotification, this.protectContent, this.allowPaidBroadcast, this.messageEffectId, this.suggestedPostParameters, this.replyParameters, this.replyMarkup);
     }
 
     @Override
@@ -387,6 +413,7 @@ public final class SendVideoNote implements TelegramMethod<Message> {
                 + ", chatId=" + this.chatId
                 + ", messageThreadId=" + this.messageThreadId
                 + ", directMessagesTopicId=" + this.directMessagesTopicId
+                + ", ephemeralMessageParameters=" + this.ephemeralMessageParameters
                 + ", videoNote=" + this.videoNote
                 + ", duration=" + this.duration
                 + ", length=" + this.length

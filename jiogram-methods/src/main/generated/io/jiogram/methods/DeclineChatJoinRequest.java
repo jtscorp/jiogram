@@ -26,8 +26,8 @@ public final class DeclineChatJoinRequest implements TelegramMethod<Boolean> {
     /**
      * Creates a new {@code DeclineChatJoinRequest} instance.
      *
-     * @param chatId Unique identifier for the target chat or username of the target channel (in the
-     *     format &#64;channelusername)
+     * @param chatId Unique identifier for the target chat or username of the target channel in the
+     *     format &#64;username
      * @param userId Unique identifier of the target user
      */
     @JsonCreator
@@ -49,8 +49,8 @@ public final class DeclineChatJoinRequest implements TelegramMethod<Boolean> {
     }
 
     /**
-     * Unique identifier for the target chat or username of the target channel (in the format
-     * &#64;channelusername)
+     * Unique identifier for the target chat or username of the target channel in the format
+     * &#64;username
      */
     public ChatId chatId() {
         return chatId;

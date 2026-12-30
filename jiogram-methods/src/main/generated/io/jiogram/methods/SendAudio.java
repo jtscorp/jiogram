@@ -5,6 +5,7 @@ import com.fasterxml.jackson.annotation.JsonAutoDetect.Visibility;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import io.jiogram.types.ChatId;
+import io.jiogram.types.EphemeralMessageParameters;
 import io.jiogram.types.InputFileOrString;
 import io.jiogram.types.Message;
 import io.jiogram.types.MessageEntity;
@@ -33,13 +34,16 @@ public final class SendAudio implements TelegramMethod<Message> {
     private final @Nullable String businessConnectionId;
 
     @JsonProperty("chat_id")
-    private final ChatId chatId;
+    private final @Nullable ChatId chatId;
 
     @JsonProperty("message_thread_id")
     private final @Nullable Long messageThreadId;
 
     @JsonProperty("direct_messages_topic_id")
     private final @Nullable Long directMessagesTopicId;
+
+    @JsonProperty("ephemeral_message_parameters")
+    private final @Nullable EphemeralMessageParameters ephemeralMessageParameters;
 
     @JsonProperty("audio")
     private final InputFileOrString audio;
@@ -91,12 +95,15 @@ public final class SendAudio implements TelegramMethod<Message> {
      *
      * @param businessConnectionId Unique identifier of the business connection on behalf of which
      *     the message will be sent
-     * @param chatId Unique identifier for the target chat or username of the target channel (in the
-     *     format &#64;channelusername)
+     * @param chatId Unique identifier for the target chat or username of the target bot,
+     *     supergroup, or channel in the format &#64;username; required unless the message is sent
+     *     as an ephemeral reply to a callback query
      * @param messageThreadId Unique identifier for the target message thread (topic) of a forum;
      *     for forum supergroups and private chats of bots with forum topic mode enabled only
      * @param directMessagesTopicId Identifier of the direct messages topic to which the message
      *     will be sent; required if the message is sent to a direct messages chat
+     * @param ephemeralMessageParameters A JSON-serialized object containing the parameters of the
+     *     ephemeral message to send
      * @param audio Audio file to send. Pass a file_id as String to send an audio file that exists
      *     on the Telegram servers (recommended), pass an HTTP URL as a String for Telegram to get
      *     an audio file from the Internet, or upload a new one using multipart/form-data. More
@@ -121,7 +128,7 @@ public final class SendAudio implements TelegramMethod<Message> {
      * @param protectContent Protects the contents of the sent message from forwarding and saving
      * @param allowPaidBroadcast Pass True to allow up to 1000 messages per second, ignoring
      *     broadcasting limits for a fee of 0.1 Telegram Stars per message. The relevant Stars will
-     *     be withdrawn from the bot's balance
+     *     be withdrawn from the bot's balance.
      * @param messageEffectId Unique identifier of the message effect to be added to the message;
      *     for private chats only
      * @param suggestedPostParameters A JSON-serialized object containing the parameters of the
@@ -130,14 +137,15 @@ public final class SendAudio implements TelegramMethod<Message> {
      * @param replyParameters Description of the message to reply to
      * @param replyMarkup Additional interface options. A JSON-serialized object for an inline
      *     keyboard, custom reply keyboard, instructions to remove a reply keyboard or to force a
-     *     reply from the user
+     *     reply from the user.
      */
     @JsonCreator
     public SendAudio(
             @JsonProperty("business_connection_id") @Nullable String businessConnectionId,
-            @JsonProperty("chat_id") ChatId chatId,
+            @JsonProperty("chat_id") @Nullable ChatId chatId,
             @JsonProperty("message_thread_id") @Nullable Long messageThreadId,
             @JsonProperty("direct_messages_topic_id") @Nullable Long directMessagesTopicId,
+            @JsonProperty("ephemeral_message_parameters") @Nullable EphemeralMessageParameters ephemeralMessageParameters,
             @JsonProperty("audio") InputFileOrString audio,
             @JsonProperty("caption") @Nullable String caption,
             @JsonProperty("parse_mode") @Nullable ParseMode parseMode,
@@ -157,6 +165,7 @@ public final class SendAudio implements TelegramMethod<Message> {
         this.chatId = chatId;
         this.messageThreadId = messageThreadId;
         this.directMessagesTopicId = directMessagesTopicId;
+        this.ephemeralMessageParameters = ephemeralMessageParameters;
         this.audio = audio;
         this.caption = caption;
         this.parseMode = parseMode;
@@ -184,8 +193,12 @@ public final class SendAudio implements TelegramMethod<Message> {
         return "Message";
     }
 
+    public static SendAudio of(InputFileOrString audio) {
+        return new SendAudio(null, null, null, null, null, audio, null, null, null, null, null, null, null, null, null, null, null, null, null, null);
+    }
+
     public static SendAudio of(ChatId chatId, InputFileOrString audio) {
-        return new SendAudio(null, chatId, null, null, audio, null, null, null, null, null, null, null, null, null, null, null, null, null, null);
+        return new SendAudio(null, chatId, null, null, null, audio, null, null, null, null, null, null, null, null, null, null, null, null, null, null);
     }
 
     /**
@@ -193,14 +206,14 @@ public final class SendAudio implements TelegramMethod<Message> {
      * messages topic when it came from one.
      */
     public static SendAudio answer(Message message, InputFileOrString audio) {
-        return new SendAudio(ReplyTarget.businessConnectionId(message), ReplyTarget.chatId(message), ReplyTarget.messageThreadId(message), ReplyTarget.directMessagesTopicId(message), audio, null, null, null, null, null, null, null, null, null, null, null, null, null, null);
+        return new SendAudio(ReplyTarget.businessConnectionId(message), ReplyTarget.chatId(message), ReplyTarget.messageThreadId(message), ReplyTarget.directMessagesTopicId(message), null, audio, null, null, null, null, null, null, null, null, null, null, null, null, null, null);
     }
 
     /**
      * Like {@code answer}, as a reply to {@code message}.
      */
     public static SendAudio reply(Message message, InputFileOrString audio) {
-        return new SendAudio(ReplyTarget.businessConnectionId(message), ReplyTarget.chatId(message), ReplyTarget.messageThreadId(message), ReplyTarget.directMessagesTopicId(message), audio, null, null, null, null, null, null, null, null, null, null, null, null, ReplyTarget.replyTo(message), null);
+        return new SendAudio(ReplyTarget.businessConnectionId(message), ReplyTarget.chatId(message), ReplyTarget.messageThreadId(message), ReplyTarget.directMessagesTopicId(message), null, audio, null, null, null, null, null, null, null, null, null, null, null, null, ReplyTarget.replyTo(message), null);
     }
 
     /**
@@ -211,10 +224,11 @@ public final class SendAudio implements TelegramMethod<Message> {
     }
 
     /**
-     * Unique identifier for the target chat or username of the target channel (in the format
-     * &#64;channelusername)
+     * Unique identifier for the target chat or username of the target bot, supergroup, or channel
+     * in the format &#64;username; required unless the message is sent as an ephemeral reply to a
+     * callback query
      */
-    public ChatId chatId() {
+    public @Nullable ChatId chatId() {
         return chatId;
     }
 
@@ -232,6 +246,13 @@ public final class SendAudio implements TelegramMethod<Message> {
      */
     public @Nullable Long directMessagesTopicId() {
         return directMessagesTopicId;
+    }
+
+    /**
+     * A JSON-serialized object containing the parameters of the ephemeral message to send
+     */
+    public @Nullable EphemeralMessageParameters ephemeralMessageParameters() {
+        return ephemeralMessageParameters;
     }
 
     /**
@@ -315,7 +336,7 @@ public final class SendAudio implements TelegramMethod<Message> {
 
     /**
      * Pass True to allow up to 1000 messages per second, ignoring broadcasting limits for a fee of
-     * 0.1 Telegram Stars per message. The relevant Stars will be withdrawn from the bot's balance
+     * 0.1 Telegram Stars per message. The relevant Stars will be withdrawn from the bot's balance.
      */
     public @Nullable Boolean allowPaidBroadcast() {
         return allowPaidBroadcast;
@@ -346,86 +367,90 @@ public final class SendAudio implements TelegramMethod<Message> {
 
     /**
      * Additional interface options. A JSON-serialized object for an inline keyboard, custom reply
-     * keyboard, instructions to remove a reply keyboard or to force a reply from the user
+     * keyboard, instructions to remove a reply keyboard or to force a reply from the user.
      */
     public @Nullable ReplyMarkup replyMarkup() {
         return replyMarkup;
     }
 
     public SendAudio withBusinessConnectionId(@Nullable String businessConnectionId) {
-        return new SendAudio(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, audio, caption, parseMode, captionEntities, duration, performer, title, thumbnail, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
+        return new SendAudio(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, ephemeralMessageParameters, audio, caption, parseMode, captionEntities, duration, performer, title, thumbnail, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
     }
 
-    public SendAudio withChatId(ChatId chatId) {
-        return new SendAudio(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, audio, caption, parseMode, captionEntities, duration, performer, title, thumbnail, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
+    public SendAudio withChatId(@Nullable ChatId chatId) {
+        return new SendAudio(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, ephemeralMessageParameters, audio, caption, parseMode, captionEntities, duration, performer, title, thumbnail, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
     }
 
     public SendAudio withMessageThreadId(@Nullable Long messageThreadId) {
-        return new SendAudio(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, audio, caption, parseMode, captionEntities, duration, performer, title, thumbnail, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
+        return new SendAudio(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, ephemeralMessageParameters, audio, caption, parseMode, captionEntities, duration, performer, title, thumbnail, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
     }
 
     public SendAudio withDirectMessagesTopicId(@Nullable Long directMessagesTopicId) {
-        return new SendAudio(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, audio, caption, parseMode, captionEntities, duration, performer, title, thumbnail, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
+        return new SendAudio(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, ephemeralMessageParameters, audio, caption, parseMode, captionEntities, duration, performer, title, thumbnail, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
+    }
+
+    public SendAudio withEphemeralMessageParameters(@Nullable EphemeralMessageParameters ephemeralMessageParameters) {
+        return new SendAudio(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, ephemeralMessageParameters, audio, caption, parseMode, captionEntities, duration, performer, title, thumbnail, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
     }
 
     public SendAudio withAudio(InputFileOrString audio) {
-        return new SendAudio(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, audio, caption, parseMode, captionEntities, duration, performer, title, thumbnail, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
+        return new SendAudio(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, ephemeralMessageParameters, audio, caption, parseMode, captionEntities, duration, performer, title, thumbnail, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
     }
 
     public SendAudio withCaption(@Nullable String caption) {
-        return new SendAudio(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, audio, caption, parseMode, captionEntities, duration, performer, title, thumbnail, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
+        return new SendAudio(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, ephemeralMessageParameters, audio, caption, parseMode, captionEntities, duration, performer, title, thumbnail, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
     }
 
     public SendAudio withParseMode(@Nullable ParseMode parseMode) {
-        return new SendAudio(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, audio, caption, parseMode, captionEntities, duration, performer, title, thumbnail, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
+        return new SendAudio(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, ephemeralMessageParameters, audio, caption, parseMode, captionEntities, duration, performer, title, thumbnail, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
     }
 
     public SendAudio withCaptionEntities(@Nullable List<MessageEntity> captionEntities) {
-        return new SendAudio(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, audio, caption, parseMode, captionEntities, duration, performer, title, thumbnail, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
+        return new SendAudio(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, ephemeralMessageParameters, audio, caption, parseMode, captionEntities, duration, performer, title, thumbnail, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
     }
 
     public SendAudio withDuration(@Nullable Long duration) {
-        return new SendAudio(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, audio, caption, parseMode, captionEntities, duration, performer, title, thumbnail, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
+        return new SendAudio(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, ephemeralMessageParameters, audio, caption, parseMode, captionEntities, duration, performer, title, thumbnail, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
     }
 
     public SendAudio withPerformer(@Nullable String performer) {
-        return new SendAudio(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, audio, caption, parseMode, captionEntities, duration, performer, title, thumbnail, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
+        return new SendAudio(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, ephemeralMessageParameters, audio, caption, parseMode, captionEntities, duration, performer, title, thumbnail, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
     }
 
     public SendAudio withTitle(@Nullable String title) {
-        return new SendAudio(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, audio, caption, parseMode, captionEntities, duration, performer, title, thumbnail, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
+        return new SendAudio(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, ephemeralMessageParameters, audio, caption, parseMode, captionEntities, duration, performer, title, thumbnail, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
     }
 
     public SendAudio withThumbnail(@Nullable InputFileOrString thumbnail) {
-        return new SendAudio(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, audio, caption, parseMode, captionEntities, duration, performer, title, thumbnail, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
+        return new SendAudio(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, ephemeralMessageParameters, audio, caption, parseMode, captionEntities, duration, performer, title, thumbnail, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
     }
 
     public SendAudio withDisableNotification(@Nullable Boolean disableNotification) {
-        return new SendAudio(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, audio, caption, parseMode, captionEntities, duration, performer, title, thumbnail, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
+        return new SendAudio(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, ephemeralMessageParameters, audio, caption, parseMode, captionEntities, duration, performer, title, thumbnail, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
     }
 
     public SendAudio withProtectContent(@Nullable Boolean protectContent) {
-        return new SendAudio(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, audio, caption, parseMode, captionEntities, duration, performer, title, thumbnail, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
+        return new SendAudio(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, ephemeralMessageParameters, audio, caption, parseMode, captionEntities, duration, performer, title, thumbnail, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
     }
 
     public SendAudio withAllowPaidBroadcast(@Nullable Boolean allowPaidBroadcast) {
-        return new SendAudio(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, audio, caption, parseMode, captionEntities, duration, performer, title, thumbnail, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
+        return new SendAudio(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, ephemeralMessageParameters, audio, caption, parseMode, captionEntities, duration, performer, title, thumbnail, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
     }
 
     public SendAudio withMessageEffectId(@Nullable String messageEffectId) {
-        return new SendAudio(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, audio, caption, parseMode, captionEntities, duration, performer, title, thumbnail, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
+        return new SendAudio(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, ephemeralMessageParameters, audio, caption, parseMode, captionEntities, duration, performer, title, thumbnail, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
     }
 
     public SendAudio withSuggestedPostParameters(@Nullable SuggestedPostParameters suggestedPostParameters) {
-        return new SendAudio(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, audio, caption, parseMode, captionEntities, duration, performer, title, thumbnail, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
+        return new SendAudio(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, ephemeralMessageParameters, audio, caption, parseMode, captionEntities, duration, performer, title, thumbnail, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
     }
 
     public SendAudio withReplyParameters(@Nullable ReplyParameters replyParameters) {
-        return new SendAudio(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, audio, caption, parseMode, captionEntities, duration, performer, title, thumbnail, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
+        return new SendAudio(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, ephemeralMessageParameters, audio, caption, parseMode, captionEntities, duration, performer, title, thumbnail, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
     }
 
     public SendAudio withReplyMarkup(@Nullable ReplyMarkup replyMarkup) {
-        return new SendAudio(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, audio, caption, parseMode, captionEntities, duration, performer, title, thumbnail, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
+        return new SendAudio(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, ephemeralMessageParameters, audio, caption, parseMode, captionEntities, duration, performer, title, thumbnail, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
     }
 
     @Override
@@ -441,6 +466,7 @@ public final class SendAudio implements TelegramMethod<Message> {
                 && Objects.equals(this.chatId, that.chatId)
                 && Objects.equals(this.messageThreadId, that.messageThreadId)
                 && Objects.equals(this.directMessagesTopicId, that.directMessagesTopicId)
+                && Objects.equals(this.ephemeralMessageParameters, that.ephemeralMessageParameters)
                 && Objects.equals(this.audio, that.audio)
                 && Objects.equals(this.caption, that.caption)
                 && Objects.equals(this.parseMode, that.parseMode)
@@ -460,7 +486,7 @@ public final class SendAudio implements TelegramMethod<Message> {
 
     @Override
     public int hashCode() {
-        return Objects.hash(this.businessConnectionId, this.chatId, this.messageThreadId, this.directMessagesTopicId, this.audio, this.caption, this.parseMode, this.captionEntities, this.duration, this.performer, this.title, this.thumbnail, this.disableNotification, this.protectContent, this.allowPaidBroadcast, this.messageEffectId, this.suggestedPostParameters, this.replyParameters, this.replyMarkup);
+        return Objects.hash(this.businessConnectionId, this.chatId, this.messageThreadId, this.directMessagesTopicId, this.ephemeralMessageParameters, this.audio, this.caption, this.parseMode, this.captionEntities, this.duration, this.performer, this.title, this.thumbnail, this.disableNotification, this.protectContent, this.allowPaidBroadcast, this.messageEffectId, this.suggestedPostParameters, this.replyParameters, this.replyMarkup);
     }
 
     @Override
@@ -469,6 +495,7 @@ public final class SendAudio implements TelegramMethod<Message> {
                 + ", chatId=" + this.chatId
                 + ", messageThreadId=" + this.messageThreadId
                 + ", directMessagesTopicId=" + this.directMessagesTopicId
+                + ", ephemeralMessageParameters=" + this.ephemeralMessageParameters
                 + ", audio=" + this.audio
                 + ", caption=" + this.caption
                 + ", parseMode=" + this.parseMode

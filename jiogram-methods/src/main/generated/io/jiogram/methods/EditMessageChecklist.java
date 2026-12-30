@@ -4,6 +4,7 @@ import com.fasterxml.jackson.annotation.JsonAutoDetect;
 import com.fasterxml.jackson.annotation.JsonAutoDetect.Visibility;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonProperty;
+import io.jiogram.types.ChatId;
 import io.jiogram.types.InlineKeyboardMarkup;
 import io.jiogram.types.InputChecklist;
 import io.jiogram.types.Message;
@@ -24,7 +25,7 @@ public final class EditMessageChecklist implements TelegramMethod<Message> {
     private final String businessConnectionId;
 
     @JsonProperty("chat_id")
-    private final long chatId;
+    private final ChatId chatId;
 
     @JsonProperty("message_id")
     private final long messageId;
@@ -40,7 +41,8 @@ public final class EditMessageChecklist implements TelegramMethod<Message> {
      *
      * @param businessConnectionId Unique identifier of the business connection on behalf of which
      *     the message will be sent
-     * @param chatId Unique identifier for the target chat
+     * @param chatId Unique identifier for the target chat or username of the target bot in the
+     *     format &#64;username
      * @param messageId Unique identifier for the target message
      * @param checklist A JSON-serialized object for the new checklist
      * @param replyMarkup A JSON-serialized object for the new inline keyboard for the message
@@ -48,7 +50,7 @@ public final class EditMessageChecklist implements TelegramMethod<Message> {
     @JsonCreator
     public EditMessageChecklist(
             @JsonProperty("business_connection_id") String businessConnectionId,
-            @JsonProperty("chat_id") long chatId,
+            @JsonProperty("chat_id") ChatId chatId,
             @JsonProperty("message_id") long messageId,
             @JsonProperty("checklist") InputChecklist checklist,
             @JsonProperty("reply_markup") @Nullable InlineKeyboardMarkup replyMarkup) {
@@ -69,7 +71,7 @@ public final class EditMessageChecklist implements TelegramMethod<Message> {
         return "Message";
     }
 
-    public static EditMessageChecklist of(String businessConnectionId, long chatId, long messageId, InputChecklist checklist) {
+    public static EditMessageChecklist of(String businessConnectionId, ChatId chatId, long messageId, InputChecklist checklist) {
         return new EditMessageChecklist(businessConnectionId, chatId, messageId, checklist, null);
     }
 
@@ -81,9 +83,10 @@ public final class EditMessageChecklist implements TelegramMethod<Message> {
     }
 
     /**
-     * Unique identifier for the target chat
+     * Unique identifier for the target chat or username of the target bot in the format
+     * &#64;username
      */
-    public long chatId() {
+    public ChatId chatId() {
         return chatId;
     }
 
@@ -112,7 +115,7 @@ public final class EditMessageChecklist implements TelegramMethod<Message> {
         return new EditMessageChecklist(businessConnectionId, chatId, messageId, checklist, replyMarkup);
     }
 
-    public EditMessageChecklist withChatId(long chatId) {
+    public EditMessageChecklist withChatId(ChatId chatId) {
         return new EditMessageChecklist(businessConnectionId, chatId, messageId, checklist, replyMarkup);
     }
 
@@ -138,7 +141,7 @@ public final class EditMessageChecklist implements TelegramMethod<Message> {
         }
         EditMessageChecklist that = (EditMessageChecklist) o;
         return Objects.equals(this.businessConnectionId, that.businessConnectionId)
-                && this.chatId == that.chatId
+                && Objects.equals(this.chatId, that.chatId)
                 && this.messageId == that.messageId
                 && Objects.equals(this.checklist, that.checklist)
                 && Objects.equals(this.replyMarkup, that.replyMarkup);

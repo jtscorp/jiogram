@@ -10,6 +10,7 @@ public enum InputMediaType {
     ANIMATION("animation"),
     AUDIO("audio"),
     DOCUMENT("document"),
+    LIVE_PHOTO("live_photo"),
     PHOTO("photo"),
     VIDEO("video"),
     /** A value unknown to this library version; {@link #value()} returns {@code null}. */

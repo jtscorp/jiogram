@@ -197,4 +197,25 @@ class UpdateDeserializationTest {
         assertEquals(ChatType.UNKNOWN, response.result().get(0).message().chat().type());
         assertEquals(ChatType.GROUP, response.result().get(1).message().chat().type());
     }
+
+    @Test
+    void richText_deserializesAndSerializesStringArrayTypedAndUnknownVariants() throws Exception {
+        String json = "[\"Hello \","
+                + "{\"type\":\"bold\",\"text\":\"world\"},"
+                + "{\"type\":\"brand_new_style\",\"text\":\"future\",\"level\":2}]";
+
+        RichText parsed = mapper.readValue(json, RichText.class);
+
+        RichText.Sequence sequence = assertInstanceOf(RichText.Sequence.class, parsed);
+        assertEquals(3, sequence.items().size());
+        assertEquals(RichText.plain("Hello "), sequence.items().get(0));
+        RichTextBold bold = assertInstanceOf(RichTextBold.class, sequence.items().get(1));
+        assertEquals(RichTextType.BOLD, bold.type());
+        assertEquals(RichText.plain("world"), bold.text());
+        RichTextUnknown unknown = assertInstanceOf(RichTextUnknown.class, sequence.items().get(2));
+        assertEquals("brand_new_style", unknown.type());
+        assertEquals(2, unknown.data().get("level"));
+
+        assertEquals(mapper.readTree(json), mapper.readTree(mapper.writeValueAsString(parsed)));
+    }
 }

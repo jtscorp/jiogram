@@ -43,14 +43,14 @@ public final class Game {
      *
      * @param title Title of the game
      * @param description Description of the game
-     * @param photo Photo that will be displayed in the game message in chats.
+     * @param photo Photo that will be displayed in the game message in chats
      * @param text Brief description of the game or high scores included in the game message. Can be
      *     automatically edited to include current high scores for the game when the bot calls
      *     setGameScore, or manually edited using editMessageText. 0-4096 characters.
      * @param textEntities Special entities that appear in text, such as usernames, URLs, bot
      *     commands, etc.
      * @param animation Animation that will be displayed in the game message in chats. Upload via
-     *     BotFather
+     *     BotFather.
      */
     @JsonCreator
     public Game(
@@ -87,7 +87,7 @@ public final class Game {
     }
 
     /**
-     * Photo that will be displayed in the game message in chats.
+     * Photo that will be displayed in the game message in chats
      */
     public List<PhotoSize> photo() {
         return photo;
@@ -110,7 +110,7 @@ public final class Game {
     }
 
     /**
-     * Animation that will be displayed in the game message in chats. Upload via BotFather
+     * Animation that will be displayed in the game message in chats. Upload via BotFather.
      */
     public @Nullable Animation animation() {
         return animation;

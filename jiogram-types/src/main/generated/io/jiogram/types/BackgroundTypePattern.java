@@ -46,7 +46,7 @@ public final class BackgroundTypePattern implements BackgroundType {
      * @param fill The background fill that is combined with the pattern
      * @param intensity Intensity of the pattern when it is shown above the filled background; 0-100
      * @param isInverted True, if the background fill must be applied only to the pattern itself.
-     *     All other pixels are black in this case. For dark themes only
+     *     All other pixels are black in this case. For dark themes only.
      * @param isMoving True, if the background moves slightly when the device is tilted
      */
     @JsonCreator
@@ -99,7 +99,7 @@ public final class BackgroundTypePattern implements BackgroundType {
 
     /**
      * True, if the background fill must be applied only to the pattern itself. All other pixels are
-     * black in this case. For dark themes only
+     * black in this case. For dark themes only.
      */
     public @Nullable Boolean isInverted() {
         return isInverted;

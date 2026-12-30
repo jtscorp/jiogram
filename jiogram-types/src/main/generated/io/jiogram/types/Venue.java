@@ -40,7 +40,7 @@ public final class Venue {
     /**
      * Creates a new {@code Venue} instance.
      *
-     * @param location Venue location. Can't be a live location
+     * @param location Venue location. Can't be a live location.
      * @param title Name of the venue
      * @param address Address of the venue
      * @param foursquareId Foursquare identifier of the venue
@@ -72,7 +72,7 @@ public final class Venue {
     }
 
     /**
-     * Venue location. Can't be a live location
+     * Venue location. Can't be a live location.
      */
     public Location location() {
         return location;

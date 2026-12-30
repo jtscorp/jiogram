@@ -37,7 +37,7 @@ public final class CreateChatSubscriptionInviteLink implements TelegramMethod<Ch
      * Creates a new {@code CreateChatSubscriptionInviteLink} instance.
      *
      * @param chatId Unique identifier for the target channel chat or username of the target channel
-     *     (in the format &#64;channelusername)
+     *     in the format &#64;username
      * @param name Invite link name; 0-32 characters
      * @param subscriptionPeriod The number of seconds the subscription will be active for before
      *     the next payment. Currently, it must always be 2592000 (30 days).
@@ -71,8 +71,8 @@ public final class CreateChatSubscriptionInviteLink implements TelegramMethod<Ch
     }
 
     /**
-     * Unique identifier for the target channel chat or username of the target channel (in the
-     * format &#64;channelusername)
+     * Unique identifier for the target channel chat or username of the target channel in the format
+     * &#64;username
      */
     public ChatId chatId() {
         return chatId;

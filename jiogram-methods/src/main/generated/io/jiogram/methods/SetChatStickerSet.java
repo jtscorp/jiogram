@@ -28,8 +28,8 @@ public final class SetChatStickerSet implements TelegramMethod<Boolean> {
     /**
      * Creates a new {@code SetChatStickerSet} instance.
      *
-     * @param chatId Unique identifier for the target chat or username of the target supergroup (in
-     *     the format &#64;supergroupusername)
+     * @param chatId Unique identifier for the target chat or username of the target supergroup in
+     *     the format &#64;username
      * @param stickerSetName Name of the sticker set to be set as the group sticker set
      */
     @JsonCreator
@@ -51,8 +51,8 @@ public final class SetChatStickerSet implements TelegramMethod<Boolean> {
     }
 
     /**
-     * Unique identifier for the target chat or username of the target supergroup (in the format
-     * &#64;supergroupusername)
+     * Unique identifier for the target chat or username of the target supergroup in the format
+     * &#64;username
      */
     public ChatId chatId() {
         return chatId;

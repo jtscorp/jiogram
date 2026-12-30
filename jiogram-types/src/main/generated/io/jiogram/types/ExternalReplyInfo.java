@@ -16,6 +16,7 @@ import io.jiogram.types.Giveaway;
 import io.jiogram.types.GiveawayWinners;
 import io.jiogram.types.Invoice;
 import io.jiogram.types.LinkPreviewOptions;
+import io.jiogram.types.LivePhoto;
 import io.jiogram.types.Location;
 import io.jiogram.types.MessageOrigin;
 import io.jiogram.types.PaidMediaInfo;
@@ -27,6 +28,7 @@ import io.jiogram.types.Venue;
 import io.jiogram.types.Video;
 import io.jiogram.types.VideoNote;
 import io.jiogram.types.Voice;
+import io.jiogram.types.Widget;
 import java.util.List;
 import java.util.Objects;
 import org.jspecify.annotations.Nullable;
@@ -61,6 +63,9 @@ public final class ExternalReplyInfo {
     @JsonProperty("document")
     private final @Nullable Document document;
 
+    @JsonProperty("live_photo")
+    private final @Nullable LivePhoto livePhoto;
+
     @JsonProperty("paid_media")
     private final @Nullable PaidMediaInfo paidMedia;
 
@@ -81,6 +86,9 @@ public final class ExternalReplyInfo {
 
     @JsonProperty("voice")
     private final @Nullable Voice voice;
+
+    @JsonProperty("widget")
+    private final @Nullable Widget widget;
 
     @JsonProperty("has_media_spoiler")
     private final @Nullable Boolean hasMediaSpoiler;
@@ -128,6 +136,7 @@ public final class ExternalReplyInfo {
      * @param animation Message is an animation, information about the animation
      * @param audio Message is an audio file, information about the file
      * @param document Message is a general file, information about the file
+     * @param livePhoto Message is a live photo, information about the live photo
      * @param paidMedia Message contains paid media; information about the paid media
      * @param photo Message is a photo, available sizes of the photo
      * @param sticker Message is a sticker, information about the sticker
@@ -135,6 +144,7 @@ public final class ExternalReplyInfo {
      * @param video Message is a video, information about the video
      * @param videoNote Message is a video note, information about the video message
      * @param voice Message is a voice message, information about the file
+     * @param widget Message is an HTML widget, information about the widget
      * @param hasMediaSpoiler True, if the message media is covered by a spoiler animation
      * @param checklist Message is a checklist
      * @param contact Message is a shared contact, information about the contact
@@ -156,6 +166,7 @@ public final class ExternalReplyInfo {
             @JsonProperty("animation") @Nullable Animation animation,
             @JsonProperty("audio") @Nullable Audio audio,
             @JsonProperty("document") @Nullable Document document,
+            @JsonProperty("live_photo") @Nullable LivePhoto livePhoto,
             @JsonProperty("paid_media") @Nullable PaidMediaInfo paidMedia,
             @JsonProperty("photo") @Nullable List<PhotoSize> photo,
             @JsonProperty("sticker") @Nullable Sticker sticker,
@@ -163,6 +174,7 @@ public final class ExternalReplyInfo {
             @JsonProperty("video") @Nullable Video video,
             @JsonProperty("video_note") @Nullable VideoNote videoNote,
             @JsonProperty("voice") @Nullable Voice voice,
+            @JsonProperty("widget") @Nullable Widget widget,
             @JsonProperty("has_media_spoiler") @Nullable Boolean hasMediaSpoiler,
             @JsonProperty("checklist") @Nullable Checklist checklist,
             @JsonProperty("contact") @Nullable Contact contact,
@@ -181,6 +193,7 @@ public final class ExternalReplyInfo {
         this.animation = animation;
         this.audio = audio;
         this.document = document;
+        this.livePhoto = livePhoto;
         this.paidMedia = paidMedia;
         this.photo = photo;
         this.sticker = sticker;
@@ -188,6 +201,7 @@ public final class ExternalReplyInfo {
         this.video = video;
         this.videoNote = videoNote;
         this.voice = voice;
+        this.widget = widget;
         this.hasMediaSpoiler = hasMediaSpoiler;
         this.checklist = checklist;
         this.contact = contact;
@@ -202,7 +216,7 @@ public final class ExternalReplyInfo {
     }
 
     public static ExternalReplyInfo of(MessageOrigin origin) {
-        return new ExternalReplyInfo(origin, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null);
+        return new ExternalReplyInfo(origin, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null);
     }
 
     /**
@@ -257,6 +271,13 @@ public final class ExternalReplyInfo {
     }
 
     /**
+     * Message is a live photo, information about the live photo
+     */
+    public @Nullable LivePhoto livePhoto() {
+        return livePhoto;
+    }
+
+    /**
      * Message contains paid media; information about the paid media
      */
     public @Nullable PaidMediaInfo paidMedia() {
@@ -303,6 +324,13 @@ public final class ExternalReplyInfo {
      */
     public @Nullable Voice voice() {
         return voice;
+    }
+
+    /**
+     * Message is an HTML widget, information about the widget
+     */
+    public @Nullable Widget widget() {
+        return widget;
     }
 
     /**
@@ -383,103 +411,111 @@ public final class ExternalReplyInfo {
     }
 
     public ExternalReplyInfo withOrigin(MessageOrigin origin) {
-        return new ExternalReplyInfo(origin, chat, messageId, linkPreviewOptions, animation, audio, document, paidMedia, photo, sticker, story, video, videoNote, voice, hasMediaSpoiler, checklist, contact, dice, game, giveaway, giveawayWinners, invoice, location, poll, venue);
+        return new ExternalReplyInfo(origin, chat, messageId, linkPreviewOptions, animation, audio, document, livePhoto, paidMedia, photo, sticker, story, video, videoNote, voice, widget, hasMediaSpoiler, checklist, contact, dice, game, giveaway, giveawayWinners, invoice, location, poll, venue);
     }
 
     public ExternalReplyInfo withChat(@Nullable Chat chat) {
-        return new ExternalReplyInfo(origin, chat, messageId, linkPreviewOptions, animation, audio, document, paidMedia, photo, sticker, story, video, videoNote, voice, hasMediaSpoiler, checklist, contact, dice, game, giveaway, giveawayWinners, invoice, location, poll, venue);
+        return new ExternalReplyInfo(origin, chat, messageId, linkPreviewOptions, animation, audio, document, livePhoto, paidMedia, photo, sticker, story, video, videoNote, voice, widget, hasMediaSpoiler, checklist, contact, dice, game, giveaway, giveawayWinners, invoice, location, poll, venue);
     }
 
     public ExternalReplyInfo withMessageId(@Nullable Long messageId) {
-        return new ExternalReplyInfo(origin, chat, messageId, linkPreviewOptions, animation, audio, document, paidMedia, photo, sticker, story, video, videoNote, voice, hasMediaSpoiler, checklist, contact, dice, game, giveaway, giveawayWinners, invoice, location, poll, venue);
+        return new ExternalReplyInfo(origin, chat, messageId, linkPreviewOptions, animation, audio, document, livePhoto, paidMedia, photo, sticker, story, video, videoNote, voice, widget, hasMediaSpoiler, checklist, contact, dice, game, giveaway, giveawayWinners, invoice, location, poll, venue);
     }
 
     public ExternalReplyInfo withLinkPreviewOptions(@Nullable LinkPreviewOptions linkPreviewOptions) {
-        return new ExternalReplyInfo(origin, chat, messageId, linkPreviewOptions, animation, audio, document, paidMedia, photo, sticker, story, video, videoNote, voice, hasMediaSpoiler, checklist, contact, dice, game, giveaway, giveawayWinners, invoice, location, poll, venue);
+        return new ExternalReplyInfo(origin, chat, messageId, linkPreviewOptions, animation, audio, document, livePhoto, paidMedia, photo, sticker, story, video, videoNote, voice, widget, hasMediaSpoiler, checklist, contact, dice, game, giveaway, giveawayWinners, invoice, location, poll, venue);
     }
 
     public ExternalReplyInfo withAnimation(@Nullable Animation animation) {
-        return new ExternalReplyInfo(origin, chat, messageId, linkPreviewOptions, animation, audio, document, paidMedia, photo, sticker, story, video, videoNote, voice, hasMediaSpoiler, checklist, contact, dice, game, giveaway, giveawayWinners, invoice, location, poll, venue);
+        return new ExternalReplyInfo(origin, chat, messageId, linkPreviewOptions, animation, audio, document, livePhoto, paidMedia, photo, sticker, story, video, videoNote, voice, widget, hasMediaSpoiler, checklist, contact, dice, game, giveaway, giveawayWinners, invoice, location, poll, venue);
     }
 
     public ExternalReplyInfo withAudio(@Nullable Audio audio) {
-        return new ExternalReplyInfo(origin, chat, messageId, linkPreviewOptions, animation, audio, document, paidMedia, photo, sticker, story, video, videoNote, voice, hasMediaSpoiler, checklist, contact, dice, game, giveaway, giveawayWinners, invoice, location, poll, venue);
+        return new ExternalReplyInfo(origin, chat, messageId, linkPreviewOptions, animation, audio, document, livePhoto, paidMedia, photo, sticker, story, video, videoNote, voice, widget, hasMediaSpoiler, checklist, contact, dice, game, giveaway, giveawayWinners, invoice, location, poll, venue);
     }
 
     public ExternalReplyInfo withDocument(@Nullable Document document) {
-        return new ExternalReplyInfo(origin, chat, messageId, linkPreviewOptions, animation, audio, document, paidMedia, photo, sticker, story, video, videoNote, voice, hasMediaSpoiler, checklist, contact, dice, game, giveaway, giveawayWinners, invoice, location, poll, venue);
+        return new ExternalReplyInfo(origin, chat, messageId, linkPreviewOptions, animation, audio, document, livePhoto, paidMedia, photo, sticker, story, video, videoNote, voice, widget, hasMediaSpoiler, checklist, contact, dice, game, giveaway, giveawayWinners, invoice, location, poll, venue);
+    }
+
+    public ExternalReplyInfo withLivePhoto(@Nullable LivePhoto livePhoto) {
+        return new ExternalReplyInfo(origin, chat, messageId, linkPreviewOptions, animation, audio, document, livePhoto, paidMedia, photo, sticker, story, video, videoNote, voice, widget, hasMediaSpoiler, checklist, contact, dice, game, giveaway, giveawayWinners, invoice, location, poll, venue);
     }
 
     public ExternalReplyInfo withPaidMedia(@Nullable PaidMediaInfo paidMedia) {
-        return new ExternalReplyInfo(origin, chat, messageId, linkPreviewOptions, animation, audio, document, paidMedia, photo, sticker, story, video, videoNote, voice, hasMediaSpoiler, checklist, contact, dice, game, giveaway, giveawayWinners, invoice, location, poll, venue);
+        return new ExternalReplyInfo(origin, chat, messageId, linkPreviewOptions, animation, audio, document, livePhoto, paidMedia, photo, sticker, story, video, videoNote, voice, widget, hasMediaSpoiler, checklist, contact, dice, game, giveaway, giveawayWinners, invoice, location, poll, venue);
     }
 
     public ExternalReplyInfo withPhoto(@Nullable List<PhotoSize> photo) {
-        return new ExternalReplyInfo(origin, chat, messageId, linkPreviewOptions, animation, audio, document, paidMedia, photo, sticker, story, video, videoNote, voice, hasMediaSpoiler, checklist, contact, dice, game, giveaway, giveawayWinners, invoice, location, poll, venue);
+        return new ExternalReplyInfo(origin, chat, messageId, linkPreviewOptions, animation, audio, document, livePhoto, paidMedia, photo, sticker, story, video, videoNote, voice, widget, hasMediaSpoiler, checklist, contact, dice, game, giveaway, giveawayWinners, invoice, location, poll, venue);
     }
 
     public ExternalReplyInfo withSticker(@Nullable Sticker sticker) {
-        return new ExternalReplyInfo(origin, chat, messageId, linkPreviewOptions, animation, audio, document, paidMedia, photo, sticker, story, video, videoNote, voice, hasMediaSpoiler, checklist, contact, dice, game, giveaway, giveawayWinners, invoice, location, poll, venue);
+        return new ExternalReplyInfo(origin, chat, messageId, linkPreviewOptions, animation, audio, document, livePhoto, paidMedia, photo, sticker, story, video, videoNote, voice, widget, hasMediaSpoiler, checklist, contact, dice, game, giveaway, giveawayWinners, invoice, location, poll, venue);
     }
 
     public ExternalReplyInfo withStory(@Nullable Story story) {
-        return new ExternalReplyInfo(origin, chat, messageId, linkPreviewOptions, animation, audio, document, paidMedia, photo, sticker, story, video, videoNote, voice, hasMediaSpoiler, checklist, contact, dice, game, giveaway, giveawayWinners, invoice, location, poll, venue);
+        return new ExternalReplyInfo(origin, chat, messageId, linkPreviewOptions, animation, audio, document, livePhoto, paidMedia, photo, sticker, story, video, videoNote, voice, widget, hasMediaSpoiler, checklist, contact, dice, game, giveaway, giveawayWinners, invoice, location, poll, venue);
     }
 
     public ExternalReplyInfo withVideo(@Nullable Video video) {
-        return new ExternalReplyInfo(origin, chat, messageId, linkPreviewOptions, animation, audio, document, paidMedia, photo, sticker, story, video, videoNote, voice, hasMediaSpoiler, checklist, contact, dice, game, giveaway, giveawayWinners, invoice, location, poll, venue);
+        return new ExternalReplyInfo(origin, chat, messageId, linkPreviewOptions, animation, audio, document, livePhoto, paidMedia, photo, sticker, story, video, videoNote, voice, widget, hasMediaSpoiler, checklist, contact, dice, game, giveaway, giveawayWinners, invoice, location, poll, venue);
     }
 
     public ExternalReplyInfo withVideoNote(@Nullable VideoNote videoNote) {
-        return new ExternalReplyInfo(origin, chat, messageId, linkPreviewOptions, animation, audio, document, paidMedia, photo, sticker, story, video, videoNote, voice, hasMediaSpoiler, checklist, contact, dice, game, giveaway, giveawayWinners, invoice, location, poll, venue);
+        return new ExternalReplyInfo(origin, chat, messageId, linkPreviewOptions, animation, audio, document, livePhoto, paidMedia, photo, sticker, story, video, videoNote, voice, widget, hasMediaSpoiler, checklist, contact, dice, game, giveaway, giveawayWinners, invoice, location, poll, venue);
     }
 
     public ExternalReplyInfo withVoice(@Nullable Voice voice) {
-        return new ExternalReplyInfo(origin, chat, messageId, linkPreviewOptions, animation, audio, document, paidMedia, photo, sticker, story, video, videoNote, voice, hasMediaSpoiler, checklist, contact, dice, game, giveaway, giveawayWinners, invoice, location, poll, venue);
+        return new ExternalReplyInfo(origin, chat, messageId, linkPreviewOptions, animation, audio, document, livePhoto, paidMedia, photo, sticker, story, video, videoNote, voice, widget, hasMediaSpoiler, checklist, contact, dice, game, giveaway, giveawayWinners, invoice, location, poll, venue);
+    }
+
+    public ExternalReplyInfo withWidget(@Nullable Widget widget) {
+        return new ExternalReplyInfo(origin, chat, messageId, linkPreviewOptions, animation, audio, document, livePhoto, paidMedia, photo, sticker, story, video, videoNote, voice, widget, hasMediaSpoiler, checklist, contact, dice, game, giveaway, giveawayWinners, invoice, location, poll, venue);
     }
 
     public ExternalReplyInfo withHasMediaSpoiler(@Nullable Boolean hasMediaSpoiler) {
-        return new ExternalReplyInfo(origin, chat, messageId, linkPreviewOptions, animation, audio, document, paidMedia, photo, sticker, story, video, videoNote, voice, hasMediaSpoiler, checklist, contact, dice, game, giveaway, giveawayWinners, invoice, location, poll, venue);
+        return new ExternalReplyInfo(origin, chat, messageId, linkPreviewOptions, animation, audio, document, livePhoto, paidMedia, photo, sticker, story, video, videoNote, voice, widget, hasMediaSpoiler, checklist, contact, dice, game, giveaway, giveawayWinners, invoice, location, poll, venue);
     }
 
     public ExternalReplyInfo withChecklist(@Nullable Checklist checklist) {
-        return new ExternalReplyInfo(origin, chat, messageId, linkPreviewOptions, animation, audio, document, paidMedia, photo, sticker, story, video, videoNote, voice, hasMediaSpoiler, checklist, contact, dice, game, giveaway, giveawayWinners, invoice, location, poll, venue);
+        return new ExternalReplyInfo(origin, chat, messageId, linkPreviewOptions, animation, audio, document, livePhoto, paidMedia, photo, sticker, story, video, videoNote, voice, widget, hasMediaSpoiler, checklist, contact, dice, game, giveaway, giveawayWinners, invoice, location, poll, venue);
     }
 
     public ExternalReplyInfo withContact(@Nullable Contact contact) {
-        return new ExternalReplyInfo(origin, chat, messageId, linkPreviewOptions, animation, audio, document, paidMedia, photo, sticker, story, video, videoNote, voice, hasMediaSpoiler, checklist, contact, dice, game, giveaway, giveawayWinners, invoice, location, poll, venue);
+        return new ExternalReplyInfo(origin, chat, messageId, linkPreviewOptions, animation, audio, document, livePhoto, paidMedia, photo, sticker, story, video, videoNote, voice, widget, hasMediaSpoiler, checklist, contact, dice, game, giveaway, giveawayWinners, invoice, location, poll, venue);
     }
 
     public ExternalReplyInfo withDice(@Nullable Dice dice) {
-        return new ExternalReplyInfo(origin, chat, messageId, linkPreviewOptions, animation, audio, document, paidMedia, photo, sticker, story, video, videoNote, voice, hasMediaSpoiler, checklist, contact, dice, game, giveaway, giveawayWinners, invoice, location, poll, venue);
+        return new ExternalReplyInfo(origin, chat, messageId, linkPreviewOptions, animation, audio, document, livePhoto, paidMedia, photo, sticker, story, video, videoNote, voice, widget, hasMediaSpoiler, checklist, contact, dice, game, giveaway, giveawayWinners, invoice, location, poll, venue);
     }
 
     public ExternalReplyInfo withGame(@Nullable Game game) {
-        return new ExternalReplyInfo(origin, chat, messageId, linkPreviewOptions, animation, audio, document, paidMedia, photo, sticker, story, video, videoNote, voice, hasMediaSpoiler, checklist, contact, dice, game, giveaway, giveawayWinners, invoice, location, poll, venue);
+        return new ExternalReplyInfo(origin, chat, messageId, linkPreviewOptions, animation, audio, document, livePhoto, paidMedia, photo, sticker, story, video, videoNote, voice, widget, hasMediaSpoiler, checklist, contact, dice, game, giveaway, giveawayWinners, invoice, location, poll, venue);
     }
 
     public ExternalReplyInfo withGiveaway(@Nullable Giveaway giveaway) {
-        return new ExternalReplyInfo(origin, chat, messageId, linkPreviewOptions, animation, audio, document, paidMedia, photo, sticker, story, video, videoNote, voice, hasMediaSpoiler, checklist, contact, dice, game, giveaway, giveawayWinners, invoice, location, poll, venue);
+        return new ExternalReplyInfo(origin, chat, messageId, linkPreviewOptions, animation, audio, document, livePhoto, paidMedia, photo, sticker, story, video, videoNote, voice, widget, hasMediaSpoiler, checklist, contact, dice, game, giveaway, giveawayWinners, invoice, location, poll, venue);
     }
 
     public ExternalReplyInfo withGiveawayWinners(@Nullable GiveawayWinners giveawayWinners) {
-        return new ExternalReplyInfo(origin, chat, messageId, linkPreviewOptions, animation, audio, document, paidMedia, photo, sticker, story, video, videoNote, voice, hasMediaSpoiler, checklist, contact, dice, game, giveaway, giveawayWinners, invoice, location, poll, venue);
+        return new ExternalReplyInfo(origin, chat, messageId, linkPreviewOptions, animation, audio, document, livePhoto, paidMedia, photo, sticker, story, video, videoNote, voice, widget, hasMediaSpoiler, checklist, contact, dice, game, giveaway, giveawayWinners, invoice, location, poll, venue);
     }
 
     public ExternalReplyInfo withInvoice(@Nullable Invoice invoice) {
-        return new ExternalReplyInfo(origin, chat, messageId, linkPreviewOptions, animation, audio, document, paidMedia, photo, sticker, story, video, videoNote, voice, hasMediaSpoiler, checklist, contact, dice, game, giveaway, giveawayWinners, invoice, location, poll, venue);
+        return new ExternalReplyInfo(origin, chat, messageId, linkPreviewOptions, animation, audio, document, livePhoto, paidMedia, photo, sticker, story, video, videoNote, voice, widget, hasMediaSpoiler, checklist, contact, dice, game, giveaway, giveawayWinners, invoice, location, poll, venue);
     }
 
     public ExternalReplyInfo withLocation(@Nullable Location location) {
-        return new ExternalReplyInfo(origin, chat, messageId, linkPreviewOptions, animation, audio, document, paidMedia, photo, sticker, story, video, videoNote, voice, hasMediaSpoiler, checklist, contact, dice, game, giveaway, giveawayWinners, invoice, location, poll, venue);
+        return new ExternalReplyInfo(origin, chat, messageId, linkPreviewOptions, animation, audio, document, livePhoto, paidMedia, photo, sticker, story, video, videoNote, voice, widget, hasMediaSpoiler, checklist, contact, dice, game, giveaway, giveawayWinners, invoice, location, poll, venue);
     }
 
     public ExternalReplyInfo withPoll(@Nullable Poll poll) {
-        return new ExternalReplyInfo(origin, chat, messageId, linkPreviewOptions, animation, audio, document, paidMedia, photo, sticker, story, video, videoNote, voice, hasMediaSpoiler, checklist, contact, dice, game, giveaway, giveawayWinners, invoice, location, poll, venue);
+        return new ExternalReplyInfo(origin, chat, messageId, linkPreviewOptions, animation, audio, document, livePhoto, paidMedia, photo, sticker, story, video, videoNote, voice, widget, hasMediaSpoiler, checklist, contact, dice, game, giveaway, giveawayWinners, invoice, location, poll, venue);
     }
 
     public ExternalReplyInfo withVenue(@Nullable Venue venue) {
-        return new ExternalReplyInfo(origin, chat, messageId, linkPreviewOptions, animation, audio, document, paidMedia, photo, sticker, story, video, videoNote, voice, hasMediaSpoiler, checklist, contact, dice, game, giveaway, giveawayWinners, invoice, location, poll, venue);
+        return new ExternalReplyInfo(origin, chat, messageId, linkPreviewOptions, animation, audio, document, livePhoto, paidMedia, photo, sticker, story, video, videoNote, voice, widget, hasMediaSpoiler, checklist, contact, dice, game, giveaway, giveawayWinners, invoice, location, poll, venue);
     }
 
     @Override
@@ -498,6 +534,7 @@ public final class ExternalReplyInfo {
                 && Objects.equals(this.animation, that.animation)
                 && Objects.equals(this.audio, that.audio)
                 && Objects.equals(this.document, that.document)
+                && Objects.equals(this.livePhoto, that.livePhoto)
                 && Objects.equals(this.paidMedia, that.paidMedia)
                 && Objects.equals(this.photo, that.photo)
                 && Objects.equals(this.sticker, that.sticker)
@@ -505,6 +542,7 @@ public final class ExternalReplyInfo {
                 && Objects.equals(this.video, that.video)
                 && Objects.equals(this.videoNote, that.videoNote)
                 && Objects.equals(this.voice, that.voice)
+                && Objects.equals(this.widget, that.widget)
                 && Objects.equals(this.hasMediaSpoiler, that.hasMediaSpoiler)
                 && Objects.equals(this.checklist, that.checklist)
                 && Objects.equals(this.contact, that.contact)
@@ -520,7 +558,7 @@ public final class ExternalReplyInfo {
 
     @Override
     public int hashCode() {
-        return Objects.hash(this.origin, this.chat, this.messageId, this.linkPreviewOptions, this.animation, this.audio, this.document, this.paidMedia, this.photo, this.sticker, this.story, this.video, this.videoNote, this.voice, this.hasMediaSpoiler, this.checklist, this.contact, this.dice, this.game, this.giveaway, this.giveawayWinners, this.invoice, this.location, this.poll, this.venue);
+        return Objects.hash(this.origin, this.chat, this.messageId, this.linkPreviewOptions, this.animation, this.audio, this.document, this.livePhoto, this.paidMedia, this.photo, this.sticker, this.story, this.video, this.videoNote, this.voice, this.widget, this.hasMediaSpoiler, this.checklist, this.contact, this.dice, this.game, this.giveaway, this.giveawayWinners, this.invoice, this.location, this.poll, this.venue);
     }
 
     @Override
@@ -532,6 +570,7 @@ public final class ExternalReplyInfo {
                 + ", animation=" + this.animation
                 + ", audio=" + this.audio
                 + ", document=" + this.document
+                + ", livePhoto=" + this.livePhoto
                 + ", paidMedia=" + this.paidMedia
                 + ", photo=" + this.photo
                 + ", sticker=" + this.sticker
@@ -539,6 +578,7 @@ public final class ExternalReplyInfo {
                 + ", video=" + this.video
                 + ", videoNote=" + this.videoNote
                 + ", voice=" + this.voice
+                + ", widget=" + this.widget
                 + ", hasMediaSpoiler=" + this.hasMediaSpoiler
                 + ", checklist=" + this.checklist
                 + ", contact=" + this.contact

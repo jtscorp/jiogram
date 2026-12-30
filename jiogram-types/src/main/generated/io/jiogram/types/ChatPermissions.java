@@ -45,6 +45,9 @@ public final class ChatPermissions {
     @JsonProperty("can_add_web_page_previews")
     private final @Nullable Boolean canAddWebPagePreviews;
 
+    @JsonProperty("can_react_to_messages")
+    private final @Nullable Boolean canReactToMessages;
+
     @JsonProperty("can_edit_tag")
     private final @Nullable Boolean canEditTag;
 
@@ -63,8 +66,8 @@ public final class ChatPermissions {
     /**
      * Creates a new {@code ChatPermissions} instance.
      *
-     * @param canSendMessages True, if the user is allowed to send text messages, contacts,
-     *     giveaways, giveaway winners, invoices, locations and venues
+     * @param canSendMessages True, if the user is allowed to send text messages, rich messages,
+     *     contacts, giveaways, giveaway winners, invoices, locations and venues
      * @param canSendAudios True, if the user is allowed to send audios
      * @param canSendDocuments True, if the user is allowed to send documents
      * @param canSendPhotos True, if the user is allowed to send photos
@@ -72,18 +75,21 @@ public final class ChatPermissions {
      * @param canSendVideoNotes True, if the user is allowed to send video notes
      * @param canSendVoiceNotes True, if the user is allowed to send voice notes
      * @param canSendPolls True, if the user is allowed to send polls and checklists
-     * @param canSendOtherMessages True, if the user is allowed to send animations, games, stickers
-     *     and use inline bots
+     * @param canSendOtherMessages True, if the user is allowed to send animations, games, stickers,
+     *     widgets and use inline bots
      * @param canAddWebPagePreviews True, if the user is allowed to add web page previews to their
      *     messages
-     * @param canEditTag True, if the user is allowed to edit their own tag
+     * @param canReactToMessages True, if the user is allowed to react to messages. If omitted,
+     *     defaults to the value of can_send_messages.
+     * @param canEditTag True, if the user is allowed to edit their own tag. If omitted, defaults to
+     *     the value of can_pin_messages.
      * @param canChangeInfo True, if the user is allowed to change the chat title, photo and other
-     *     settings. Ignored in public supergroups
+     *     settings. Ignored in public supergroups.
      * @param canInviteUsers True, if the user is allowed to invite new users to the chat
      * @param canPinMessages True, if the user is allowed to pin messages. Ignored in public
-     *     supergroups
-     * @param canManageTopics True, if the user is allowed to create forum topics. If omitted
-     *     defaults to the value of can_pin_messages
+     *     supergroups.
+     * @param canManageTopics True, if the user is allowed to create forum topics. If omitted,
+     *     defaults to the value of can_pin_messages.
      */
     @JsonCreator
     public ChatPermissions(
@@ -97,6 +103,7 @@ public final class ChatPermissions {
             @JsonProperty("can_send_polls") @Nullable Boolean canSendPolls,
             @JsonProperty("can_send_other_messages") @Nullable Boolean canSendOtherMessages,
             @JsonProperty("can_add_web_page_previews") @Nullable Boolean canAddWebPagePreviews,
+            @JsonProperty("can_react_to_messages") @Nullable Boolean canReactToMessages,
             @JsonProperty("can_edit_tag") @Nullable Boolean canEditTag,
             @JsonProperty("can_change_info") @Nullable Boolean canChangeInfo,
             @JsonProperty("can_invite_users") @Nullable Boolean canInviteUsers,
@@ -112,6 +119,7 @@ public final class ChatPermissions {
         this.canSendPolls = canSendPolls;
         this.canSendOtherMessages = canSendOtherMessages;
         this.canAddWebPagePreviews = canAddWebPagePreviews;
+        this.canReactToMessages = canReactToMessages;
         this.canEditTag = canEditTag;
         this.canChangeInfo = canChangeInfo;
         this.canInviteUsers = canInviteUsers;
@@ -120,12 +128,12 @@ public final class ChatPermissions {
     }
 
     public static ChatPermissions of() {
-        return new ChatPermissions(null, null, null, null, null, null, null, null, null, null, null, null, null, null, null);
+        return new ChatPermissions(null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null);
     }
 
     /**
-     * True, if the user is allowed to send text messages, contacts, giveaways, giveaway winners,
-     * invoices, locations and venues
+     * True, if the user is allowed to send text messages, rich messages, contacts, giveaways,
+     * giveaway winners, invoices, locations and venues
      */
     public @Nullable Boolean canSendMessages() {
         return canSendMessages;
@@ -181,7 +189,7 @@ public final class ChatPermissions {
     }
 
     /**
-     * True, if the user is allowed to send animations, games, stickers and use inline bots
+     * True, if the user is allowed to send animations, games, stickers, widgets and use inline bots
      */
     public @Nullable Boolean canSendOtherMessages() {
         return canSendOtherMessages;
@@ -195,7 +203,16 @@ public final class ChatPermissions {
     }
 
     /**
-     * True, if the user is allowed to edit their own tag
+     * True, if the user is allowed to react to messages. If omitted, defaults to the value of
+     * can_send_messages.
+     */
+    public @Nullable Boolean canReactToMessages() {
+        return canReactToMessages;
+    }
+
+    /**
+     * True, if the user is allowed to edit their own tag. If omitted, defaults to the value of
+     * can_pin_messages.
      */
     public @Nullable Boolean canEditTag() {
         return canEditTag;
@@ -203,7 +220,7 @@ public final class ChatPermissions {
 
     /**
      * True, if the user is allowed to change the chat title, photo and other settings. Ignored in
-     * public supergroups
+     * public supergroups.
      */
     public @Nullable Boolean canChangeInfo() {
         return canChangeInfo;
@@ -217,78 +234,82 @@ public final class ChatPermissions {
     }
 
     /**
-     * True, if the user is allowed to pin messages. Ignored in public supergroups
+     * True, if the user is allowed to pin messages. Ignored in public supergroups.
      */
     public @Nullable Boolean canPinMessages() {
         return canPinMessages;
     }
 
     /**
-     * True, if the user is allowed to create forum topics. If omitted defaults to the value of
-     * can_pin_messages
+     * True, if the user is allowed to create forum topics. If omitted, defaults to the value of
+     * can_pin_messages.
      */
     public @Nullable Boolean canManageTopics() {
         return canManageTopics;
     }
 
     public ChatPermissions withCanSendMessages(@Nullable Boolean canSendMessages) {
-        return new ChatPermissions(canSendMessages, canSendAudios, canSendDocuments, canSendPhotos, canSendVideos, canSendVideoNotes, canSendVoiceNotes, canSendPolls, canSendOtherMessages, canAddWebPagePreviews, canEditTag, canChangeInfo, canInviteUsers, canPinMessages, canManageTopics);
+        return new ChatPermissions(canSendMessages, canSendAudios, canSendDocuments, canSendPhotos, canSendVideos, canSendVideoNotes, canSendVoiceNotes, canSendPolls, canSendOtherMessages, canAddWebPagePreviews, canReactToMessages, canEditTag, canChangeInfo, canInviteUsers, canPinMessages, canManageTopics);
     }
 
     public ChatPermissions withCanSendAudios(@Nullable Boolean canSendAudios) {
-        return new ChatPermissions(canSendMessages, canSendAudios, canSendDocuments, canSendPhotos, canSendVideos, canSendVideoNotes, canSendVoiceNotes, canSendPolls, canSendOtherMessages, canAddWebPagePreviews, canEditTag, canChangeInfo, canInviteUsers, canPinMessages, canManageTopics);
+        return new ChatPermissions(canSendMessages, canSendAudios, canSendDocuments, canSendPhotos, canSendVideos, canSendVideoNotes, canSendVoiceNotes, canSendPolls, canSendOtherMessages, canAddWebPagePreviews, canReactToMessages, canEditTag, canChangeInfo, canInviteUsers, canPinMessages, canManageTopics);
     }
 
     public ChatPermissions withCanSendDocuments(@Nullable Boolean canSendDocuments) {
-        return new ChatPermissions(canSendMessages, canSendAudios, canSendDocuments, canSendPhotos, canSendVideos, canSendVideoNotes, canSendVoiceNotes, canSendPolls, canSendOtherMessages, canAddWebPagePreviews, canEditTag, canChangeInfo, canInviteUsers, canPinMessages, canManageTopics);
+        return new ChatPermissions(canSendMessages, canSendAudios, canSendDocuments, canSendPhotos, canSendVideos, canSendVideoNotes, canSendVoiceNotes, canSendPolls, canSendOtherMessages, canAddWebPagePreviews, canReactToMessages, canEditTag, canChangeInfo, canInviteUsers, canPinMessages, canManageTopics);
     }
 
     public ChatPermissions withCanSendPhotos(@Nullable Boolean canSendPhotos) {
-        return new ChatPermissions(canSendMessages, canSendAudios, canSendDocuments, canSendPhotos, canSendVideos, canSendVideoNotes, canSendVoiceNotes, canSendPolls, canSendOtherMessages, canAddWebPagePreviews, canEditTag, canChangeInfo, canInviteUsers, canPinMessages, canManageTopics);
+        return new ChatPermissions(canSendMessages, canSendAudios, canSendDocuments, canSendPhotos, canSendVideos, canSendVideoNotes, canSendVoiceNotes, canSendPolls, canSendOtherMessages, canAddWebPagePreviews, canReactToMessages, canEditTag, canChangeInfo, canInviteUsers, canPinMessages, canManageTopics);
     }
 
     public ChatPermissions withCanSendVideos(@Nullable Boolean canSendVideos) {
-        return new ChatPermissions(canSendMessages, canSendAudios, canSendDocuments, canSendPhotos, canSendVideos, canSendVideoNotes, canSendVoiceNotes, canSendPolls, canSendOtherMessages, canAddWebPagePreviews, canEditTag, canChangeInfo, canInviteUsers, canPinMessages, canManageTopics);
+        return new ChatPermissions(canSendMessages, canSendAudios, canSendDocuments, canSendPhotos, canSendVideos, canSendVideoNotes, canSendVoiceNotes, canSendPolls, canSendOtherMessages, canAddWebPagePreviews, canReactToMessages, canEditTag, canChangeInfo, canInviteUsers, canPinMessages, canManageTopics);
     }
 
     public ChatPermissions withCanSendVideoNotes(@Nullable Boolean canSendVideoNotes) {
-        return new ChatPermissions(canSendMessages, canSendAudios, canSendDocuments, canSendPhotos, canSendVideos, canSendVideoNotes, canSendVoiceNotes, canSendPolls, canSendOtherMessages, canAddWebPagePreviews, canEditTag, canChangeInfo, canInviteUsers, canPinMessages, canManageTopics);
+        return new ChatPermissions(canSendMessages, canSendAudios, canSendDocuments, canSendPhotos, canSendVideos, canSendVideoNotes, canSendVoiceNotes, canSendPolls, canSendOtherMessages, canAddWebPagePreviews, canReactToMessages, canEditTag, canChangeInfo, canInviteUsers, canPinMessages, canManageTopics);
     }
 
     public ChatPermissions withCanSendVoiceNotes(@Nullable Boolean canSendVoiceNotes) {
-        return new ChatPermissions(canSendMessages, canSendAudios, canSendDocuments, canSendPhotos, canSendVideos, canSendVideoNotes, canSendVoiceNotes, canSendPolls, canSendOtherMessages, canAddWebPagePreviews, canEditTag, canChangeInfo, canInviteUsers, canPinMessages, canManageTopics);
+        return new ChatPermissions(canSendMessages, canSendAudios, canSendDocuments, canSendPhotos, canSendVideos, canSendVideoNotes, canSendVoiceNotes, canSendPolls, canSendOtherMessages, canAddWebPagePreviews, canReactToMessages, canEditTag, canChangeInfo, canInviteUsers, canPinMessages, canManageTopics);
     }
 
     public ChatPermissions withCanSendPolls(@Nullable Boolean canSendPolls) {
-        return new ChatPermissions(canSendMessages, canSendAudios, canSendDocuments, canSendPhotos, canSendVideos, canSendVideoNotes, canSendVoiceNotes, canSendPolls, canSendOtherMessages, canAddWebPagePreviews, canEditTag, canChangeInfo, canInviteUsers, canPinMessages, canManageTopics);
+        return new ChatPermissions(canSendMessages, canSendAudios, canSendDocuments, canSendPhotos, canSendVideos, canSendVideoNotes, canSendVoiceNotes, canSendPolls, canSendOtherMessages, canAddWebPagePreviews, canReactToMessages, canEditTag, canChangeInfo, canInviteUsers, canPinMessages, canManageTopics);
     }
 
     public ChatPermissions withCanSendOtherMessages(@Nullable Boolean canSendOtherMessages) {
-        return new ChatPermissions(canSendMessages, canSendAudios, canSendDocuments, canSendPhotos, canSendVideos, canSendVideoNotes, canSendVoiceNotes, canSendPolls, canSendOtherMessages, canAddWebPagePreviews, canEditTag, canChangeInfo, canInviteUsers, canPinMessages, canManageTopics);
+        return new ChatPermissions(canSendMessages, canSendAudios, canSendDocuments, canSendPhotos, canSendVideos, canSendVideoNotes, canSendVoiceNotes, canSendPolls, canSendOtherMessages, canAddWebPagePreviews, canReactToMessages, canEditTag, canChangeInfo, canInviteUsers, canPinMessages, canManageTopics);
     }
 
     public ChatPermissions withCanAddWebPagePreviews(@Nullable Boolean canAddWebPagePreviews) {
-        return new ChatPermissions(canSendMessages, canSendAudios, canSendDocuments, canSendPhotos, canSendVideos, canSendVideoNotes, canSendVoiceNotes, canSendPolls, canSendOtherMessages, canAddWebPagePreviews, canEditTag, canChangeInfo, canInviteUsers, canPinMessages, canManageTopics);
+        return new ChatPermissions(canSendMessages, canSendAudios, canSendDocuments, canSendPhotos, canSendVideos, canSendVideoNotes, canSendVoiceNotes, canSendPolls, canSendOtherMessages, canAddWebPagePreviews, canReactToMessages, canEditTag, canChangeInfo, canInviteUsers, canPinMessages, canManageTopics);
+    }
+
+    public ChatPermissions withCanReactToMessages(@Nullable Boolean canReactToMessages) {
+        return new ChatPermissions(canSendMessages, canSendAudios, canSendDocuments, canSendPhotos, canSendVideos, canSendVideoNotes, canSendVoiceNotes, canSendPolls, canSendOtherMessages, canAddWebPagePreviews, canReactToMessages, canEditTag, canChangeInfo, canInviteUsers, canPinMessages, canManageTopics);
     }
 
     public ChatPermissions withCanEditTag(@Nullable Boolean canEditTag) {
-        return new ChatPermissions(canSendMessages, canSendAudios, canSendDocuments, canSendPhotos, canSendVideos, canSendVideoNotes, canSendVoiceNotes, canSendPolls, canSendOtherMessages, canAddWebPagePreviews, canEditTag, canChangeInfo, canInviteUsers, canPinMessages, canManageTopics);
+        return new ChatPermissions(canSendMessages, canSendAudios, canSendDocuments, canSendPhotos, canSendVideos, canSendVideoNotes, canSendVoiceNotes, canSendPolls, canSendOtherMessages, canAddWebPagePreviews, canReactToMessages, canEditTag, canChangeInfo, canInviteUsers, canPinMessages, canManageTopics);
     }
 
     public ChatPermissions withCanChangeInfo(@Nullable Boolean canChangeInfo) {
-        return new ChatPermissions(canSendMessages, canSendAudios, canSendDocuments, canSendPhotos, canSendVideos, canSendVideoNotes, canSendVoiceNotes, canSendPolls, canSendOtherMessages, canAddWebPagePreviews, canEditTag, canChangeInfo, canInviteUsers, canPinMessages, canManageTopics);
+        return new ChatPermissions(canSendMessages, canSendAudios, canSendDocuments, canSendPhotos, canSendVideos, canSendVideoNotes, canSendVoiceNotes, canSendPolls, canSendOtherMessages, canAddWebPagePreviews, canReactToMessages, canEditTag, canChangeInfo, canInviteUsers, canPinMessages, canManageTopics);
     }
 
     public ChatPermissions withCanInviteUsers(@Nullable Boolean canInviteUsers) {
-        return new ChatPermissions(canSendMessages, canSendAudios, canSendDocuments, canSendPhotos, canSendVideos, canSendVideoNotes, canSendVoiceNotes, canSendPolls, canSendOtherMessages, canAddWebPagePreviews, canEditTag, canChangeInfo, canInviteUsers, canPinMessages, canManageTopics);
+        return new ChatPermissions(canSendMessages, canSendAudios, canSendDocuments, canSendPhotos, canSendVideos, canSendVideoNotes, canSendVoiceNotes, canSendPolls, canSendOtherMessages, canAddWebPagePreviews, canReactToMessages, canEditTag, canChangeInfo, canInviteUsers, canPinMessages, canManageTopics);
     }
 
     public ChatPermissions withCanPinMessages(@Nullable Boolean canPinMessages) {
-        return new ChatPermissions(canSendMessages, canSendAudios, canSendDocuments, canSendPhotos, canSendVideos, canSendVideoNotes, canSendVoiceNotes, canSendPolls, canSendOtherMessages, canAddWebPagePreviews, canEditTag, canChangeInfo, canInviteUsers, canPinMessages, canManageTopics);
+        return new ChatPermissions(canSendMessages, canSendAudios, canSendDocuments, canSendPhotos, canSendVideos, canSendVideoNotes, canSendVoiceNotes, canSendPolls, canSendOtherMessages, canAddWebPagePreviews, canReactToMessages, canEditTag, canChangeInfo, canInviteUsers, canPinMessages, canManageTopics);
     }
 
     public ChatPermissions withCanManageTopics(@Nullable Boolean canManageTopics) {
-        return new ChatPermissions(canSendMessages, canSendAudios, canSendDocuments, canSendPhotos, canSendVideos, canSendVideoNotes, canSendVoiceNotes, canSendPolls, canSendOtherMessages, canAddWebPagePreviews, canEditTag, canChangeInfo, canInviteUsers, canPinMessages, canManageTopics);
+        return new ChatPermissions(canSendMessages, canSendAudios, canSendDocuments, canSendPhotos, canSendVideos, canSendVideoNotes, canSendVoiceNotes, canSendPolls, canSendOtherMessages, canAddWebPagePreviews, canReactToMessages, canEditTag, canChangeInfo, canInviteUsers, canPinMessages, canManageTopics);
     }
 
     @Override
@@ -310,6 +331,7 @@ public final class ChatPermissions {
                 && Objects.equals(this.canSendPolls, that.canSendPolls)
                 && Objects.equals(this.canSendOtherMessages, that.canSendOtherMessages)
                 && Objects.equals(this.canAddWebPagePreviews, that.canAddWebPagePreviews)
+                && Objects.equals(this.canReactToMessages, that.canReactToMessages)
                 && Objects.equals(this.canEditTag, that.canEditTag)
                 && Objects.equals(this.canChangeInfo, that.canChangeInfo)
                 && Objects.equals(this.canInviteUsers, that.canInviteUsers)
@@ -319,7 +341,7 @@ public final class ChatPermissions {
 
     @Override
     public int hashCode() {
-        return Objects.hash(this.canSendMessages, this.canSendAudios, this.canSendDocuments, this.canSendPhotos, this.canSendVideos, this.canSendVideoNotes, this.canSendVoiceNotes, this.canSendPolls, this.canSendOtherMessages, this.canAddWebPagePreviews, this.canEditTag, this.canChangeInfo, this.canInviteUsers, this.canPinMessages, this.canManageTopics);
+        return Objects.hash(this.canSendMessages, this.canSendAudios, this.canSendDocuments, this.canSendPhotos, this.canSendVideos, this.canSendVideoNotes, this.canSendVoiceNotes, this.canSendPolls, this.canSendOtherMessages, this.canAddWebPagePreviews, this.canReactToMessages, this.canEditTag, this.canChangeInfo, this.canInviteUsers, this.canPinMessages, this.canManageTopics);
     }
 
     @Override
@@ -334,6 +356,7 @@ public final class ChatPermissions {
                 + ", canSendPolls=" + this.canSendPolls
                 + ", canSendOtherMessages=" + this.canSendOtherMessages
                 + ", canAddWebPagePreviews=" + this.canAddWebPagePreviews
+                + ", canReactToMessages=" + this.canReactToMessages
                 + ", canEditTag=" + this.canEditTag
                 + ", canChangeInfo=" + this.canChangeInfo
                 + ", canInviteUsers=" + this.canInviteUsers

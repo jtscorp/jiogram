@@ -4,6 +4,7 @@ import com.fasterxml.jackson.annotation.JsonAutoDetect;
 import com.fasterxml.jackson.annotation.JsonAutoDetect.Visibility;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonProperty;
+import io.jiogram.types.BotSubscriptionUpdated;
 import io.jiogram.types.BusinessConnection;
 import io.jiogram.types.BusinessMessagesDeleted;
 import io.jiogram.types.CallbackQuery;
@@ -15,19 +16,22 @@ import io.jiogram.types.ChosenInlineResult;
 import io.jiogram.types.InlineQuery;
 import io.jiogram.types.ManagedBotUpdated;
 import io.jiogram.types.Message;
+import io.jiogram.types.MessageGenerationStopped;
 import io.jiogram.types.MessageReactionCountUpdated;
 import io.jiogram.types.MessageReactionUpdated;
 import io.jiogram.types.PaidMediaPurchased;
 import io.jiogram.types.Poll;
 import io.jiogram.types.PollAnswer;
 import io.jiogram.types.PreCheckoutQuery;
+import io.jiogram.types.SharedWidgetQuery;
 import io.jiogram.types.ShippingQuery;
+import io.jiogram.types.WidgetQuery;
 import java.util.Objects;
 import org.jspecify.annotations.Nullable;
 
 /**
  * This object represents an incoming update.
- * <br>At most one of the optional parameters can be present in any given update.
+ * <br>At most one of the optional fields can be present in any given update.
  *
  * @see <a href="https://core.telegram.org/bots/api#update">Update in the Bot API</a>
  */
@@ -61,6 +65,9 @@ public final class Update {
     @JsonProperty("deleted_business_messages")
     private final @Nullable BusinessMessagesDeleted deletedBusinessMessages;
 
+    @JsonProperty("guest_message")
+    private final @Nullable Message guestMessage;
+
     @JsonProperty("message_reaction")
     private final @Nullable MessageReactionUpdated messageReaction;
 
@@ -75,6 +82,12 @@ public final class Update {
 
     @JsonProperty("callback_query")
     private final @Nullable CallbackQuery callbackQuery;
+
+    @JsonProperty("widget_query")
+    private final @Nullable WidgetQuery widgetQuery;
+
+    @JsonProperty("shared_widget_query")
+    private final @Nullable SharedWidgetQuery sharedWidgetQuery;
 
     @JsonProperty("shipping_query")
     private final @Nullable ShippingQuery shippingQuery;
@@ -109,6 +122,12 @@ public final class Update {
     @JsonProperty("managed_bot")
     private final @Nullable ManagedBotUpdated managedBot;
 
+    @JsonProperty("subscription")
+    private final @Nullable BotSubscriptionUpdated subscription;
+
+    @JsonProperty("stopped_message_generation")
+    private final @Nullable MessageGenerationStopped stoppedMessageGeneration;
+
     /**
      * Creates a new {@code Update} instance.
      *
@@ -131,6 +150,8 @@ public final class Update {
      * @param businessMessage New message from a connected business account
      * @param editedBusinessMessage New version of a message from a connected business account
      * @param deletedBusinessMessages Messages were deleted from a connected business account
+     * @param guestMessage New guest message. The bot can use the field Message.guest_query_id and
+     *     the method answerGuestQuery to send a message in response.
      * @param messageReaction A reaction to a message was changed by a user. The bot must be an
      *     administrator in the chat and must explicitly specify "message_reaction" in the list of
      *     allowed_updates to receive these updates. The update isn't received for reactions set by
@@ -142,15 +163,19 @@ public final class Update {
      * @param inlineQuery New incoming inline query
      * @param chosenInlineResult The result of an inline query that was chosen by a user and sent to
      *     their chat partner. Please see our documentation on the feedback collecting for details
-     *     on how to enable these updates for your bot.
+     *     on how to enable these updates for your bot. The updates can also be enabled using the
+     *     parameter inline_feedback_share_denominator of the method setMySettings.
      * @param callbackQuery New incoming callback query
-     * @param shippingQuery New incoming shipping query. Only for invoices with flexible price
+     * @param widgetQuery New incoming query from a widget in a message sent by the bot or via the
+     *     bot
+     * @param sharedWidgetQuery New incoming query from a forwarded message with a shared widget
+     * @param shippingQuery New incoming shipping query. Only for invoices with flexible price.
      * @param preCheckoutQuery New incoming pre-checkout query. Contains full information about
-     *     checkout
+     *     checkout.
      * @param purchasedPaidMedia A user purchased paid media with a non-empty payload sent by the
      *     bot in a non-channel chat
      * @param poll New poll state. Bots receive only updates about manually stopped polls and polls,
-     *     which are sent by the bot
+     *     which are sent by the bot.
      * @param pollAnswer A user changed their answer in a non-anonymous poll. Bots receive new votes
      *     only in polls that were sent by the bot itself.
      * @param myChatMember The bot's chat member status was updated in a chat. For private chats,
@@ -164,8 +189,10 @@ public final class Update {
      *     chat to receive these updates.
      * @param removedChatBoost A boost was removed from a chat. The bot must be an administrator in
      *     the chat to receive these updates.
-     * @param managedBot A new bot was created to be managed by the bot or token of a bot was
-     *     changed
+     * @param managedBot A new bot was created to be managed by the bot, or token or owner of a
+     *     managed bot was changed
+     * @param subscription User payment subscription has changed
+     * @param stoppedMessageGeneration A user asked the bot to stop the generation of a message
      */
     @JsonCreator
     public Update(
@@ -178,11 +205,14 @@ public final class Update {
             @JsonProperty("business_message") @Nullable Message businessMessage,
             @JsonProperty("edited_business_message") @Nullable Message editedBusinessMessage,
             @JsonProperty("deleted_business_messages") @Nullable BusinessMessagesDeleted deletedBusinessMessages,
+            @JsonProperty("guest_message") @Nullable Message guestMessage,
             @JsonProperty("message_reaction") @Nullable MessageReactionUpdated messageReaction,
             @JsonProperty("message_reaction_count") @Nullable MessageReactionCountUpdated messageReactionCount,
             @JsonProperty("inline_query") @Nullable InlineQuery inlineQuery,
             @JsonProperty("chosen_inline_result") @Nullable ChosenInlineResult chosenInlineResult,
             @JsonProperty("callback_query") @Nullable CallbackQuery callbackQuery,
+            @JsonProperty("widget_query") @Nullable WidgetQuery widgetQuery,
+            @JsonProperty("shared_widget_query") @Nullable SharedWidgetQuery sharedWidgetQuery,
             @JsonProperty("shipping_query") @Nullable ShippingQuery shippingQuery,
             @JsonProperty("pre_checkout_query") @Nullable PreCheckoutQuery preCheckoutQuery,
             @JsonProperty("purchased_paid_media") @Nullable PaidMediaPurchased purchasedPaidMedia,
@@ -193,7 +223,9 @@ public final class Update {
             @JsonProperty("chat_join_request") @Nullable ChatJoinRequest chatJoinRequest,
             @JsonProperty("chat_boost") @Nullable ChatBoostUpdated chatBoost,
             @JsonProperty("removed_chat_boost") @Nullable ChatBoostRemoved removedChatBoost,
-            @JsonProperty("managed_bot") @Nullable ManagedBotUpdated managedBot) {
+            @JsonProperty("managed_bot") @Nullable ManagedBotUpdated managedBot,
+            @JsonProperty("subscription") @Nullable BotSubscriptionUpdated subscription,
+            @JsonProperty("stopped_message_generation") @Nullable MessageGenerationStopped stoppedMessageGeneration) {
         this.updateId = updateId;
         this.message = message;
         this.editedMessage = editedMessage;
@@ -203,11 +235,14 @@ public final class Update {
         this.businessMessage = businessMessage;
         this.editedBusinessMessage = editedBusinessMessage;
         this.deletedBusinessMessages = deletedBusinessMessages;
+        this.guestMessage = guestMessage;
         this.messageReaction = messageReaction;
         this.messageReactionCount = messageReactionCount;
         this.inlineQuery = inlineQuery;
         this.chosenInlineResult = chosenInlineResult;
         this.callbackQuery = callbackQuery;
+        this.widgetQuery = widgetQuery;
+        this.sharedWidgetQuery = sharedWidgetQuery;
         this.shippingQuery = shippingQuery;
         this.preCheckoutQuery = preCheckoutQuery;
         this.purchasedPaidMedia = purchasedPaidMedia;
@@ -219,10 +254,12 @@ public final class Update {
         this.chatBoost = chatBoost;
         this.removedChatBoost = removedChatBoost;
         this.managedBot = managedBot;
+        this.subscription = subscription;
+        this.stoppedMessageGeneration = stoppedMessageGeneration;
     }
 
     public static Update of(long updateId) {
-        return new Update(updateId, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null);
+        return new Update(updateId, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null);
     }
 
     /**
@@ -298,6 +335,14 @@ public final class Update {
     }
 
     /**
+     * New guest message. The bot can use the field Message.guest_query_id and the method
+     * answerGuestQuery to send a message in response.
+     */
+    public @Nullable Message guestMessage() {
+        return guestMessage;
+    }
+
+    /**
      * A reaction to a message was changed by a user. The bot must be an administrator in the chat
      * and must explicitly specify "message_reaction" in the list of allowed_updates to receive
      * these updates. The update isn't received for reactions set by bots.
@@ -326,7 +371,8 @@ public final class Update {
     /**
      * The result of an inline query that was chosen by a user and sent to their chat partner.
      * Please see our documentation on the feedback collecting for details on how to enable these
-     * updates for your bot.
+     * updates for your bot. The updates can also be enabled using the parameter
+     * inline_feedback_share_denominator of the method setMySettings.
      */
     public @Nullable ChosenInlineResult chosenInlineResult() {
         return chosenInlineResult;
@@ -340,14 +386,28 @@ public final class Update {
     }
 
     /**
-     * New incoming shipping query. Only for invoices with flexible price
+     * New incoming query from a widget in a message sent by the bot or via the bot
+     */
+    public @Nullable WidgetQuery widgetQuery() {
+        return widgetQuery;
+    }
+
+    /**
+     * New incoming query from a forwarded message with a shared widget
+     */
+    public @Nullable SharedWidgetQuery sharedWidgetQuery() {
+        return sharedWidgetQuery;
+    }
+
+    /**
+     * New incoming shipping query. Only for invoices with flexible price.
      */
     public @Nullable ShippingQuery shippingQuery() {
         return shippingQuery;
     }
 
     /**
-     * New incoming pre-checkout query. Contains full information about checkout
+     * New incoming pre-checkout query. Contains full information about checkout.
      */
     public @Nullable PreCheckoutQuery preCheckoutQuery() {
         return preCheckoutQuery;
@@ -362,7 +422,7 @@ public final class Update {
 
     /**
      * New poll state. Bots receive only updates about manually stopped polls and polls, which are
-     * sent by the bot
+     * sent by the bot.
      */
     public @Nullable Poll poll() {
         return poll;
@@ -418,110 +478,145 @@ public final class Update {
     }
 
     /**
-     * A new bot was created to be managed by the bot or token of a bot was changed
+     * A new bot was created to be managed by the bot, or token or owner of a managed bot was
+     * changed
      */
     public @Nullable ManagedBotUpdated managedBot() {
         return managedBot;
     }
 
+    /**
+     * User payment subscription has changed
+     */
+    public @Nullable BotSubscriptionUpdated subscription() {
+        return subscription;
+    }
+
+    /**
+     * A user asked the bot to stop the generation of a message
+     */
+    public @Nullable MessageGenerationStopped stoppedMessageGeneration() {
+        return stoppedMessageGeneration;
+    }
+
     public Update withUpdateId(long updateId) {
-        return new Update(updateId, message, editedMessage, channelPost, editedChannelPost, businessConnection, businessMessage, editedBusinessMessage, deletedBusinessMessages, messageReaction, messageReactionCount, inlineQuery, chosenInlineResult, callbackQuery, shippingQuery, preCheckoutQuery, purchasedPaidMedia, poll, pollAnswer, myChatMember, chatMember, chatJoinRequest, chatBoost, removedChatBoost, managedBot);
+        return new Update(updateId, message, editedMessage, channelPost, editedChannelPost, businessConnection, businessMessage, editedBusinessMessage, deletedBusinessMessages, guestMessage, messageReaction, messageReactionCount, inlineQuery, chosenInlineResult, callbackQuery, widgetQuery, sharedWidgetQuery, shippingQuery, preCheckoutQuery, purchasedPaidMedia, poll, pollAnswer, myChatMember, chatMember, chatJoinRequest, chatBoost, removedChatBoost, managedBot, subscription, stoppedMessageGeneration);
     }
 
     public Update withMessage(@Nullable Message message) {
-        return new Update(updateId, message, editedMessage, channelPost, editedChannelPost, businessConnection, businessMessage, editedBusinessMessage, deletedBusinessMessages, messageReaction, messageReactionCount, inlineQuery, chosenInlineResult, callbackQuery, shippingQuery, preCheckoutQuery, purchasedPaidMedia, poll, pollAnswer, myChatMember, chatMember, chatJoinRequest, chatBoost, removedChatBoost, managedBot);
+        return new Update(updateId, message, editedMessage, channelPost, editedChannelPost, businessConnection, businessMessage, editedBusinessMessage, deletedBusinessMessages, guestMessage, messageReaction, messageReactionCount, inlineQuery, chosenInlineResult, callbackQuery, widgetQuery, sharedWidgetQuery, shippingQuery, preCheckoutQuery, purchasedPaidMedia, poll, pollAnswer, myChatMember, chatMember, chatJoinRequest, chatBoost, removedChatBoost, managedBot, subscription, stoppedMessageGeneration);
     }
 
     public Update withEditedMessage(@Nullable Message editedMessage) {
-        return new Update(updateId, message, editedMessage, channelPost, editedChannelPost, businessConnection, businessMessage, editedBusinessMessage, deletedBusinessMessages, messageReaction, messageReactionCount, inlineQuery, chosenInlineResult, callbackQuery, shippingQuery, preCheckoutQuery, purchasedPaidMedia, poll, pollAnswer, myChatMember, chatMember, chatJoinRequest, chatBoost, removedChatBoost, managedBot);
+        return new Update(updateId, message, editedMessage, channelPost, editedChannelPost, businessConnection, businessMessage, editedBusinessMessage, deletedBusinessMessages, guestMessage, messageReaction, messageReactionCount, inlineQuery, chosenInlineResult, callbackQuery, widgetQuery, sharedWidgetQuery, shippingQuery, preCheckoutQuery, purchasedPaidMedia, poll, pollAnswer, myChatMember, chatMember, chatJoinRequest, chatBoost, removedChatBoost, managedBot, subscription, stoppedMessageGeneration);
     }
 
     public Update withChannelPost(@Nullable Message channelPost) {
-        return new Update(updateId, message, editedMessage, channelPost, editedChannelPost, businessConnection, businessMessage, editedBusinessMessage, deletedBusinessMessages, messageReaction, messageReactionCount, inlineQuery, chosenInlineResult, callbackQuery, shippingQuery, preCheckoutQuery, purchasedPaidMedia, poll, pollAnswer, myChatMember, chatMember, chatJoinRequest, chatBoost, removedChatBoost, managedBot);
+        return new Update(updateId, message, editedMessage, channelPost, editedChannelPost, businessConnection, businessMessage, editedBusinessMessage, deletedBusinessMessages, guestMessage, messageReaction, messageReactionCount, inlineQuery, chosenInlineResult, callbackQuery, widgetQuery, sharedWidgetQuery, shippingQuery, preCheckoutQuery, purchasedPaidMedia, poll, pollAnswer, myChatMember, chatMember, chatJoinRequest, chatBoost, removedChatBoost, managedBot, subscription, stoppedMessageGeneration);
     }
 
     public Update withEditedChannelPost(@Nullable Message editedChannelPost) {
-        return new Update(updateId, message, editedMessage, channelPost, editedChannelPost, businessConnection, businessMessage, editedBusinessMessage, deletedBusinessMessages, messageReaction, messageReactionCount, inlineQuery, chosenInlineResult, callbackQuery, shippingQuery, preCheckoutQuery, purchasedPaidMedia, poll, pollAnswer, myChatMember, chatMember, chatJoinRequest, chatBoost, removedChatBoost, managedBot);
+        return new Update(updateId, message, editedMessage, channelPost, editedChannelPost, businessConnection, businessMessage, editedBusinessMessage, deletedBusinessMessages, guestMessage, messageReaction, messageReactionCount, inlineQuery, chosenInlineResult, callbackQuery, widgetQuery, sharedWidgetQuery, shippingQuery, preCheckoutQuery, purchasedPaidMedia, poll, pollAnswer, myChatMember, chatMember, chatJoinRequest, chatBoost, removedChatBoost, managedBot, subscription, stoppedMessageGeneration);
     }
 
     public Update withBusinessConnection(@Nullable BusinessConnection businessConnection) {
-        return new Update(updateId, message, editedMessage, channelPost, editedChannelPost, businessConnection, businessMessage, editedBusinessMessage, deletedBusinessMessages, messageReaction, messageReactionCount, inlineQuery, chosenInlineResult, callbackQuery, shippingQuery, preCheckoutQuery, purchasedPaidMedia, poll, pollAnswer, myChatMember, chatMember, chatJoinRequest, chatBoost, removedChatBoost, managedBot);
+        return new Update(updateId, message, editedMessage, channelPost, editedChannelPost, businessConnection, businessMessage, editedBusinessMessage, deletedBusinessMessages, guestMessage, messageReaction, messageReactionCount, inlineQuery, chosenInlineResult, callbackQuery, widgetQuery, sharedWidgetQuery, shippingQuery, preCheckoutQuery, purchasedPaidMedia, poll, pollAnswer, myChatMember, chatMember, chatJoinRequest, chatBoost, removedChatBoost, managedBot, subscription, stoppedMessageGeneration);
     }
 
     public Update withBusinessMessage(@Nullable Message businessMessage) {
-        return new Update(updateId, message, editedMessage, channelPost, editedChannelPost, businessConnection, businessMessage, editedBusinessMessage, deletedBusinessMessages, messageReaction, messageReactionCount, inlineQuery, chosenInlineResult, callbackQuery, shippingQuery, preCheckoutQuery, purchasedPaidMedia, poll, pollAnswer, myChatMember, chatMember, chatJoinRequest, chatBoost, removedChatBoost, managedBot);
+        return new Update(updateId, message, editedMessage, channelPost, editedChannelPost, businessConnection, businessMessage, editedBusinessMessage, deletedBusinessMessages, guestMessage, messageReaction, messageReactionCount, inlineQuery, chosenInlineResult, callbackQuery, widgetQuery, sharedWidgetQuery, shippingQuery, preCheckoutQuery, purchasedPaidMedia, poll, pollAnswer, myChatMember, chatMember, chatJoinRequest, chatBoost, removedChatBoost, managedBot, subscription, stoppedMessageGeneration);
     }
 
     public Update withEditedBusinessMessage(@Nullable Message editedBusinessMessage) {
-        return new Update(updateId, message, editedMessage, channelPost, editedChannelPost, businessConnection, businessMessage, editedBusinessMessage, deletedBusinessMessages, messageReaction, messageReactionCount, inlineQuery, chosenInlineResult, callbackQuery, shippingQuery, preCheckoutQuery, purchasedPaidMedia, poll, pollAnswer, myChatMember, chatMember, chatJoinRequest, chatBoost, removedChatBoost, managedBot);
+        return new Update(updateId, message, editedMessage, channelPost, editedChannelPost, businessConnection, businessMessage, editedBusinessMessage, deletedBusinessMessages, guestMessage, messageReaction, messageReactionCount, inlineQuery, chosenInlineResult, callbackQuery, widgetQuery, sharedWidgetQuery, shippingQuery, preCheckoutQuery, purchasedPaidMedia, poll, pollAnswer, myChatMember, chatMember, chatJoinRequest, chatBoost, removedChatBoost, managedBot, subscription, stoppedMessageGeneration);
     }
 
     public Update withDeletedBusinessMessages(@Nullable BusinessMessagesDeleted deletedBusinessMessages) {
-        return new Update(updateId, message, editedMessage, channelPost, editedChannelPost, businessConnection, businessMessage, editedBusinessMessage, deletedBusinessMessages, messageReaction, messageReactionCount, inlineQuery, chosenInlineResult, callbackQuery, shippingQuery, preCheckoutQuery, purchasedPaidMedia, poll, pollAnswer, myChatMember, chatMember, chatJoinRequest, chatBoost, removedChatBoost, managedBot);
+        return new Update(updateId, message, editedMessage, channelPost, editedChannelPost, businessConnection, businessMessage, editedBusinessMessage, deletedBusinessMessages, guestMessage, messageReaction, messageReactionCount, inlineQuery, chosenInlineResult, callbackQuery, widgetQuery, sharedWidgetQuery, shippingQuery, preCheckoutQuery, purchasedPaidMedia, poll, pollAnswer, myChatMember, chatMember, chatJoinRequest, chatBoost, removedChatBoost, managedBot, subscription, stoppedMessageGeneration);
+    }
+
+    public Update withGuestMessage(@Nullable Message guestMessage) {
+        return new Update(updateId, message, editedMessage, channelPost, editedChannelPost, businessConnection, businessMessage, editedBusinessMessage, deletedBusinessMessages, guestMessage, messageReaction, messageReactionCount, inlineQuery, chosenInlineResult, callbackQuery, widgetQuery, sharedWidgetQuery, shippingQuery, preCheckoutQuery, purchasedPaidMedia, poll, pollAnswer, myChatMember, chatMember, chatJoinRequest, chatBoost, removedChatBoost, managedBot, subscription, stoppedMessageGeneration);
     }
 
     public Update withMessageReaction(@Nullable MessageReactionUpdated messageReaction) {
-        return new Update(updateId, message, editedMessage, channelPost, editedChannelPost, businessConnection, businessMessage, editedBusinessMessage, deletedBusinessMessages, messageReaction, messageReactionCount, inlineQuery, chosenInlineResult, callbackQuery, shippingQuery, preCheckoutQuery, purchasedPaidMedia, poll, pollAnswer, myChatMember, chatMember, chatJoinRequest, chatBoost, removedChatBoost, managedBot);
+        return new Update(updateId, message, editedMessage, channelPost, editedChannelPost, businessConnection, businessMessage, editedBusinessMessage, deletedBusinessMessages, guestMessage, messageReaction, messageReactionCount, inlineQuery, chosenInlineResult, callbackQuery, widgetQuery, sharedWidgetQuery, shippingQuery, preCheckoutQuery, purchasedPaidMedia, poll, pollAnswer, myChatMember, chatMember, chatJoinRequest, chatBoost, removedChatBoost, managedBot, subscription, stoppedMessageGeneration);
     }
 
     public Update withMessageReactionCount(@Nullable MessageReactionCountUpdated messageReactionCount) {
-        return new Update(updateId, message, editedMessage, channelPost, editedChannelPost, businessConnection, businessMessage, editedBusinessMessage, deletedBusinessMessages, messageReaction, messageReactionCount, inlineQuery, chosenInlineResult, callbackQuery, shippingQuery, preCheckoutQuery, purchasedPaidMedia, poll, pollAnswer, myChatMember, chatMember, chatJoinRequest, chatBoost, removedChatBoost, managedBot);
+        return new Update(updateId, message, editedMessage, channelPost, editedChannelPost, businessConnection, businessMessage, editedBusinessMessage, deletedBusinessMessages, guestMessage, messageReaction, messageReactionCount, inlineQuery, chosenInlineResult, callbackQuery, widgetQuery, sharedWidgetQuery, shippingQuery, preCheckoutQuery, purchasedPaidMedia, poll, pollAnswer, myChatMember, chatMember, chatJoinRequest, chatBoost, removedChatBoost, managedBot, subscription, stoppedMessageGeneration);
     }
 
     public Update withInlineQuery(@Nullable InlineQuery inlineQuery) {
-        return new Update(updateId, message, editedMessage, channelPost, editedChannelPost, businessConnection, businessMessage, editedBusinessMessage, deletedBusinessMessages, messageReaction, messageReactionCount, inlineQuery, chosenInlineResult, callbackQuery, shippingQuery, preCheckoutQuery, purchasedPaidMedia, poll, pollAnswer, myChatMember, chatMember, chatJoinRequest, chatBoost, removedChatBoost, managedBot);
+        return new Update(updateId, message, editedMessage, channelPost, editedChannelPost, businessConnection, businessMessage, editedBusinessMessage, deletedBusinessMessages, guestMessage, messageReaction, messageReactionCount, inlineQuery, chosenInlineResult, callbackQuery, widgetQuery, sharedWidgetQuery, shippingQuery, preCheckoutQuery, purchasedPaidMedia, poll, pollAnswer, myChatMember, chatMember, chatJoinRequest, chatBoost, removedChatBoost, managedBot, subscription, stoppedMessageGeneration);
     }
 
     public Update withChosenInlineResult(@Nullable ChosenInlineResult chosenInlineResult) {
-        return new Update(updateId, message, editedMessage, channelPost, editedChannelPost, businessConnection, businessMessage, editedBusinessMessage, deletedBusinessMessages, messageReaction, messageReactionCount, inlineQuery, chosenInlineResult, callbackQuery, shippingQuery, preCheckoutQuery, purchasedPaidMedia, poll, pollAnswer, myChatMember, chatMember, chatJoinRequest, chatBoost, removedChatBoost, managedBot);
+        return new Update(updateId, message, editedMessage, channelPost, editedChannelPost, businessConnection, businessMessage, editedBusinessMessage, deletedBusinessMessages, guestMessage, messageReaction, messageReactionCount, inlineQuery, chosenInlineResult, callbackQuery, widgetQuery, sharedWidgetQuery, shippingQuery, preCheckoutQuery, purchasedPaidMedia, poll, pollAnswer, myChatMember, chatMember, chatJoinRequest, chatBoost, removedChatBoost, managedBot, subscription, stoppedMessageGeneration);
     }
 
     public Update withCallbackQuery(@Nullable CallbackQuery callbackQuery) {
-        return new Update(updateId, message, editedMessage, channelPost, editedChannelPost, businessConnection, businessMessage, editedBusinessMessage, deletedBusinessMessages, messageReaction, messageReactionCount, inlineQuery, chosenInlineResult, callbackQuery, shippingQuery, preCheckoutQuery, purchasedPaidMedia, poll, pollAnswer, myChatMember, chatMember, chatJoinRequest, chatBoost, removedChatBoost, managedBot);
+        return new Update(updateId, message, editedMessage, channelPost, editedChannelPost, businessConnection, businessMessage, editedBusinessMessage, deletedBusinessMessages, guestMessage, messageReaction, messageReactionCount, inlineQuery, chosenInlineResult, callbackQuery, widgetQuery, sharedWidgetQuery, shippingQuery, preCheckoutQuery, purchasedPaidMedia, poll, pollAnswer, myChatMember, chatMember, chatJoinRequest, chatBoost, removedChatBoost, managedBot, subscription, stoppedMessageGeneration);
+    }
+
+    public Update withWidgetQuery(@Nullable WidgetQuery widgetQuery) {
+        return new Update(updateId, message, editedMessage, channelPost, editedChannelPost, businessConnection, businessMessage, editedBusinessMessage, deletedBusinessMessages, guestMessage, messageReaction, messageReactionCount, inlineQuery, chosenInlineResult, callbackQuery, widgetQuery, sharedWidgetQuery, shippingQuery, preCheckoutQuery, purchasedPaidMedia, poll, pollAnswer, myChatMember, chatMember, chatJoinRequest, chatBoost, removedChatBoost, managedBot, subscription, stoppedMessageGeneration);
+    }
+
+    public Update withSharedWidgetQuery(@Nullable SharedWidgetQuery sharedWidgetQuery) {
+        return new Update(updateId, message, editedMessage, channelPost, editedChannelPost, businessConnection, businessMessage, editedBusinessMessage, deletedBusinessMessages, guestMessage, messageReaction, messageReactionCount, inlineQuery, chosenInlineResult, callbackQuery, widgetQuery, sharedWidgetQuery, shippingQuery, preCheckoutQuery, purchasedPaidMedia, poll, pollAnswer, myChatMember, chatMember, chatJoinRequest, chatBoost, removedChatBoost, managedBot, subscription, stoppedMessageGeneration);
     }
 
     public Update withShippingQuery(@Nullable ShippingQuery shippingQuery) {
-        return new Update(updateId, message, editedMessage, channelPost, editedChannelPost, businessConnection, businessMessage, editedBusinessMessage, deletedBusinessMessages, messageReaction, messageReactionCount, inlineQuery, chosenInlineResult, callbackQuery, shippingQuery, preCheckoutQuery, purchasedPaidMedia, poll, pollAnswer, myChatMember, chatMember, chatJoinRequest, chatBoost, removedChatBoost, managedBot);
+        return new Update(updateId, message, editedMessage, channelPost, editedChannelPost, businessConnection, businessMessage, editedBusinessMessage, deletedBusinessMessages, guestMessage, messageReaction, messageReactionCount, inlineQuery, chosenInlineResult, callbackQuery, widgetQuery, sharedWidgetQuery, shippingQuery, preCheckoutQuery, purchasedPaidMedia, poll, pollAnswer, myChatMember, chatMember, chatJoinRequest, chatBoost, removedChatBoost, managedBot, subscription, stoppedMessageGeneration);
     }
 
     public Update withPreCheckoutQuery(@Nullable PreCheckoutQuery preCheckoutQuery) {
-        return new Update(updateId, message, editedMessage, channelPost, editedChannelPost, businessConnection, businessMessage, editedBusinessMessage, deletedBusinessMessages, messageReaction, messageReactionCount, inlineQuery, chosenInlineResult, callbackQuery, shippingQuery, preCheckoutQuery, purchasedPaidMedia, poll, pollAnswer, myChatMember, chatMember, chatJoinRequest, chatBoost, removedChatBoost, managedBot);
+        return new Update(updateId, message, editedMessage, channelPost, editedChannelPost, businessConnection, businessMessage, editedBusinessMessage, deletedBusinessMessages, guestMessage, messageReaction, messageReactionCount, inlineQuery, chosenInlineResult, callbackQuery, widgetQuery, sharedWidgetQuery, shippingQuery, preCheckoutQuery, purchasedPaidMedia, poll, pollAnswer, myChatMember, chatMember, chatJoinRequest, chatBoost, removedChatBoost, managedBot, subscription, stoppedMessageGeneration);
     }
 
     public Update withPurchasedPaidMedia(@Nullable PaidMediaPurchased purchasedPaidMedia) {
-        return new Update(updateId, message, editedMessage, channelPost, editedChannelPost, businessConnection, businessMessage, editedBusinessMessage, deletedBusinessMessages, messageReaction, messageReactionCount, inlineQuery, chosenInlineResult, callbackQuery, shippingQuery, preCheckoutQuery, purchasedPaidMedia, poll, pollAnswer, myChatMember, chatMember, chatJoinRequest, chatBoost, removedChatBoost, managedBot);
+        return new Update(updateId, message, editedMessage, channelPost, editedChannelPost, businessConnection, businessMessage, editedBusinessMessage, deletedBusinessMessages, guestMessage, messageReaction, messageReactionCount, inlineQuery, chosenInlineResult, callbackQuery, widgetQuery, sharedWidgetQuery, shippingQuery, preCheckoutQuery, purchasedPaidMedia, poll, pollAnswer, myChatMember, chatMember, chatJoinRequest, chatBoost, removedChatBoost, managedBot, subscription, stoppedMessageGeneration);
     }
 
     public Update withPoll(@Nullable Poll poll) {
-        return new Update(updateId, message, editedMessage, channelPost, editedChannelPost, businessConnection, businessMessage, editedBusinessMessage, deletedBusinessMessages, messageReaction, messageReactionCount, inlineQuery, chosenInlineResult, callbackQuery, shippingQuery, preCheckoutQuery, purchasedPaidMedia, poll, pollAnswer, myChatMember, chatMember, chatJoinRequest, chatBoost, removedChatBoost, managedBot);
+        return new Update(updateId, message, editedMessage, channelPost, editedChannelPost, businessConnection, businessMessage, editedBusinessMessage, deletedBusinessMessages, guestMessage, messageReaction, messageReactionCount, inlineQuery, chosenInlineResult, callbackQuery, widgetQuery, sharedWidgetQuery, shippingQuery, preCheckoutQuery, purchasedPaidMedia, poll, pollAnswer, myChatMember, chatMember, chatJoinRequest, chatBoost, removedChatBoost, managedBot, subscription, stoppedMessageGeneration);
     }
 
     public Update withPollAnswer(@Nullable PollAnswer pollAnswer) {
-        return new Update(updateId, message, editedMessage, channelPost, editedChannelPost, businessConnection, businessMessage, editedBusinessMessage, deletedBusinessMessages, messageReaction, messageReactionCount, inlineQuery, chosenInlineResult, callbackQuery, shippingQuery, preCheckoutQuery, purchasedPaidMedia, poll, pollAnswer, myChatMember, chatMember, chatJoinRequest, chatBoost, removedChatBoost, managedBot);
+        return new Update(updateId, message, editedMessage, channelPost, editedChannelPost, businessConnection, businessMessage, editedBusinessMessage, deletedBusinessMessages, guestMessage, messageReaction, messageReactionCount, inlineQuery, chosenInlineResult, callbackQuery, widgetQuery, sharedWidgetQuery, shippingQuery, preCheckoutQuery, purchasedPaidMedia, poll, pollAnswer, myChatMember, chatMember, chatJoinRequest, chatBoost, removedChatBoost, managedBot, subscription, stoppedMessageGeneration);
     }
 
     public Update withMyChatMember(@Nullable ChatMemberUpdated myChatMember) {
-        return new Update(updateId, message, editedMessage, channelPost, editedChannelPost, businessConnection, businessMessage, editedBusinessMessage, deletedBusinessMessages, messageReaction, messageReactionCount, inlineQuery, chosenInlineResult, callbackQuery, shippingQuery, preCheckoutQuery, purchasedPaidMedia, poll, pollAnswer, myChatMember, chatMember, chatJoinRequest, chatBoost, removedChatBoost, managedBot);
+        return new Update(updateId, message, editedMessage, channelPost, editedChannelPost, businessConnection, businessMessage, editedBusinessMessage, deletedBusinessMessages, guestMessage, messageReaction, messageReactionCount, inlineQuery, chosenInlineResult, callbackQuery, widgetQuery, sharedWidgetQuery, shippingQuery, preCheckoutQuery, purchasedPaidMedia, poll, pollAnswer, myChatMember, chatMember, chatJoinRequest, chatBoost, removedChatBoost, managedBot, subscription, stoppedMessageGeneration);
     }
 
     public Update withChatMember(@Nullable ChatMemberUpdated chatMember) {
-        return new Update(updateId, message, editedMessage, channelPost, editedChannelPost, businessConnection, businessMessage, editedBusinessMessage, deletedBusinessMessages, messageReaction, messageReactionCount, inlineQuery, chosenInlineResult, callbackQuery, shippingQuery, preCheckoutQuery, purchasedPaidMedia, poll, pollAnswer, myChatMember, chatMember, chatJoinRequest, chatBoost, removedChatBoost, managedBot);
+        return new Update(updateId, message, editedMessage, channelPost, editedChannelPost, businessConnection, businessMessage, editedBusinessMessage, deletedBusinessMessages, guestMessage, messageReaction, messageReactionCount, inlineQuery, chosenInlineResult, callbackQuery, widgetQuery, sharedWidgetQuery, shippingQuery, preCheckoutQuery, purchasedPaidMedia, poll, pollAnswer, myChatMember, chatMember, chatJoinRequest, chatBoost, removedChatBoost, managedBot, subscription, stoppedMessageGeneration);
     }
 
     public Update withChatJoinRequest(@Nullable ChatJoinRequest chatJoinRequest) {
-        return new Update(updateId, message, editedMessage, channelPost, editedChannelPost, businessConnection, businessMessage, editedBusinessMessage, deletedBusinessMessages, messageReaction, messageReactionCount, inlineQuery, chosenInlineResult, callbackQuery, shippingQuery, preCheckoutQuery, purchasedPaidMedia, poll, pollAnswer, myChatMember, chatMember, chatJoinRequest, chatBoost, removedChatBoost, managedBot);
+        return new Update(updateId, message, editedMessage, channelPost, editedChannelPost, businessConnection, businessMessage, editedBusinessMessage, deletedBusinessMessages, guestMessage, messageReaction, messageReactionCount, inlineQuery, chosenInlineResult, callbackQuery, widgetQuery, sharedWidgetQuery, shippingQuery, preCheckoutQuery, purchasedPaidMedia, poll, pollAnswer, myChatMember, chatMember, chatJoinRequest, chatBoost, removedChatBoost, managedBot, subscription, stoppedMessageGeneration);
     }
 
     public Update withChatBoost(@Nullable ChatBoostUpdated chatBoost) {
-        return new Update(updateId, message, editedMessage, channelPost, editedChannelPost, businessConnection, businessMessage, editedBusinessMessage, deletedBusinessMessages, messageReaction, messageReactionCount, inlineQuery, chosenInlineResult, callbackQuery, shippingQuery, preCheckoutQuery, purchasedPaidMedia, poll, pollAnswer, myChatMember, chatMember, chatJoinRequest, chatBoost, removedChatBoost, managedBot);
+        return new Update(updateId, message, editedMessage, channelPost, editedChannelPost, businessConnection, businessMessage, editedBusinessMessage, deletedBusinessMessages, guestMessage, messageReaction, messageReactionCount, inlineQuery, chosenInlineResult, callbackQuery, widgetQuery, sharedWidgetQuery, shippingQuery, preCheckoutQuery, purchasedPaidMedia, poll, pollAnswer, myChatMember, chatMember, chatJoinRequest, chatBoost, removedChatBoost, managedBot, subscription, stoppedMessageGeneration);
     }
 
     public Update withRemovedChatBoost(@Nullable ChatBoostRemoved removedChatBoost) {
-        return new Update(updateId, message, editedMessage, channelPost, editedChannelPost, businessConnection, businessMessage, editedBusinessMessage, deletedBusinessMessages, messageReaction, messageReactionCount, inlineQuery, chosenInlineResult, callbackQuery, shippingQuery, preCheckoutQuery, purchasedPaidMedia, poll, pollAnswer, myChatMember, chatMember, chatJoinRequest, chatBoost, removedChatBoost, managedBot);
+        return new Update(updateId, message, editedMessage, channelPost, editedChannelPost, businessConnection, businessMessage, editedBusinessMessage, deletedBusinessMessages, guestMessage, messageReaction, messageReactionCount, inlineQuery, chosenInlineResult, callbackQuery, widgetQuery, sharedWidgetQuery, shippingQuery, preCheckoutQuery, purchasedPaidMedia, poll, pollAnswer, myChatMember, chatMember, chatJoinRequest, chatBoost, removedChatBoost, managedBot, subscription, stoppedMessageGeneration);
     }
 
     public Update withManagedBot(@Nullable ManagedBotUpdated managedBot) {
-        return new Update(updateId, message, editedMessage, channelPost, editedChannelPost, businessConnection, businessMessage, editedBusinessMessage, deletedBusinessMessages, messageReaction, messageReactionCount, inlineQuery, chosenInlineResult, callbackQuery, shippingQuery, preCheckoutQuery, purchasedPaidMedia, poll, pollAnswer, myChatMember, chatMember, chatJoinRequest, chatBoost, removedChatBoost, managedBot);
+        return new Update(updateId, message, editedMessage, channelPost, editedChannelPost, businessConnection, businessMessage, editedBusinessMessage, deletedBusinessMessages, guestMessage, messageReaction, messageReactionCount, inlineQuery, chosenInlineResult, callbackQuery, widgetQuery, sharedWidgetQuery, shippingQuery, preCheckoutQuery, purchasedPaidMedia, poll, pollAnswer, myChatMember, chatMember, chatJoinRequest, chatBoost, removedChatBoost, managedBot, subscription, stoppedMessageGeneration);
+    }
+
+    public Update withSubscription(@Nullable BotSubscriptionUpdated subscription) {
+        return new Update(updateId, message, editedMessage, channelPost, editedChannelPost, businessConnection, businessMessage, editedBusinessMessage, deletedBusinessMessages, guestMessage, messageReaction, messageReactionCount, inlineQuery, chosenInlineResult, callbackQuery, widgetQuery, sharedWidgetQuery, shippingQuery, preCheckoutQuery, purchasedPaidMedia, poll, pollAnswer, myChatMember, chatMember, chatJoinRequest, chatBoost, removedChatBoost, managedBot, subscription, stoppedMessageGeneration);
+    }
+
+    public Update withStoppedMessageGeneration(@Nullable MessageGenerationStopped stoppedMessageGeneration) {
+        return new Update(updateId, message, editedMessage, channelPost, editedChannelPost, businessConnection, businessMessage, editedBusinessMessage, deletedBusinessMessages, guestMessage, messageReaction, messageReactionCount, inlineQuery, chosenInlineResult, callbackQuery, widgetQuery, sharedWidgetQuery, shippingQuery, preCheckoutQuery, purchasedPaidMedia, poll, pollAnswer, myChatMember, chatMember, chatJoinRequest, chatBoost, removedChatBoost, managedBot, subscription, stoppedMessageGeneration);
     }
 
     @Override
@@ -542,11 +637,14 @@ public final class Update {
                 && Objects.equals(this.businessMessage, that.businessMessage)
                 && Objects.equals(this.editedBusinessMessage, that.editedBusinessMessage)
                 && Objects.equals(this.deletedBusinessMessages, that.deletedBusinessMessages)
+                && Objects.equals(this.guestMessage, that.guestMessage)
                 && Objects.equals(this.messageReaction, that.messageReaction)
                 && Objects.equals(this.messageReactionCount, that.messageReactionCount)
                 && Objects.equals(this.inlineQuery, that.inlineQuery)
                 && Objects.equals(this.chosenInlineResult, that.chosenInlineResult)
                 && Objects.equals(this.callbackQuery, that.callbackQuery)
+                && Objects.equals(this.widgetQuery, that.widgetQuery)
+                && Objects.equals(this.sharedWidgetQuery, that.sharedWidgetQuery)
                 && Objects.equals(this.shippingQuery, that.shippingQuery)
                 && Objects.equals(this.preCheckoutQuery, that.preCheckoutQuery)
                 && Objects.equals(this.purchasedPaidMedia, that.purchasedPaidMedia)
@@ -557,12 +655,14 @@ public final class Update {
                 && Objects.equals(this.chatJoinRequest, that.chatJoinRequest)
                 && Objects.equals(this.chatBoost, that.chatBoost)
                 && Objects.equals(this.removedChatBoost, that.removedChatBoost)
-                && Objects.equals(this.managedBot, that.managedBot);
+                && Objects.equals(this.managedBot, that.managedBot)
+                && Objects.equals(this.subscription, that.subscription)
+                && Objects.equals(this.stoppedMessageGeneration, that.stoppedMessageGeneration);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(this.updateId, this.message, this.editedMessage, this.channelPost, this.editedChannelPost, this.businessConnection, this.businessMessage, this.editedBusinessMessage, this.deletedBusinessMessages, this.messageReaction, this.messageReactionCount, this.inlineQuery, this.chosenInlineResult, this.callbackQuery, this.shippingQuery, this.preCheckoutQuery, this.purchasedPaidMedia, this.poll, this.pollAnswer, this.myChatMember, this.chatMember, this.chatJoinRequest, this.chatBoost, this.removedChatBoost, this.managedBot);
+        return Objects.hash(this.updateId, this.message, this.editedMessage, this.channelPost, this.editedChannelPost, this.businessConnection, this.businessMessage, this.editedBusinessMessage, this.deletedBusinessMessages, this.guestMessage, this.messageReaction, this.messageReactionCount, this.inlineQuery, this.chosenInlineResult, this.callbackQuery, this.widgetQuery, this.sharedWidgetQuery, this.shippingQuery, this.preCheckoutQuery, this.purchasedPaidMedia, this.poll, this.pollAnswer, this.myChatMember, this.chatMember, this.chatJoinRequest, this.chatBoost, this.removedChatBoost, this.managedBot, this.subscription, this.stoppedMessageGeneration);
     }
 
     @Override
@@ -576,11 +676,14 @@ public final class Update {
                 + ", businessMessage=" + this.businessMessage
                 + ", editedBusinessMessage=" + this.editedBusinessMessage
                 + ", deletedBusinessMessages=" + this.deletedBusinessMessages
+                + ", guestMessage=" + this.guestMessage
                 + ", messageReaction=" + this.messageReaction
                 + ", messageReactionCount=" + this.messageReactionCount
                 + ", inlineQuery=" + this.inlineQuery
                 + ", chosenInlineResult=" + this.chosenInlineResult
                 + ", callbackQuery=" + this.callbackQuery
+                + ", widgetQuery=" + this.widgetQuery
+                + ", sharedWidgetQuery=" + this.sharedWidgetQuery
                 + ", shippingQuery=" + this.shippingQuery
                 + ", preCheckoutQuery=" + this.preCheckoutQuery
                 + ", purchasedPaidMedia=" + this.purchasedPaidMedia
@@ -592,6 +695,8 @@ public final class Update {
                 + ", chatBoost=" + this.chatBoost
                 + ", removedChatBoost=" + this.removedChatBoost
                 + ", managedBot=" + this.managedBot
+                + ", subscription=" + this.subscription
+                + ", stoppedMessageGeneration=" + this.stoppedMessageGeneration
                 + "]";
     }
 }

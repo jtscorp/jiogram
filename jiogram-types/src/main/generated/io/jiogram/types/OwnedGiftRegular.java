@@ -91,7 +91,7 @@ public final class OwnedGiftRegular implements OwnedGift {
      * @param isUpgradeSeparate True, if the gift's upgrade was purchased after the gift was sent;
      *     for gifts received on behalf of business accounts only
      * @param uniqueGiftNumber Unique number reserved for this gift when upgraded. See the number
-     *     field in UniqueGift
+     *     field in UniqueGift.
      */
     @JsonCreator
     public OwnedGiftRegular(
@@ -237,7 +237,7 @@ public final class OwnedGiftRegular implements OwnedGift {
     }
 
     /**
-     * Unique number reserved for this gift when upgraded. See the number field in UniqueGift
+     * Unique number reserved for this gift when upgraded. See the number field in UniqueGift.
      */
     public @Nullable Long uniqueGiftNumber() {
         return uniqueGiftNumber;

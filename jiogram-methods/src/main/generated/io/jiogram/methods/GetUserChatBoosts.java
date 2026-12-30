@@ -27,8 +27,8 @@ public final class GetUserChatBoosts implements TelegramMethod<UserChatBoosts> {
     /**
      * Creates a new {@code GetUserChatBoosts} instance.
      *
-     * @param chatId Unique identifier for the chat or username of the channel (in the format
-     *     &#64;channelusername)
+     * @param chatId Unique identifier for the chat or username of the channel in the format
+     *     &#64;username
      * @param userId Unique identifier of the target user
      */
     @JsonCreator
@@ -50,8 +50,7 @@ public final class GetUserChatBoosts implements TelegramMethod<UserChatBoosts> {
     }
 
     /**
-     * Unique identifier for the chat or username of the channel (in the format
-     * &#64;channelusername)
+     * Unique identifier for the chat or username of the channel in the format &#64;username
      */
     public ChatId chatId() {
         return chatId;

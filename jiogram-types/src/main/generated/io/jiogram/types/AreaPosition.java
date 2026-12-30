@@ -7,12 +7,12 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import java.util.Objects;
 
 /**
- * Describes the position of a clickable area within a story.
+ * Describes the position of a rectangle area on a story media or a TON wallet card.
  *
- * @see <a href="https://core.telegram.org/bots/api#storyareaposition">StoryAreaPosition in the Bot API</a>
+ * @see <a href="https://core.telegram.org/bots/api#areaposition">AreaPosition in the Bot API</a>
  */
 @JsonAutoDetect(getterVisibility = Visibility.NONE, isGetterVisibility = Visibility.NONE)
-public final class StoryAreaPosition {
+public final class AreaPosition {
 
     @JsonProperty("x_percentage")
     private final double xPercentage;
@@ -33,19 +33,22 @@ public final class StoryAreaPosition {
     private final double cornerRadiusPercentage;
 
     /**
-     * Creates a new {@code StoryAreaPosition} instance.
+     * Creates a new {@code AreaPosition} instance.
      *
-     * @param xPercentage The abscissa of the area's center, as a percentage of the media width
-     * @param yPercentage The ordinate of the area's center, as a percentage of the media height
-     * @param widthPercentage The width of the area's rectangle, as a percentage of the media width
-     * @param heightPercentage The height of the area's rectangle, as a percentage of the media
-     *     height
+     * @param xPercentage The abscissa of the area's center, as a percentage of the media or the
+     *     card width
+     * @param yPercentage The ordinate of the area's center, as a percentage of the media or the
+     *     card height
+     * @param widthPercentage The width of the area's rectangle, as a percentage of the media or the
+     *     card width
+     * @param heightPercentage The height of the area's rectangle, as a percentage of the media or
+     *     the card height
      * @param rotationAngle The clockwise rotation angle of the rectangle, in degrees; 0-360
      * @param cornerRadiusPercentage The radius of the rectangle corner rounding, as a percentage of
-     *     the media width
+     *     the media or the card width
      */
     @JsonCreator
-    public StoryAreaPosition(
+    public AreaPosition(
             @JsonProperty("x_percentage") double xPercentage,
             @JsonProperty("y_percentage") double yPercentage,
             @JsonProperty("width_percentage") double widthPercentage,
@@ -61,28 +64,28 @@ public final class StoryAreaPosition {
     }
 
     /**
-     * The abscissa of the area's center, as a percentage of the media width
+     * The abscissa of the area's center, as a percentage of the media or the card width
      */
     public double xPercentage() {
         return xPercentage;
     }
 
     /**
-     * The ordinate of the area's center, as a percentage of the media height
+     * The ordinate of the area's center, as a percentage of the media or the card height
      */
     public double yPercentage() {
         return yPercentage;
     }
 
     /**
-     * The width of the area's rectangle, as a percentage of the media width
+     * The width of the area's rectangle, as a percentage of the media or the card width
      */
     public double widthPercentage() {
         return widthPercentage;
     }
 
     /**
-     * The height of the area's rectangle, as a percentage of the media height
+     * The height of the area's rectangle, as a percentage of the media or the card height
      */
     public double heightPercentage() {
         return heightPercentage;
@@ -96,34 +99,34 @@ public final class StoryAreaPosition {
     }
 
     /**
-     * The radius of the rectangle corner rounding, as a percentage of the media width
+     * The radius of the rectangle corner rounding, as a percentage of the media or the card width
      */
     public double cornerRadiusPercentage() {
         return cornerRadiusPercentage;
     }
 
-    public StoryAreaPosition withXPercentage(double xPercentage) {
-        return new StoryAreaPosition(xPercentage, yPercentage, widthPercentage, heightPercentage, rotationAngle, cornerRadiusPercentage);
+    public AreaPosition withXPercentage(double xPercentage) {
+        return new AreaPosition(xPercentage, yPercentage, widthPercentage, heightPercentage, rotationAngle, cornerRadiusPercentage);
     }
 
-    public StoryAreaPosition withYPercentage(double yPercentage) {
-        return new StoryAreaPosition(xPercentage, yPercentage, widthPercentage, heightPercentage, rotationAngle, cornerRadiusPercentage);
+    public AreaPosition withYPercentage(double yPercentage) {
+        return new AreaPosition(xPercentage, yPercentage, widthPercentage, heightPercentage, rotationAngle, cornerRadiusPercentage);
     }
 
-    public StoryAreaPosition withWidthPercentage(double widthPercentage) {
-        return new StoryAreaPosition(xPercentage, yPercentage, widthPercentage, heightPercentage, rotationAngle, cornerRadiusPercentage);
+    public AreaPosition withWidthPercentage(double widthPercentage) {
+        return new AreaPosition(xPercentage, yPercentage, widthPercentage, heightPercentage, rotationAngle, cornerRadiusPercentage);
     }
 
-    public StoryAreaPosition withHeightPercentage(double heightPercentage) {
-        return new StoryAreaPosition(xPercentage, yPercentage, widthPercentage, heightPercentage, rotationAngle, cornerRadiusPercentage);
+    public AreaPosition withHeightPercentage(double heightPercentage) {
+        return new AreaPosition(xPercentage, yPercentage, widthPercentage, heightPercentage, rotationAngle, cornerRadiusPercentage);
     }
 
-    public StoryAreaPosition withRotationAngle(double rotationAngle) {
-        return new StoryAreaPosition(xPercentage, yPercentage, widthPercentage, heightPercentage, rotationAngle, cornerRadiusPercentage);
+    public AreaPosition withRotationAngle(double rotationAngle) {
+        return new AreaPosition(xPercentage, yPercentage, widthPercentage, heightPercentage, rotationAngle, cornerRadiusPercentage);
     }
 
-    public StoryAreaPosition withCornerRadiusPercentage(double cornerRadiusPercentage) {
-        return new StoryAreaPosition(xPercentage, yPercentage, widthPercentage, heightPercentage, rotationAngle, cornerRadiusPercentage);
+    public AreaPosition withCornerRadiusPercentage(double cornerRadiusPercentage) {
+        return new AreaPosition(xPercentage, yPercentage, widthPercentage, heightPercentage, rotationAngle, cornerRadiusPercentage);
     }
 
     @Override
@@ -131,10 +134,10 @@ public final class StoryAreaPosition {
         if (this == o) {
             return true;
         }
-        if (!(o instanceof StoryAreaPosition)) {
+        if (!(o instanceof AreaPosition)) {
             return false;
         }
-        StoryAreaPosition that = (StoryAreaPosition) o;
+        AreaPosition that = (AreaPosition) o;
         return Double.compare(this.xPercentage, that.xPercentage) == 0
                 && Double.compare(this.yPercentage, that.yPercentage) == 0
                 && Double.compare(this.widthPercentage, that.widthPercentage) == 0
@@ -150,7 +153,7 @@ public final class StoryAreaPosition {
 
     @Override
     public String toString() {
-        return "StoryAreaPosition[xPercentage=" + this.xPercentage
+        return "AreaPosition[xPercentage=" + this.xPercentage
                 + ", yPercentage=" + this.yPercentage
                 + ", widthPercentage=" + this.widthPercentage
                 + ", heightPercentage=" + this.heightPercentage

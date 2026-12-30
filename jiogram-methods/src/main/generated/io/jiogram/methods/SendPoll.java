@@ -5,6 +5,7 @@ import com.fasterxml.jackson.annotation.JsonAutoDetect.Visibility;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import io.jiogram.types.ChatId;
+import io.jiogram.types.InputPollMedia;
 import io.jiogram.types.InputPollOption;
 import io.jiogram.types.Message;
 import io.jiogram.types.MessageEntity;
@@ -67,6 +68,12 @@ public final class SendPoll implements TelegramMethod<Message> {
     @JsonProperty("hide_results_until_closes")
     private final @Nullable Boolean hideResultsUntilCloses;
 
+    @JsonProperty("members_only")
+    private final @Nullable Boolean membersOnly;
+
+    @JsonProperty("country_codes")
+    private final @Nullable List<String> countryCodes;
+
     @JsonProperty("correct_option_ids")
     private final @Nullable List<Long> correctOptionIds;
 
@@ -78,6 +85,9 @@ public final class SendPoll implements TelegramMethod<Message> {
 
     @JsonProperty("explanation_entities")
     private final @Nullable List<MessageEntity> explanationEntities;
+
+    @JsonProperty("explanation_media")
+    private final @Nullable InputPollMedia explanationMedia;
 
     @JsonProperty("open_period")
     private final @Nullable Long openPeriod;
@@ -96,6 +106,9 @@ public final class SendPoll implements TelegramMethod<Message> {
 
     @JsonProperty("description_entities")
     private final @Nullable List<MessageEntity> descriptionEntities;
+
+    @JsonProperty("media")
+    private final @Nullable InputPollMedia media;
 
     @JsonProperty("disable_notification")
     private final @Nullable Boolean disableNotification;
@@ -120,27 +133,33 @@ public final class SendPoll implements TelegramMethod<Message> {
      *
      * @param businessConnectionId Unique identifier of the business connection on behalf of which
      *     the message will be sent
-     * @param chatId Unique identifier for the target chat or username of the target channel (in the
-     *     format &#64;channelusername). Polls can't be sent to channel direct messages chats.
+     * @param chatId Unique identifier for the target chat or username of the target bot,
+     *     supergroup, or channel in the format &#64;username. Polls can't be sent to channel direct
+     *     messages chats.
      * @param messageThreadId Unique identifier for the target message thread (topic) of a forum;
      *     for forum supergroups and private chats of bots with forum topic mode enabled only
      * @param question Poll question, 1-300 characters
      * @param questionParseMode Mode for parsing entities in the question. See formatting options
-     *     for more details. Currently, only custom emoji entities are allowed
+     *     for more details. Currently, only custom emoji entities are allowed.
      * @param questionEntities A JSON-serialized list of special entities that appear in the poll
-     *     question. It can be specified instead of question_parse_mode
-     * @param options A JSON-serialized list of 2-12 answer options
+     *     question. It can be specified instead of question_parse_mode.
+     * @param options A JSON-serialized list of 1-12 answer options
      * @param isAnonymous True, if the poll needs to be anonymous, defaults to True
      * @param type Poll type, 'quiz' or 'regular', defaults to 'regular'
-     * @param allowsMultipleAnswers Pass True, if the poll allows multiple answers, defaults to
-     *     False
-     * @param allowsRevoting Pass True, if the poll allows to change chosen answer options, defaults
+     * @param allowsMultipleAnswers Pass True if the poll allows multiple answers, defaults to False
+     * @param allowsRevoting Pass True if the poll allows to change chosen answer options, defaults
      *     to False for quizzes and to True for regular polls
-     * @param shuffleOptions Pass True, if the poll options must be shown in random order
-     * @param allowAddingOptions Pass True, if answer options can be added to the poll after
+     * @param shuffleOptions Pass True if the poll options must be shown in random order
+     * @param allowAddingOptions Pass True if answer options can be added to the poll after
      *     creation; not supported for anonymous polls and quizzes
-     * @param hideResultsUntilCloses Pass True, if poll results must be shown only after the poll
+     * @param hideResultsUntilCloses Pass True if poll results must be shown only after the poll
      *     closes
+     * @param membersOnly Pass True if voting is limited to users who have been members of the chat
+     *     where the poll is being sent for more than 24 hours; for channel chats only
+     * @param countryCodes A JSON-serialized list of 0-12 two-letter ISO 3166-1 alpha-2 country
+     *     codes indicating the countries from which users can vote in the poll; for channel chats
+     *     only. Use 'FT' as a country code to allow users with anonymous numbers to vote. If
+     *     omitted or empty, then users from any country can participate in the poll.
      * @param correctOptionIds A JSON-serialized list of monotonically increasing 0-based
      *     identifiers of the correct answer options, required for polls in quiz mode
      * @param explanation Text that is shown when a user chooses an incorrect answer or taps on the
@@ -149,7 +168,8 @@ public final class SendPoll implements TelegramMethod<Message> {
      * @param explanationParseMode Mode for parsing entities in the explanation. See formatting
      *     options for more details.
      * @param explanationEntities A JSON-serialized list of special entities that appear in the poll
-     *     explanation. It can be specified instead of explanation_parse_mode
+     *     explanation. It can be specified instead of explanation_parse_mode.
+     * @param explanationMedia Media added to the quiz explanation
      * @param openPeriod Amount of time in seconds the poll will be active after creation,
      *     5-2628000. Can't be used together with close_date.
      * @param closeDate Point in time (Unix timestamp) when the poll will be automatically closed.
@@ -163,18 +183,19 @@ public final class SendPoll implements TelegramMethod<Message> {
      *     options for more details.
      * @param descriptionEntities A JSON-serialized list of special entities that appear in the poll
      *     description, which can be specified instead of description_parse_mode
+     * @param media Media added to the poll description
      * @param disableNotification Sends the message silently. Users will receive a notification with
      *     no sound.
      * @param protectContent Protects the contents of the sent message from forwarding and saving
      * @param allowPaidBroadcast Pass True to allow up to 1000 messages per second, ignoring
      *     broadcasting limits for a fee of 0.1 Telegram Stars per message. The relevant Stars will
-     *     be withdrawn from the bot's balance
+     *     be withdrawn from the bot's balance.
      * @param messageEffectId Unique identifier of the message effect to be added to the message;
      *     for private chats only
      * @param replyParameters Description of the message to reply to
      * @param replyMarkup Additional interface options. A JSON-serialized object for an inline
      *     keyboard, custom reply keyboard, instructions to remove a reply keyboard or to force a
-     *     reply from the user
+     *     reply from the user.
      */
     @JsonCreator
     public SendPoll(
@@ -192,16 +213,20 @@ public final class SendPoll implements TelegramMethod<Message> {
             @JsonProperty("shuffle_options") @Nullable Boolean shuffleOptions,
             @JsonProperty("allow_adding_options") @Nullable Boolean allowAddingOptions,
             @JsonProperty("hide_results_until_closes") @Nullable Boolean hideResultsUntilCloses,
+            @JsonProperty("members_only") @Nullable Boolean membersOnly,
+            @JsonProperty("country_codes") @Nullable List<String> countryCodes,
             @JsonProperty("correct_option_ids") @Nullable List<Long> correctOptionIds,
             @JsonProperty("explanation") @Nullable String explanation,
             @JsonProperty("explanation_parse_mode") @Nullable ParseMode explanationParseMode,
             @JsonProperty("explanation_entities") @Nullable List<MessageEntity> explanationEntities,
+            @JsonProperty("explanation_media") @Nullable InputPollMedia explanationMedia,
             @JsonProperty("open_period") @Nullable Long openPeriod,
             @JsonProperty("close_date") @Nullable Long closeDate,
             @JsonProperty("is_closed") @Nullable Boolean isClosed,
             @JsonProperty("description") @Nullable String description,
             @JsonProperty("description_parse_mode") @Nullable ParseMode descriptionParseMode,
             @JsonProperty("description_entities") @Nullable List<MessageEntity> descriptionEntities,
+            @JsonProperty("media") @Nullable InputPollMedia media,
             @JsonProperty("disable_notification") @Nullable Boolean disableNotification,
             @JsonProperty("protect_content") @Nullable Boolean protectContent,
             @JsonProperty("allow_paid_broadcast") @Nullable Boolean allowPaidBroadcast,
@@ -222,16 +247,20 @@ public final class SendPoll implements TelegramMethod<Message> {
         this.shuffleOptions = shuffleOptions;
         this.allowAddingOptions = allowAddingOptions;
         this.hideResultsUntilCloses = hideResultsUntilCloses;
+        this.membersOnly = membersOnly;
+        this.countryCodes = countryCodes;
         this.correctOptionIds = correctOptionIds;
         this.explanation = explanation;
         this.explanationParseMode = explanationParseMode;
         this.explanationEntities = explanationEntities;
+        this.explanationMedia = explanationMedia;
         this.openPeriod = openPeriod;
         this.closeDate = closeDate;
         this.isClosed = isClosed;
         this.description = description;
         this.descriptionParseMode = descriptionParseMode;
         this.descriptionEntities = descriptionEntities;
+        this.media = media;
         this.disableNotification = disableNotification;
         this.protectContent = protectContent;
         this.allowPaidBroadcast = allowPaidBroadcast;
@@ -251,7 +280,7 @@ public final class SendPoll implements TelegramMethod<Message> {
     }
 
     public static SendPoll of(ChatId chatId, String question, List<InputPollOption> options) {
-        return new SendPoll(null, chatId, null, question, null, null, options, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null);
+        return new SendPoll(null, chatId, null, question, null, null, options, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null);
     }
 
     /**
@@ -259,14 +288,14 @@ public final class SendPoll implements TelegramMethod<Message> {
      * messages topic when it came from one.
      */
     public static SendPoll answer(Message message, String question, List<InputPollOption> options) {
-        return new SendPoll(ReplyTarget.businessConnectionId(message), ReplyTarget.chatId(message), ReplyTarget.messageThreadId(message), question, null, null, options, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null);
+        return new SendPoll(ReplyTarget.businessConnectionId(message), ReplyTarget.chatId(message), ReplyTarget.messageThreadId(message), question, null, null, options, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null);
     }
 
     /**
      * Like {@code answer}, as a reply to {@code message}.
      */
     public static SendPoll reply(Message message, String question, List<InputPollOption> options) {
-        return new SendPoll(ReplyTarget.businessConnectionId(message), ReplyTarget.chatId(message), ReplyTarget.messageThreadId(message), question, null, null, options, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, ReplyTarget.replyTo(message), null);
+        return new SendPoll(ReplyTarget.businessConnectionId(message), ReplyTarget.chatId(message), ReplyTarget.messageThreadId(message), question, null, null, options, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, ReplyTarget.replyTo(message), null);
     }
 
     /**
@@ -277,8 +306,8 @@ public final class SendPoll implements TelegramMethod<Message> {
     }
 
     /**
-     * Unique identifier for the target chat or username of the target channel (in the format
-     * &#64;channelusername). Polls can't be sent to channel direct messages chats.
+     * Unique identifier for the target chat or username of the target bot, supergroup, or channel
+     * in the format &#64;username. Polls can't be sent to channel direct messages chats.
      */
     public ChatId chatId() {
         return chatId;
@@ -301,7 +330,7 @@ public final class SendPoll implements TelegramMethod<Message> {
 
     /**
      * Mode for parsing entities in the question. See formatting options for more details.
-     * Currently, only custom emoji entities are allowed
+     * Currently, only custom emoji entities are allowed.
      */
     public @Nullable ParseMode questionParseMode() {
         return questionParseMode;
@@ -309,14 +338,14 @@ public final class SendPoll implements TelegramMethod<Message> {
 
     /**
      * A JSON-serialized list of special entities that appear in the poll question. It can be
-     * specified instead of question_parse_mode
+     * specified instead of question_parse_mode.
      */
     public @Nullable List<MessageEntity> questionEntities() {
         return questionEntities;
     }
 
     /**
-     * A JSON-serialized list of 2-12 answer options
+     * A JSON-serialized list of 1-12 answer options
      */
     public List<InputPollOption> options() {
         return options;
@@ -337,14 +366,14 @@ public final class SendPoll implements TelegramMethod<Message> {
     }
 
     /**
-     * Pass True, if the poll allows multiple answers, defaults to False
+     * Pass True if the poll allows multiple answers, defaults to False
      */
     public @Nullable Boolean allowsMultipleAnswers() {
         return allowsMultipleAnswers;
     }
 
     /**
-     * Pass True, if the poll allows to change chosen answer options, defaults to False for quizzes
+     * Pass True if the poll allows to change chosen answer options, defaults to False for quizzes
      * and to True for regular polls
      */
     public @Nullable Boolean allowsRevoting() {
@@ -352,14 +381,14 @@ public final class SendPoll implements TelegramMethod<Message> {
     }
 
     /**
-     * Pass True, if the poll options must be shown in random order
+     * Pass True if the poll options must be shown in random order
      */
     public @Nullable Boolean shuffleOptions() {
         return shuffleOptions;
     }
 
     /**
-     * Pass True, if answer options can be added to the poll after creation; not supported for
+     * Pass True if answer options can be added to the poll after creation; not supported for
      * anonymous polls and quizzes
      */
     public @Nullable Boolean allowAddingOptions() {
@@ -367,10 +396,28 @@ public final class SendPoll implements TelegramMethod<Message> {
     }
 
     /**
-     * Pass True, if poll results must be shown only after the poll closes
+     * Pass True if poll results must be shown only after the poll closes
      */
     public @Nullable Boolean hideResultsUntilCloses() {
         return hideResultsUntilCloses;
+    }
+
+    /**
+     * Pass True if voting is limited to users who have been members of the chat where the poll is
+     * being sent for more than 24 hours; for channel chats only
+     */
+    public @Nullable Boolean membersOnly() {
+        return membersOnly;
+    }
+
+    /**
+     * A JSON-serialized list of 0-12 two-letter ISO 3166-1 alpha-2 country codes indicating the
+     * countries from which users can vote in the poll; for channel chats only. Use 'FT' as a
+     * country code to allow users with anonymous numbers to vote. If omitted or empty, then users
+     * from any country can participate in the poll.
+     */
+    public @Nullable List<String> countryCodes() {
+        return countryCodes;
     }
 
     /**
@@ -398,10 +445,17 @@ public final class SendPoll implements TelegramMethod<Message> {
 
     /**
      * A JSON-serialized list of special entities that appear in the poll explanation. It can be
-     * specified instead of explanation_parse_mode
+     * specified instead of explanation_parse_mode.
      */
     public @Nullable List<MessageEntity> explanationEntities() {
         return explanationEntities;
+    }
+
+    /**
+     * Media added to the quiz explanation
+     */
+    public @Nullable InputPollMedia explanationMedia() {
+        return explanationMedia;
     }
 
     /**
@@ -450,6 +504,13 @@ public final class SendPoll implements TelegramMethod<Message> {
     }
 
     /**
+     * Media added to the poll description
+     */
+    public @Nullable InputPollMedia media() {
+        return media;
+    }
+
+    /**
      * Sends the message silently. Users will receive a notification with no sound.
      */
     public @Nullable Boolean disableNotification() {
@@ -465,7 +526,7 @@ public final class SendPoll implements TelegramMethod<Message> {
 
     /**
      * Pass True to allow up to 1000 messages per second, ignoring broadcasting limits for a fee of
-     * 0.1 Telegram Stars per message. The relevant Stars will be withdrawn from the bot's balance
+     * 0.1 Telegram Stars per message. The relevant Stars will be withdrawn from the bot's balance.
      */
     public @Nullable Boolean allowPaidBroadcast() {
         return allowPaidBroadcast;
@@ -487,130 +548,146 @@ public final class SendPoll implements TelegramMethod<Message> {
 
     /**
      * Additional interface options. A JSON-serialized object for an inline keyboard, custom reply
-     * keyboard, instructions to remove a reply keyboard or to force a reply from the user
+     * keyboard, instructions to remove a reply keyboard or to force a reply from the user.
      */
     public @Nullable ReplyMarkup replyMarkup() {
         return replyMarkup;
     }
 
     public SendPoll withBusinessConnectionId(@Nullable String businessConnectionId) {
-        return new SendPoll(businessConnectionId, chatId, messageThreadId, question, questionParseMode, questionEntities, options, isAnonymous, type, allowsMultipleAnswers, allowsRevoting, shuffleOptions, allowAddingOptions, hideResultsUntilCloses, correctOptionIds, explanation, explanationParseMode, explanationEntities, openPeriod, closeDate, isClosed, description, descriptionParseMode, descriptionEntities, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, replyParameters, replyMarkup);
+        return new SendPoll(businessConnectionId, chatId, messageThreadId, question, questionParseMode, questionEntities, options, isAnonymous, type, allowsMultipleAnswers, allowsRevoting, shuffleOptions, allowAddingOptions, hideResultsUntilCloses, membersOnly, countryCodes, correctOptionIds, explanation, explanationParseMode, explanationEntities, explanationMedia, openPeriod, closeDate, isClosed, description, descriptionParseMode, descriptionEntities, media, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, replyParameters, replyMarkup);
     }
 
     public SendPoll withChatId(ChatId chatId) {
-        return new SendPoll(businessConnectionId, chatId, messageThreadId, question, questionParseMode, questionEntities, options, isAnonymous, type, allowsMultipleAnswers, allowsRevoting, shuffleOptions, allowAddingOptions, hideResultsUntilCloses, correctOptionIds, explanation, explanationParseMode, explanationEntities, openPeriod, closeDate, isClosed, description, descriptionParseMode, descriptionEntities, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, replyParameters, replyMarkup);
+        return new SendPoll(businessConnectionId, chatId, messageThreadId, question, questionParseMode, questionEntities, options, isAnonymous, type, allowsMultipleAnswers, allowsRevoting, shuffleOptions, allowAddingOptions, hideResultsUntilCloses, membersOnly, countryCodes, correctOptionIds, explanation, explanationParseMode, explanationEntities, explanationMedia, openPeriod, closeDate, isClosed, description, descriptionParseMode, descriptionEntities, media, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, replyParameters, replyMarkup);
     }
 
     public SendPoll withMessageThreadId(@Nullable Long messageThreadId) {
-        return new SendPoll(businessConnectionId, chatId, messageThreadId, question, questionParseMode, questionEntities, options, isAnonymous, type, allowsMultipleAnswers, allowsRevoting, shuffleOptions, allowAddingOptions, hideResultsUntilCloses, correctOptionIds, explanation, explanationParseMode, explanationEntities, openPeriod, closeDate, isClosed, description, descriptionParseMode, descriptionEntities, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, replyParameters, replyMarkup);
+        return new SendPoll(businessConnectionId, chatId, messageThreadId, question, questionParseMode, questionEntities, options, isAnonymous, type, allowsMultipleAnswers, allowsRevoting, shuffleOptions, allowAddingOptions, hideResultsUntilCloses, membersOnly, countryCodes, correctOptionIds, explanation, explanationParseMode, explanationEntities, explanationMedia, openPeriod, closeDate, isClosed, description, descriptionParseMode, descriptionEntities, media, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, replyParameters, replyMarkup);
     }
 
     public SendPoll withQuestion(String question) {
-        return new SendPoll(businessConnectionId, chatId, messageThreadId, question, questionParseMode, questionEntities, options, isAnonymous, type, allowsMultipleAnswers, allowsRevoting, shuffleOptions, allowAddingOptions, hideResultsUntilCloses, correctOptionIds, explanation, explanationParseMode, explanationEntities, openPeriod, closeDate, isClosed, description, descriptionParseMode, descriptionEntities, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, replyParameters, replyMarkup);
+        return new SendPoll(businessConnectionId, chatId, messageThreadId, question, questionParseMode, questionEntities, options, isAnonymous, type, allowsMultipleAnswers, allowsRevoting, shuffleOptions, allowAddingOptions, hideResultsUntilCloses, membersOnly, countryCodes, correctOptionIds, explanation, explanationParseMode, explanationEntities, explanationMedia, openPeriod, closeDate, isClosed, description, descriptionParseMode, descriptionEntities, media, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, replyParameters, replyMarkup);
     }
 
     public SendPoll withQuestionParseMode(@Nullable ParseMode questionParseMode) {
-        return new SendPoll(businessConnectionId, chatId, messageThreadId, question, questionParseMode, questionEntities, options, isAnonymous, type, allowsMultipleAnswers, allowsRevoting, shuffleOptions, allowAddingOptions, hideResultsUntilCloses, correctOptionIds, explanation, explanationParseMode, explanationEntities, openPeriod, closeDate, isClosed, description, descriptionParseMode, descriptionEntities, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, replyParameters, replyMarkup);
+        return new SendPoll(businessConnectionId, chatId, messageThreadId, question, questionParseMode, questionEntities, options, isAnonymous, type, allowsMultipleAnswers, allowsRevoting, shuffleOptions, allowAddingOptions, hideResultsUntilCloses, membersOnly, countryCodes, correctOptionIds, explanation, explanationParseMode, explanationEntities, explanationMedia, openPeriod, closeDate, isClosed, description, descriptionParseMode, descriptionEntities, media, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, replyParameters, replyMarkup);
     }
 
     public SendPoll withQuestionEntities(@Nullable List<MessageEntity> questionEntities) {
-        return new SendPoll(businessConnectionId, chatId, messageThreadId, question, questionParseMode, questionEntities, options, isAnonymous, type, allowsMultipleAnswers, allowsRevoting, shuffleOptions, allowAddingOptions, hideResultsUntilCloses, correctOptionIds, explanation, explanationParseMode, explanationEntities, openPeriod, closeDate, isClosed, description, descriptionParseMode, descriptionEntities, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, replyParameters, replyMarkup);
+        return new SendPoll(businessConnectionId, chatId, messageThreadId, question, questionParseMode, questionEntities, options, isAnonymous, type, allowsMultipleAnswers, allowsRevoting, shuffleOptions, allowAddingOptions, hideResultsUntilCloses, membersOnly, countryCodes, correctOptionIds, explanation, explanationParseMode, explanationEntities, explanationMedia, openPeriod, closeDate, isClosed, description, descriptionParseMode, descriptionEntities, media, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, replyParameters, replyMarkup);
     }
 
     public SendPoll withOptions(List<InputPollOption> options) {
-        return new SendPoll(businessConnectionId, chatId, messageThreadId, question, questionParseMode, questionEntities, options, isAnonymous, type, allowsMultipleAnswers, allowsRevoting, shuffleOptions, allowAddingOptions, hideResultsUntilCloses, correctOptionIds, explanation, explanationParseMode, explanationEntities, openPeriod, closeDate, isClosed, description, descriptionParseMode, descriptionEntities, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, replyParameters, replyMarkup);
+        return new SendPoll(businessConnectionId, chatId, messageThreadId, question, questionParseMode, questionEntities, options, isAnonymous, type, allowsMultipleAnswers, allowsRevoting, shuffleOptions, allowAddingOptions, hideResultsUntilCloses, membersOnly, countryCodes, correctOptionIds, explanation, explanationParseMode, explanationEntities, explanationMedia, openPeriod, closeDate, isClosed, description, descriptionParseMode, descriptionEntities, media, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, replyParameters, replyMarkup);
     }
 
     public SendPoll withIsAnonymous(@Nullable Boolean isAnonymous) {
-        return new SendPoll(businessConnectionId, chatId, messageThreadId, question, questionParseMode, questionEntities, options, isAnonymous, type, allowsMultipleAnswers, allowsRevoting, shuffleOptions, allowAddingOptions, hideResultsUntilCloses, correctOptionIds, explanation, explanationParseMode, explanationEntities, openPeriod, closeDate, isClosed, description, descriptionParseMode, descriptionEntities, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, replyParameters, replyMarkup);
+        return new SendPoll(businessConnectionId, chatId, messageThreadId, question, questionParseMode, questionEntities, options, isAnonymous, type, allowsMultipleAnswers, allowsRevoting, shuffleOptions, allowAddingOptions, hideResultsUntilCloses, membersOnly, countryCodes, correctOptionIds, explanation, explanationParseMode, explanationEntities, explanationMedia, openPeriod, closeDate, isClosed, description, descriptionParseMode, descriptionEntities, media, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, replyParameters, replyMarkup);
     }
 
     public SendPoll withType(@Nullable PollType type) {
-        return new SendPoll(businessConnectionId, chatId, messageThreadId, question, questionParseMode, questionEntities, options, isAnonymous, type, allowsMultipleAnswers, allowsRevoting, shuffleOptions, allowAddingOptions, hideResultsUntilCloses, correctOptionIds, explanation, explanationParseMode, explanationEntities, openPeriod, closeDate, isClosed, description, descriptionParseMode, descriptionEntities, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, replyParameters, replyMarkup);
+        return new SendPoll(businessConnectionId, chatId, messageThreadId, question, questionParseMode, questionEntities, options, isAnonymous, type, allowsMultipleAnswers, allowsRevoting, shuffleOptions, allowAddingOptions, hideResultsUntilCloses, membersOnly, countryCodes, correctOptionIds, explanation, explanationParseMode, explanationEntities, explanationMedia, openPeriod, closeDate, isClosed, description, descriptionParseMode, descriptionEntities, media, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, replyParameters, replyMarkup);
     }
 
     public SendPoll withAllowsMultipleAnswers(@Nullable Boolean allowsMultipleAnswers) {
-        return new SendPoll(businessConnectionId, chatId, messageThreadId, question, questionParseMode, questionEntities, options, isAnonymous, type, allowsMultipleAnswers, allowsRevoting, shuffleOptions, allowAddingOptions, hideResultsUntilCloses, correctOptionIds, explanation, explanationParseMode, explanationEntities, openPeriod, closeDate, isClosed, description, descriptionParseMode, descriptionEntities, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, replyParameters, replyMarkup);
+        return new SendPoll(businessConnectionId, chatId, messageThreadId, question, questionParseMode, questionEntities, options, isAnonymous, type, allowsMultipleAnswers, allowsRevoting, shuffleOptions, allowAddingOptions, hideResultsUntilCloses, membersOnly, countryCodes, correctOptionIds, explanation, explanationParseMode, explanationEntities, explanationMedia, openPeriod, closeDate, isClosed, description, descriptionParseMode, descriptionEntities, media, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, replyParameters, replyMarkup);
     }
 
     public SendPoll withAllowsRevoting(@Nullable Boolean allowsRevoting) {
-        return new SendPoll(businessConnectionId, chatId, messageThreadId, question, questionParseMode, questionEntities, options, isAnonymous, type, allowsMultipleAnswers, allowsRevoting, shuffleOptions, allowAddingOptions, hideResultsUntilCloses, correctOptionIds, explanation, explanationParseMode, explanationEntities, openPeriod, closeDate, isClosed, description, descriptionParseMode, descriptionEntities, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, replyParameters, replyMarkup);
+        return new SendPoll(businessConnectionId, chatId, messageThreadId, question, questionParseMode, questionEntities, options, isAnonymous, type, allowsMultipleAnswers, allowsRevoting, shuffleOptions, allowAddingOptions, hideResultsUntilCloses, membersOnly, countryCodes, correctOptionIds, explanation, explanationParseMode, explanationEntities, explanationMedia, openPeriod, closeDate, isClosed, description, descriptionParseMode, descriptionEntities, media, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, replyParameters, replyMarkup);
     }
 
     public SendPoll withShuffleOptions(@Nullable Boolean shuffleOptions) {
-        return new SendPoll(businessConnectionId, chatId, messageThreadId, question, questionParseMode, questionEntities, options, isAnonymous, type, allowsMultipleAnswers, allowsRevoting, shuffleOptions, allowAddingOptions, hideResultsUntilCloses, correctOptionIds, explanation, explanationParseMode, explanationEntities, openPeriod, closeDate, isClosed, description, descriptionParseMode, descriptionEntities, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, replyParameters, replyMarkup);
+        return new SendPoll(businessConnectionId, chatId, messageThreadId, question, questionParseMode, questionEntities, options, isAnonymous, type, allowsMultipleAnswers, allowsRevoting, shuffleOptions, allowAddingOptions, hideResultsUntilCloses, membersOnly, countryCodes, correctOptionIds, explanation, explanationParseMode, explanationEntities, explanationMedia, openPeriod, closeDate, isClosed, description, descriptionParseMode, descriptionEntities, media, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, replyParameters, replyMarkup);
     }
 
     public SendPoll withAllowAddingOptions(@Nullable Boolean allowAddingOptions) {
-        return new SendPoll(businessConnectionId, chatId, messageThreadId, question, questionParseMode, questionEntities, options, isAnonymous, type, allowsMultipleAnswers, allowsRevoting, shuffleOptions, allowAddingOptions, hideResultsUntilCloses, correctOptionIds, explanation, explanationParseMode, explanationEntities, openPeriod, closeDate, isClosed, description, descriptionParseMode, descriptionEntities, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, replyParameters, replyMarkup);
+        return new SendPoll(businessConnectionId, chatId, messageThreadId, question, questionParseMode, questionEntities, options, isAnonymous, type, allowsMultipleAnswers, allowsRevoting, shuffleOptions, allowAddingOptions, hideResultsUntilCloses, membersOnly, countryCodes, correctOptionIds, explanation, explanationParseMode, explanationEntities, explanationMedia, openPeriod, closeDate, isClosed, description, descriptionParseMode, descriptionEntities, media, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, replyParameters, replyMarkup);
     }
 
     public SendPoll withHideResultsUntilCloses(@Nullable Boolean hideResultsUntilCloses) {
-        return new SendPoll(businessConnectionId, chatId, messageThreadId, question, questionParseMode, questionEntities, options, isAnonymous, type, allowsMultipleAnswers, allowsRevoting, shuffleOptions, allowAddingOptions, hideResultsUntilCloses, correctOptionIds, explanation, explanationParseMode, explanationEntities, openPeriod, closeDate, isClosed, description, descriptionParseMode, descriptionEntities, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, replyParameters, replyMarkup);
+        return new SendPoll(businessConnectionId, chatId, messageThreadId, question, questionParseMode, questionEntities, options, isAnonymous, type, allowsMultipleAnswers, allowsRevoting, shuffleOptions, allowAddingOptions, hideResultsUntilCloses, membersOnly, countryCodes, correctOptionIds, explanation, explanationParseMode, explanationEntities, explanationMedia, openPeriod, closeDate, isClosed, description, descriptionParseMode, descriptionEntities, media, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, replyParameters, replyMarkup);
+    }
+
+    public SendPoll withMembersOnly(@Nullable Boolean membersOnly) {
+        return new SendPoll(businessConnectionId, chatId, messageThreadId, question, questionParseMode, questionEntities, options, isAnonymous, type, allowsMultipleAnswers, allowsRevoting, shuffleOptions, allowAddingOptions, hideResultsUntilCloses, membersOnly, countryCodes, correctOptionIds, explanation, explanationParseMode, explanationEntities, explanationMedia, openPeriod, closeDate, isClosed, description, descriptionParseMode, descriptionEntities, media, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, replyParameters, replyMarkup);
+    }
+
+    public SendPoll withCountryCodes(@Nullable List<String> countryCodes) {
+        return new SendPoll(businessConnectionId, chatId, messageThreadId, question, questionParseMode, questionEntities, options, isAnonymous, type, allowsMultipleAnswers, allowsRevoting, shuffleOptions, allowAddingOptions, hideResultsUntilCloses, membersOnly, countryCodes, correctOptionIds, explanation, explanationParseMode, explanationEntities, explanationMedia, openPeriod, closeDate, isClosed, description, descriptionParseMode, descriptionEntities, media, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, replyParameters, replyMarkup);
     }
 
     public SendPoll withCorrectOptionIds(@Nullable List<Long> correctOptionIds) {
-        return new SendPoll(businessConnectionId, chatId, messageThreadId, question, questionParseMode, questionEntities, options, isAnonymous, type, allowsMultipleAnswers, allowsRevoting, shuffleOptions, allowAddingOptions, hideResultsUntilCloses, correctOptionIds, explanation, explanationParseMode, explanationEntities, openPeriod, closeDate, isClosed, description, descriptionParseMode, descriptionEntities, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, replyParameters, replyMarkup);
+        return new SendPoll(businessConnectionId, chatId, messageThreadId, question, questionParseMode, questionEntities, options, isAnonymous, type, allowsMultipleAnswers, allowsRevoting, shuffleOptions, allowAddingOptions, hideResultsUntilCloses, membersOnly, countryCodes, correctOptionIds, explanation, explanationParseMode, explanationEntities, explanationMedia, openPeriod, closeDate, isClosed, description, descriptionParseMode, descriptionEntities, media, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, replyParameters, replyMarkup);
     }
 
     public SendPoll withExplanation(@Nullable String explanation) {
-        return new SendPoll(businessConnectionId, chatId, messageThreadId, question, questionParseMode, questionEntities, options, isAnonymous, type, allowsMultipleAnswers, allowsRevoting, shuffleOptions, allowAddingOptions, hideResultsUntilCloses, correctOptionIds, explanation, explanationParseMode, explanationEntities, openPeriod, closeDate, isClosed, description, descriptionParseMode, descriptionEntities, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, replyParameters, replyMarkup);
+        return new SendPoll(businessConnectionId, chatId, messageThreadId, question, questionParseMode, questionEntities, options, isAnonymous, type, allowsMultipleAnswers, allowsRevoting, shuffleOptions, allowAddingOptions, hideResultsUntilCloses, membersOnly, countryCodes, correctOptionIds, explanation, explanationParseMode, explanationEntities, explanationMedia, openPeriod, closeDate, isClosed, description, descriptionParseMode, descriptionEntities, media, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, replyParameters, replyMarkup);
     }
 
     public SendPoll withExplanationParseMode(@Nullable ParseMode explanationParseMode) {
-        return new SendPoll(businessConnectionId, chatId, messageThreadId, question, questionParseMode, questionEntities, options, isAnonymous, type, allowsMultipleAnswers, allowsRevoting, shuffleOptions, allowAddingOptions, hideResultsUntilCloses, correctOptionIds, explanation, explanationParseMode, explanationEntities, openPeriod, closeDate, isClosed, description, descriptionParseMode, descriptionEntities, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, replyParameters, replyMarkup);
+        return new SendPoll(businessConnectionId, chatId, messageThreadId, question, questionParseMode, questionEntities, options, isAnonymous, type, allowsMultipleAnswers, allowsRevoting, shuffleOptions, allowAddingOptions, hideResultsUntilCloses, membersOnly, countryCodes, correctOptionIds, explanation, explanationParseMode, explanationEntities, explanationMedia, openPeriod, closeDate, isClosed, description, descriptionParseMode, descriptionEntities, media, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, replyParameters, replyMarkup);
     }
 
     public SendPoll withExplanationEntities(@Nullable List<MessageEntity> explanationEntities) {
-        return new SendPoll(businessConnectionId, chatId, messageThreadId, question, questionParseMode, questionEntities, options, isAnonymous, type, allowsMultipleAnswers, allowsRevoting, shuffleOptions, allowAddingOptions, hideResultsUntilCloses, correctOptionIds, explanation, explanationParseMode, explanationEntities, openPeriod, closeDate, isClosed, description, descriptionParseMode, descriptionEntities, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, replyParameters, replyMarkup);
+        return new SendPoll(businessConnectionId, chatId, messageThreadId, question, questionParseMode, questionEntities, options, isAnonymous, type, allowsMultipleAnswers, allowsRevoting, shuffleOptions, allowAddingOptions, hideResultsUntilCloses, membersOnly, countryCodes, correctOptionIds, explanation, explanationParseMode, explanationEntities, explanationMedia, openPeriod, closeDate, isClosed, description, descriptionParseMode, descriptionEntities, media, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, replyParameters, replyMarkup);
+    }
+
+    public SendPoll withExplanationMedia(@Nullable InputPollMedia explanationMedia) {
+        return new SendPoll(businessConnectionId, chatId, messageThreadId, question, questionParseMode, questionEntities, options, isAnonymous, type, allowsMultipleAnswers, allowsRevoting, shuffleOptions, allowAddingOptions, hideResultsUntilCloses, membersOnly, countryCodes, correctOptionIds, explanation, explanationParseMode, explanationEntities, explanationMedia, openPeriod, closeDate, isClosed, description, descriptionParseMode, descriptionEntities, media, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, replyParameters, replyMarkup);
     }
 
     public SendPoll withOpenPeriod(@Nullable Long openPeriod) {
-        return new SendPoll(businessConnectionId, chatId, messageThreadId, question, questionParseMode, questionEntities, options, isAnonymous, type, allowsMultipleAnswers, allowsRevoting, shuffleOptions, allowAddingOptions, hideResultsUntilCloses, correctOptionIds, explanation, explanationParseMode, explanationEntities, openPeriod, closeDate, isClosed, description, descriptionParseMode, descriptionEntities, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, replyParameters, replyMarkup);
+        return new SendPoll(businessConnectionId, chatId, messageThreadId, question, questionParseMode, questionEntities, options, isAnonymous, type, allowsMultipleAnswers, allowsRevoting, shuffleOptions, allowAddingOptions, hideResultsUntilCloses, membersOnly, countryCodes, correctOptionIds, explanation, explanationParseMode, explanationEntities, explanationMedia, openPeriod, closeDate, isClosed, description, descriptionParseMode, descriptionEntities, media, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, replyParameters, replyMarkup);
     }
 
     public SendPoll withCloseDate(@Nullable Long closeDate) {
-        return new SendPoll(businessConnectionId, chatId, messageThreadId, question, questionParseMode, questionEntities, options, isAnonymous, type, allowsMultipleAnswers, allowsRevoting, shuffleOptions, allowAddingOptions, hideResultsUntilCloses, correctOptionIds, explanation, explanationParseMode, explanationEntities, openPeriod, closeDate, isClosed, description, descriptionParseMode, descriptionEntities, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, replyParameters, replyMarkup);
+        return new SendPoll(businessConnectionId, chatId, messageThreadId, question, questionParseMode, questionEntities, options, isAnonymous, type, allowsMultipleAnswers, allowsRevoting, shuffleOptions, allowAddingOptions, hideResultsUntilCloses, membersOnly, countryCodes, correctOptionIds, explanation, explanationParseMode, explanationEntities, explanationMedia, openPeriod, closeDate, isClosed, description, descriptionParseMode, descriptionEntities, media, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, replyParameters, replyMarkup);
     }
 
     public SendPoll withIsClosed(@Nullable Boolean isClosed) {
-        return new SendPoll(businessConnectionId, chatId, messageThreadId, question, questionParseMode, questionEntities, options, isAnonymous, type, allowsMultipleAnswers, allowsRevoting, shuffleOptions, allowAddingOptions, hideResultsUntilCloses, correctOptionIds, explanation, explanationParseMode, explanationEntities, openPeriod, closeDate, isClosed, description, descriptionParseMode, descriptionEntities, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, replyParameters, replyMarkup);
+        return new SendPoll(businessConnectionId, chatId, messageThreadId, question, questionParseMode, questionEntities, options, isAnonymous, type, allowsMultipleAnswers, allowsRevoting, shuffleOptions, allowAddingOptions, hideResultsUntilCloses, membersOnly, countryCodes, correctOptionIds, explanation, explanationParseMode, explanationEntities, explanationMedia, openPeriod, closeDate, isClosed, description, descriptionParseMode, descriptionEntities, media, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, replyParameters, replyMarkup);
     }
 
     public SendPoll withDescription(@Nullable String description) {
-        return new SendPoll(businessConnectionId, chatId, messageThreadId, question, questionParseMode, questionEntities, options, isAnonymous, type, allowsMultipleAnswers, allowsRevoting, shuffleOptions, allowAddingOptions, hideResultsUntilCloses, correctOptionIds, explanation, explanationParseMode, explanationEntities, openPeriod, closeDate, isClosed, description, descriptionParseMode, descriptionEntities, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, replyParameters, replyMarkup);
+        return new SendPoll(businessConnectionId, chatId, messageThreadId, question, questionParseMode, questionEntities, options, isAnonymous, type, allowsMultipleAnswers, allowsRevoting, shuffleOptions, allowAddingOptions, hideResultsUntilCloses, membersOnly, countryCodes, correctOptionIds, explanation, explanationParseMode, explanationEntities, explanationMedia, openPeriod, closeDate, isClosed, description, descriptionParseMode, descriptionEntities, media, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, replyParameters, replyMarkup);
     }
 
     public SendPoll withDescriptionParseMode(@Nullable ParseMode descriptionParseMode) {
-        return new SendPoll(businessConnectionId, chatId, messageThreadId, question, questionParseMode, questionEntities, options, isAnonymous, type, allowsMultipleAnswers, allowsRevoting, shuffleOptions, allowAddingOptions, hideResultsUntilCloses, correctOptionIds, explanation, explanationParseMode, explanationEntities, openPeriod, closeDate, isClosed, description, descriptionParseMode, descriptionEntities, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, replyParameters, replyMarkup);
+        return new SendPoll(businessConnectionId, chatId, messageThreadId, question, questionParseMode, questionEntities, options, isAnonymous, type, allowsMultipleAnswers, allowsRevoting, shuffleOptions, allowAddingOptions, hideResultsUntilCloses, membersOnly, countryCodes, correctOptionIds, explanation, explanationParseMode, explanationEntities, explanationMedia, openPeriod, closeDate, isClosed, description, descriptionParseMode, descriptionEntities, media, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, replyParameters, replyMarkup);
     }
 
     public SendPoll withDescriptionEntities(@Nullable List<MessageEntity> descriptionEntities) {
-        return new SendPoll(businessConnectionId, chatId, messageThreadId, question, questionParseMode, questionEntities, options, isAnonymous, type, allowsMultipleAnswers, allowsRevoting, shuffleOptions, allowAddingOptions, hideResultsUntilCloses, correctOptionIds, explanation, explanationParseMode, explanationEntities, openPeriod, closeDate, isClosed, description, descriptionParseMode, descriptionEntities, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, replyParameters, replyMarkup);
+        return new SendPoll(businessConnectionId, chatId, messageThreadId, question, questionParseMode, questionEntities, options, isAnonymous, type, allowsMultipleAnswers, allowsRevoting, shuffleOptions, allowAddingOptions, hideResultsUntilCloses, membersOnly, countryCodes, correctOptionIds, explanation, explanationParseMode, explanationEntities, explanationMedia, openPeriod, closeDate, isClosed, description, descriptionParseMode, descriptionEntities, media, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, replyParameters, replyMarkup);
+    }
+
+    public SendPoll withMedia(@Nullable InputPollMedia media) {
+        return new SendPoll(businessConnectionId, chatId, messageThreadId, question, questionParseMode, questionEntities, options, isAnonymous, type, allowsMultipleAnswers, allowsRevoting, shuffleOptions, allowAddingOptions, hideResultsUntilCloses, membersOnly, countryCodes, correctOptionIds, explanation, explanationParseMode, explanationEntities, explanationMedia, openPeriod, closeDate, isClosed, description, descriptionParseMode, descriptionEntities, media, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, replyParameters, replyMarkup);
     }
 
     public SendPoll withDisableNotification(@Nullable Boolean disableNotification) {
-        return new SendPoll(businessConnectionId, chatId, messageThreadId, question, questionParseMode, questionEntities, options, isAnonymous, type, allowsMultipleAnswers, allowsRevoting, shuffleOptions, allowAddingOptions, hideResultsUntilCloses, correctOptionIds, explanation, explanationParseMode, explanationEntities, openPeriod, closeDate, isClosed, description, descriptionParseMode, descriptionEntities, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, replyParameters, replyMarkup);
+        return new SendPoll(businessConnectionId, chatId, messageThreadId, question, questionParseMode, questionEntities, options, isAnonymous, type, allowsMultipleAnswers, allowsRevoting, shuffleOptions, allowAddingOptions, hideResultsUntilCloses, membersOnly, countryCodes, correctOptionIds, explanation, explanationParseMode, explanationEntities, explanationMedia, openPeriod, closeDate, isClosed, description, descriptionParseMode, descriptionEntities, media, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, replyParameters, replyMarkup);
     }
 
     public SendPoll withProtectContent(@Nullable Boolean protectContent) {
-        return new SendPoll(businessConnectionId, chatId, messageThreadId, question, questionParseMode, questionEntities, options, isAnonymous, type, allowsMultipleAnswers, allowsRevoting, shuffleOptions, allowAddingOptions, hideResultsUntilCloses, correctOptionIds, explanation, explanationParseMode, explanationEntities, openPeriod, closeDate, isClosed, description, descriptionParseMode, descriptionEntities, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, replyParameters, replyMarkup);
+        return new SendPoll(businessConnectionId, chatId, messageThreadId, question, questionParseMode, questionEntities, options, isAnonymous, type, allowsMultipleAnswers, allowsRevoting, shuffleOptions, allowAddingOptions, hideResultsUntilCloses, membersOnly, countryCodes, correctOptionIds, explanation, explanationParseMode, explanationEntities, explanationMedia, openPeriod, closeDate, isClosed, description, descriptionParseMode, descriptionEntities, media, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, replyParameters, replyMarkup);
     }
 
     public SendPoll withAllowPaidBroadcast(@Nullable Boolean allowPaidBroadcast) {
-        return new SendPoll(businessConnectionId, chatId, messageThreadId, question, questionParseMode, questionEntities, options, isAnonymous, type, allowsMultipleAnswers, allowsRevoting, shuffleOptions, allowAddingOptions, hideResultsUntilCloses, correctOptionIds, explanation, explanationParseMode, explanationEntities, openPeriod, closeDate, isClosed, description, descriptionParseMode, descriptionEntities, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, replyParameters, replyMarkup);
+        return new SendPoll(businessConnectionId, chatId, messageThreadId, question, questionParseMode, questionEntities, options, isAnonymous, type, allowsMultipleAnswers, allowsRevoting, shuffleOptions, allowAddingOptions, hideResultsUntilCloses, membersOnly, countryCodes, correctOptionIds, explanation, explanationParseMode, explanationEntities, explanationMedia, openPeriod, closeDate, isClosed, description, descriptionParseMode, descriptionEntities, media, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, replyParameters, replyMarkup);
     }
 
     public SendPoll withMessageEffectId(@Nullable String messageEffectId) {
-        return new SendPoll(businessConnectionId, chatId, messageThreadId, question, questionParseMode, questionEntities, options, isAnonymous, type, allowsMultipleAnswers, allowsRevoting, shuffleOptions, allowAddingOptions, hideResultsUntilCloses, correctOptionIds, explanation, explanationParseMode, explanationEntities, openPeriod, closeDate, isClosed, description, descriptionParseMode, descriptionEntities, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, replyParameters, replyMarkup);
+        return new SendPoll(businessConnectionId, chatId, messageThreadId, question, questionParseMode, questionEntities, options, isAnonymous, type, allowsMultipleAnswers, allowsRevoting, shuffleOptions, allowAddingOptions, hideResultsUntilCloses, membersOnly, countryCodes, correctOptionIds, explanation, explanationParseMode, explanationEntities, explanationMedia, openPeriod, closeDate, isClosed, description, descriptionParseMode, descriptionEntities, media, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, replyParameters, replyMarkup);
     }
 
     public SendPoll withReplyParameters(@Nullable ReplyParameters replyParameters) {
-        return new SendPoll(businessConnectionId, chatId, messageThreadId, question, questionParseMode, questionEntities, options, isAnonymous, type, allowsMultipleAnswers, allowsRevoting, shuffleOptions, allowAddingOptions, hideResultsUntilCloses, correctOptionIds, explanation, explanationParseMode, explanationEntities, openPeriod, closeDate, isClosed, description, descriptionParseMode, descriptionEntities, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, replyParameters, replyMarkup);
+        return new SendPoll(businessConnectionId, chatId, messageThreadId, question, questionParseMode, questionEntities, options, isAnonymous, type, allowsMultipleAnswers, allowsRevoting, shuffleOptions, allowAddingOptions, hideResultsUntilCloses, membersOnly, countryCodes, correctOptionIds, explanation, explanationParseMode, explanationEntities, explanationMedia, openPeriod, closeDate, isClosed, description, descriptionParseMode, descriptionEntities, media, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, replyParameters, replyMarkup);
     }
 
     public SendPoll withReplyMarkup(@Nullable ReplyMarkup replyMarkup) {
-        return new SendPoll(businessConnectionId, chatId, messageThreadId, question, questionParseMode, questionEntities, options, isAnonymous, type, allowsMultipleAnswers, allowsRevoting, shuffleOptions, allowAddingOptions, hideResultsUntilCloses, correctOptionIds, explanation, explanationParseMode, explanationEntities, openPeriod, closeDate, isClosed, description, descriptionParseMode, descriptionEntities, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, replyParameters, replyMarkup);
+        return new SendPoll(businessConnectionId, chatId, messageThreadId, question, questionParseMode, questionEntities, options, isAnonymous, type, allowsMultipleAnswers, allowsRevoting, shuffleOptions, allowAddingOptions, hideResultsUntilCloses, membersOnly, countryCodes, correctOptionIds, explanation, explanationParseMode, explanationEntities, explanationMedia, openPeriod, closeDate, isClosed, description, descriptionParseMode, descriptionEntities, media, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, replyParameters, replyMarkup);
     }
 
     @Override
@@ -636,16 +713,20 @@ public final class SendPoll implements TelegramMethod<Message> {
                 && Objects.equals(this.shuffleOptions, that.shuffleOptions)
                 && Objects.equals(this.allowAddingOptions, that.allowAddingOptions)
                 && Objects.equals(this.hideResultsUntilCloses, that.hideResultsUntilCloses)
+                && Objects.equals(this.membersOnly, that.membersOnly)
+                && Objects.equals(this.countryCodes, that.countryCodes)
                 && Objects.equals(this.correctOptionIds, that.correctOptionIds)
                 && Objects.equals(this.explanation, that.explanation)
                 && Objects.equals(this.explanationParseMode, that.explanationParseMode)
                 && Objects.equals(this.explanationEntities, that.explanationEntities)
+                && Objects.equals(this.explanationMedia, that.explanationMedia)
                 && Objects.equals(this.openPeriod, that.openPeriod)
                 && Objects.equals(this.closeDate, that.closeDate)
                 && Objects.equals(this.isClosed, that.isClosed)
                 && Objects.equals(this.description, that.description)
                 && Objects.equals(this.descriptionParseMode, that.descriptionParseMode)
                 && Objects.equals(this.descriptionEntities, that.descriptionEntities)
+                && Objects.equals(this.media, that.media)
                 && Objects.equals(this.disableNotification, that.disableNotification)
                 && Objects.equals(this.protectContent, that.protectContent)
                 && Objects.equals(this.allowPaidBroadcast, that.allowPaidBroadcast)
@@ -656,7 +737,7 @@ public final class SendPoll implements TelegramMethod<Message> {
 
     @Override
     public int hashCode() {
-        return Objects.hash(this.businessConnectionId, this.chatId, this.messageThreadId, this.question, this.questionParseMode, this.questionEntities, this.options, this.isAnonymous, this.type, this.allowsMultipleAnswers, this.allowsRevoting, this.shuffleOptions, this.allowAddingOptions, this.hideResultsUntilCloses, this.correctOptionIds, this.explanation, this.explanationParseMode, this.explanationEntities, this.openPeriod, this.closeDate, this.isClosed, this.description, this.descriptionParseMode, this.descriptionEntities, this.disableNotification, this.protectContent, this.allowPaidBroadcast, this.messageEffectId, this.replyParameters, this.replyMarkup);
+        return Objects.hash(this.businessConnectionId, this.chatId, this.messageThreadId, this.question, this.questionParseMode, this.questionEntities, this.options, this.isAnonymous, this.type, this.allowsMultipleAnswers, this.allowsRevoting, this.shuffleOptions, this.allowAddingOptions, this.hideResultsUntilCloses, this.membersOnly, this.countryCodes, this.correctOptionIds, this.explanation, this.explanationParseMode, this.explanationEntities, this.explanationMedia, this.openPeriod, this.closeDate, this.isClosed, this.description, this.descriptionParseMode, this.descriptionEntities, this.media, this.disableNotification, this.protectContent, this.allowPaidBroadcast, this.messageEffectId, this.replyParameters, this.replyMarkup);
     }
 
     @Override
@@ -675,16 +756,20 @@ public final class SendPoll implements TelegramMethod<Message> {
                 + ", shuffleOptions=" + this.shuffleOptions
                 + ", allowAddingOptions=" + this.allowAddingOptions
                 + ", hideResultsUntilCloses=" + this.hideResultsUntilCloses
+                + ", membersOnly=" + this.membersOnly
+                + ", countryCodes=" + this.countryCodes
                 + ", correctOptionIds=" + this.correctOptionIds
                 + ", explanation=" + this.explanation
                 + ", explanationParseMode=" + this.explanationParseMode
                 + ", explanationEntities=" + this.explanationEntities
+                + ", explanationMedia=" + this.explanationMedia
                 + ", openPeriod=" + this.openPeriod
                 + ", closeDate=" + this.closeDate
                 + ", isClosed=" + this.isClosed
                 + ", description=" + this.description
                 + ", descriptionParseMode=" + this.descriptionParseMode
                 + ", descriptionEntities=" + this.descriptionEntities
+                + ", media=" + this.media
                 + ", disableNotification=" + this.disableNotification
                 + ", protectContent=" + this.protectContent
                 + ", allowPaidBroadcast=" + this.allowPaidBroadcast

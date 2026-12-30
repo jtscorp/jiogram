@@ -5,6 +5,7 @@ import com.fasterxml.jackson.annotation.JsonAutoDetect.Visibility;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import io.jiogram.types.ChatId;
+import io.jiogram.types.EphemeralMessageParameters;
 import io.jiogram.types.Message;
 import io.jiogram.types.ReplyMarkup;
 import io.jiogram.types.ReplyParameters;
@@ -25,13 +26,16 @@ public final class SendContact implements TelegramMethod<Message> {
     private final @Nullable String businessConnectionId;
 
     @JsonProperty("chat_id")
-    private final ChatId chatId;
+    private final @Nullable ChatId chatId;
 
     @JsonProperty("message_thread_id")
     private final @Nullable Long messageThreadId;
 
     @JsonProperty("direct_messages_topic_id")
     private final @Nullable Long directMessagesTopicId;
+
+    @JsonProperty("ephemeral_message_parameters")
+    private final @Nullable EphemeralMessageParameters ephemeralMessageParameters;
 
     @JsonProperty("phone_number")
     private final String phoneNumber;
@@ -71,12 +75,15 @@ public final class SendContact implements TelegramMethod<Message> {
      *
      * @param businessConnectionId Unique identifier of the business connection on behalf of which
      *     the message will be sent
-     * @param chatId Unique identifier for the target chat or username of the target channel (in the
-     *     format &#64;channelusername)
+     * @param chatId Unique identifier for the target chat or username of the target bot,
+     *     supergroup, or channel in the format &#64;username; required unless the message is sent
+     *     as an ephemeral reply to a callback query
      * @param messageThreadId Unique identifier for the target message thread (topic) of a forum;
      *     for forum supergroups and private chats of bots with forum topic mode enabled only
      * @param directMessagesTopicId Identifier of the direct messages topic to which the message
      *     will be sent; required if the message is sent to a direct messages chat
+     * @param ephemeralMessageParameters A JSON-serialized object containing the parameters of the
+     *     ephemeral message to send
      * @param phoneNumber Contact's phone number
      * @param firstName Contact's first name
      * @param lastName Contact's last name
@@ -86,7 +93,7 @@ public final class SendContact implements TelegramMethod<Message> {
      * @param protectContent Protects the contents of the sent message from forwarding and saving
      * @param allowPaidBroadcast Pass True to allow up to 1000 messages per second, ignoring
      *     broadcasting limits for a fee of 0.1 Telegram Stars per message. The relevant Stars will
-     *     be withdrawn from the bot's balance
+     *     be withdrawn from the bot's balance.
      * @param messageEffectId Unique identifier of the message effect to be added to the message;
      *     for private chats only
      * @param suggestedPostParameters A JSON-serialized object containing the parameters of the
@@ -95,14 +102,15 @@ public final class SendContact implements TelegramMethod<Message> {
      * @param replyParameters Description of the message to reply to
      * @param replyMarkup Additional interface options. A JSON-serialized object for an inline
      *     keyboard, custom reply keyboard, instructions to remove a reply keyboard or to force a
-     *     reply from the user
+     *     reply from the user.
      */
     @JsonCreator
     public SendContact(
             @JsonProperty("business_connection_id") @Nullable String businessConnectionId,
-            @JsonProperty("chat_id") ChatId chatId,
+            @JsonProperty("chat_id") @Nullable ChatId chatId,
             @JsonProperty("message_thread_id") @Nullable Long messageThreadId,
             @JsonProperty("direct_messages_topic_id") @Nullable Long directMessagesTopicId,
+            @JsonProperty("ephemeral_message_parameters") @Nullable EphemeralMessageParameters ephemeralMessageParameters,
             @JsonProperty("phone_number") String phoneNumber,
             @JsonProperty("first_name") String firstName,
             @JsonProperty("last_name") @Nullable String lastName,
@@ -118,6 +126,7 @@ public final class SendContact implements TelegramMethod<Message> {
         this.chatId = chatId;
         this.messageThreadId = messageThreadId;
         this.directMessagesTopicId = directMessagesTopicId;
+        this.ephemeralMessageParameters = ephemeralMessageParameters;
         this.phoneNumber = phoneNumber;
         this.firstName = firstName;
         this.lastName = lastName;
@@ -141,8 +150,12 @@ public final class SendContact implements TelegramMethod<Message> {
         return "Message";
     }
 
+    public static SendContact of(String phoneNumber, String firstName) {
+        return new SendContact(null, null, null, null, null, phoneNumber, firstName, null, null, null, null, null, null, null, null, null);
+    }
+
     public static SendContact of(ChatId chatId, String phoneNumber, String firstName) {
-        return new SendContact(null, chatId, null, null, phoneNumber, firstName, null, null, null, null, null, null, null, null, null);
+        return new SendContact(null, chatId, null, null, null, phoneNumber, firstName, null, null, null, null, null, null, null, null, null);
     }
 
     /**
@@ -150,14 +163,14 @@ public final class SendContact implements TelegramMethod<Message> {
      * messages topic when it came from one.
      */
     public static SendContact answer(Message message, String phoneNumber, String firstName) {
-        return new SendContact(ReplyTarget.businessConnectionId(message), ReplyTarget.chatId(message), ReplyTarget.messageThreadId(message), ReplyTarget.directMessagesTopicId(message), phoneNumber, firstName, null, null, null, null, null, null, null, null, null);
+        return new SendContact(ReplyTarget.businessConnectionId(message), ReplyTarget.chatId(message), ReplyTarget.messageThreadId(message), ReplyTarget.directMessagesTopicId(message), null, phoneNumber, firstName, null, null, null, null, null, null, null, null, null);
     }
 
     /**
      * Like {@code answer}, as a reply to {@code message}.
      */
     public static SendContact reply(Message message, String phoneNumber, String firstName) {
-        return new SendContact(ReplyTarget.businessConnectionId(message), ReplyTarget.chatId(message), ReplyTarget.messageThreadId(message), ReplyTarget.directMessagesTopicId(message), phoneNumber, firstName, null, null, null, null, null, null, null, ReplyTarget.replyTo(message), null);
+        return new SendContact(ReplyTarget.businessConnectionId(message), ReplyTarget.chatId(message), ReplyTarget.messageThreadId(message), ReplyTarget.directMessagesTopicId(message), null, phoneNumber, firstName, null, null, null, null, null, null, null, ReplyTarget.replyTo(message), null);
     }
 
     /**
@@ -168,10 +181,11 @@ public final class SendContact implements TelegramMethod<Message> {
     }
 
     /**
-     * Unique identifier for the target chat or username of the target channel (in the format
-     * &#64;channelusername)
+     * Unique identifier for the target chat or username of the target bot, supergroup, or channel
+     * in the format &#64;username; required unless the message is sent as an ephemeral reply to a
+     * callback query
      */
-    public ChatId chatId() {
+    public @Nullable ChatId chatId() {
         return chatId;
     }
 
@@ -189,6 +203,13 @@ public final class SendContact implements TelegramMethod<Message> {
      */
     public @Nullable Long directMessagesTopicId() {
         return directMessagesTopicId;
+    }
+
+    /**
+     * A JSON-serialized object containing the parameters of the ephemeral message to send
+     */
+    public @Nullable EphemeralMessageParameters ephemeralMessageParameters() {
+        return ephemeralMessageParameters;
     }
 
     /**
@@ -235,7 +256,7 @@ public final class SendContact implements TelegramMethod<Message> {
 
     /**
      * Pass True to allow up to 1000 messages per second, ignoring broadcasting limits for a fee of
-     * 0.1 Telegram Stars per message. The relevant Stars will be withdrawn from the bot's balance
+     * 0.1 Telegram Stars per message. The relevant Stars will be withdrawn from the bot's balance.
      */
     public @Nullable Boolean allowPaidBroadcast() {
         return allowPaidBroadcast;
@@ -266,70 +287,74 @@ public final class SendContact implements TelegramMethod<Message> {
 
     /**
      * Additional interface options. A JSON-serialized object for an inline keyboard, custom reply
-     * keyboard, instructions to remove a reply keyboard or to force a reply from the user
+     * keyboard, instructions to remove a reply keyboard or to force a reply from the user.
      */
     public @Nullable ReplyMarkup replyMarkup() {
         return replyMarkup;
     }
 
     public SendContact withBusinessConnectionId(@Nullable String businessConnectionId) {
-        return new SendContact(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, phoneNumber, firstName, lastName, vcard, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
+        return new SendContact(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, ephemeralMessageParameters, phoneNumber, firstName, lastName, vcard, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
     }
 
-    public SendContact withChatId(ChatId chatId) {
-        return new SendContact(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, phoneNumber, firstName, lastName, vcard, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
+    public SendContact withChatId(@Nullable ChatId chatId) {
+        return new SendContact(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, ephemeralMessageParameters, phoneNumber, firstName, lastName, vcard, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
     }
 
     public SendContact withMessageThreadId(@Nullable Long messageThreadId) {
-        return new SendContact(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, phoneNumber, firstName, lastName, vcard, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
+        return new SendContact(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, ephemeralMessageParameters, phoneNumber, firstName, lastName, vcard, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
     }
 
     public SendContact withDirectMessagesTopicId(@Nullable Long directMessagesTopicId) {
-        return new SendContact(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, phoneNumber, firstName, lastName, vcard, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
+        return new SendContact(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, ephemeralMessageParameters, phoneNumber, firstName, lastName, vcard, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
+    }
+
+    public SendContact withEphemeralMessageParameters(@Nullable EphemeralMessageParameters ephemeralMessageParameters) {
+        return new SendContact(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, ephemeralMessageParameters, phoneNumber, firstName, lastName, vcard, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
     }
 
     public SendContact withPhoneNumber(String phoneNumber) {
-        return new SendContact(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, phoneNumber, firstName, lastName, vcard, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
+        return new SendContact(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, ephemeralMessageParameters, phoneNumber, firstName, lastName, vcard, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
     }
 
     public SendContact withFirstName(String firstName) {
-        return new SendContact(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, phoneNumber, firstName, lastName, vcard, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
+        return new SendContact(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, ephemeralMessageParameters, phoneNumber, firstName, lastName, vcard, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
     }
 
     public SendContact withLastName(@Nullable String lastName) {
-        return new SendContact(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, phoneNumber, firstName, lastName, vcard, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
+        return new SendContact(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, ephemeralMessageParameters, phoneNumber, firstName, lastName, vcard, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
     }
 
     public SendContact withVcard(@Nullable String vcard) {
-        return new SendContact(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, phoneNumber, firstName, lastName, vcard, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
+        return new SendContact(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, ephemeralMessageParameters, phoneNumber, firstName, lastName, vcard, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
     }
 
     public SendContact withDisableNotification(@Nullable Boolean disableNotification) {
-        return new SendContact(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, phoneNumber, firstName, lastName, vcard, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
+        return new SendContact(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, ephemeralMessageParameters, phoneNumber, firstName, lastName, vcard, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
     }
 
     public SendContact withProtectContent(@Nullable Boolean protectContent) {
-        return new SendContact(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, phoneNumber, firstName, lastName, vcard, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
+        return new SendContact(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, ephemeralMessageParameters, phoneNumber, firstName, lastName, vcard, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
     }
 
     public SendContact withAllowPaidBroadcast(@Nullable Boolean allowPaidBroadcast) {
-        return new SendContact(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, phoneNumber, firstName, lastName, vcard, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
+        return new SendContact(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, ephemeralMessageParameters, phoneNumber, firstName, lastName, vcard, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
     }
 
     public SendContact withMessageEffectId(@Nullable String messageEffectId) {
-        return new SendContact(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, phoneNumber, firstName, lastName, vcard, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
+        return new SendContact(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, ephemeralMessageParameters, phoneNumber, firstName, lastName, vcard, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
     }
 
     public SendContact withSuggestedPostParameters(@Nullable SuggestedPostParameters suggestedPostParameters) {
-        return new SendContact(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, phoneNumber, firstName, lastName, vcard, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
+        return new SendContact(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, ephemeralMessageParameters, phoneNumber, firstName, lastName, vcard, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
     }
 
     public SendContact withReplyParameters(@Nullable ReplyParameters replyParameters) {
-        return new SendContact(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, phoneNumber, firstName, lastName, vcard, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
+        return new SendContact(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, ephemeralMessageParameters, phoneNumber, firstName, lastName, vcard, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
     }
 
     public SendContact withReplyMarkup(@Nullable ReplyMarkup replyMarkup) {
-        return new SendContact(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, phoneNumber, firstName, lastName, vcard, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
+        return new SendContact(businessConnectionId, chatId, messageThreadId, directMessagesTopicId, ephemeralMessageParameters, phoneNumber, firstName, lastName, vcard, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, suggestedPostParameters, replyParameters, replyMarkup);
     }
 
     @Override
@@ -345,6 +370,7 @@ public final class SendContact implements TelegramMethod<Message> {
                 && Objects.equals(this.chatId, that.chatId)
                 && Objects.equals(this.messageThreadId, that.messageThreadId)
                 && Objects.equals(this.directMessagesTopicId, that.directMessagesTopicId)
+                && Objects.equals(this.ephemeralMessageParameters, that.ephemeralMessageParameters)
                 && Objects.equals(this.phoneNumber, that.phoneNumber)
                 && Objects.equals(this.firstName, that.firstName)
                 && Objects.equals(this.lastName, that.lastName)
@@ -360,7 +386,7 @@ public final class SendContact implements TelegramMethod<Message> {
 
     @Override
     public int hashCode() {
-        return Objects.hash(this.businessConnectionId, this.chatId, this.messageThreadId, this.directMessagesTopicId, this.phoneNumber, this.firstName, this.lastName, this.vcard, this.disableNotification, this.protectContent, this.allowPaidBroadcast, this.messageEffectId, this.suggestedPostParameters, this.replyParameters, this.replyMarkup);
+        return Objects.hash(this.businessConnectionId, this.chatId, this.messageThreadId, this.directMessagesTopicId, this.ephemeralMessageParameters, this.phoneNumber, this.firstName, this.lastName, this.vcard, this.disableNotification, this.protectContent, this.allowPaidBroadcast, this.messageEffectId, this.suggestedPostParameters, this.replyParameters, this.replyMarkup);
     }
 
     @Override
@@ -369,6 +395,7 @@ public final class SendContact implements TelegramMethod<Message> {
                 + ", chatId=" + this.chatId
                 + ", messageThreadId=" + this.messageThreadId
                 + ", directMessagesTopicId=" + this.directMessagesTopicId
+                + ", ephemeralMessageParameters=" + this.ephemeralMessageParameters
                 + ", phoneNumber=" + this.phoneNumber
                 + ", firstName=" + this.firstName
                 + ", lastName=" + this.lastName

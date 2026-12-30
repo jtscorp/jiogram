@@ -43,12 +43,13 @@ public final class EditMessageReplyMarkup implements TelegramMethod<Message> {
      * @param businessConnectionId Unique identifier of the business connection on behalf of which
      *     the message to be edited was sent
      * @param chatId Required if inline_message_id is not specified. Unique identifier for the
-     *     target chat or username of the target channel (in the format &#64;channelusername)
+     *     target chat or username of the target bot, supergroup, or channel in the format
+     *     &#64;username.
      * @param messageId Required if inline_message_id is not specified. Identifier of the message to
-     *     edit
+     *     edit.
      * @param inlineMessageId Required if chat_id and message_id are not specified. Identifier of
-     *     the inline message
-     * @param replyMarkup A JSON-serialized object for an inline keyboard.
+     *     the inline message.
+     * @param replyMarkup A JSON-serialized object for an inline keyboard
      */
     @JsonCreator
     public EditMessageReplyMarkup(
@@ -88,28 +89,28 @@ public final class EditMessageReplyMarkup implements TelegramMethod<Message> {
 
     /**
      * Required if inline_message_id is not specified. Unique identifier for the target chat or
-     * username of the target channel (in the format &#64;channelusername)
+     * username of the target bot, supergroup, or channel in the format &#64;username.
      */
     public @Nullable ChatId chatId() {
         return chatId;
     }
 
     /**
-     * Required if inline_message_id is not specified. Identifier of the message to edit
+     * Required if inline_message_id is not specified. Identifier of the message to edit.
      */
     public @Nullable Long messageId() {
         return messageId;
     }
 
     /**
-     * Required if chat_id and message_id are not specified. Identifier of the inline message
+     * Required if chat_id and message_id are not specified. Identifier of the inline message.
      */
     public @Nullable String inlineMessageId() {
         return inlineMessageId;
     }
 
     /**
-     * A JSON-serialized object for an inline keyboard.
+     * A JSON-serialized object for an inline keyboard
      */
     public @Nullable InlineKeyboardMarkup replyMarkup() {
         return replyMarkup;

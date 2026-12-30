@@ -30,7 +30,7 @@ public final class DirectMessagesTopic {
      *     it. But it has at most 52 significant bits, so a 64-bit integer or double-precision float
      *     type are safe for storing this identifier.
      * @param user Information about the user that created the topic. Currently, it is always
-     *     present
+     *     present.
      */
     @JsonCreator
     public DirectMessagesTopic(
@@ -55,7 +55,7 @@ public final class DirectMessagesTopic {
     }
 
     /**
-     * Information about the user that created the topic. Currently, it is always present
+     * Information about the user that created the topic. Currently, it is always present.
      */
     public @Nullable User user() {
         return user;
