@@ -22,7 +22,7 @@ import org.jspecify.annotations.Nullable;
  * @param transferStarCount Number of Telegram Stars that must be paid to transfer the gift; omitted
  *     if the bot cannot transfer the gift
  * @param nextTransferDate Point in time (Unix timestamp) when the gift can be transferred. If it is
- *     in the past, then the gift can be transferred now
+ *     in the past, then the gift can be transferred now.
  * @see <a href="https://core.telegram.org/bots/api#ownedgiftunique">OwnedGiftUnique in the Bot API</a>
  */
 public record OwnedGiftUnique(

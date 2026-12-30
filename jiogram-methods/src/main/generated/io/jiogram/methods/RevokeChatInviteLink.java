@@ -11,8 +11,8 @@ import io.jiogram.types.TelegramMethod;
  * work and must have the appropriate administrator rights. Returns the revoked invite link as
  * ChatInviteLink object.
  *
- * @param chatId Unique identifier of the target chat or username of the target channel (in the
- *     format &#64;channelusername)
+ * @param chatId Unique identifier of the target chat or username of the target channel in the
+ *     format &#64;username
  * @param inviteLink The invite link to revoke
  * @see <a href="https://core.telegram.org/bots/api#revokechatinvitelink">revokeChatInviteLink in the Bot API</a>
  */

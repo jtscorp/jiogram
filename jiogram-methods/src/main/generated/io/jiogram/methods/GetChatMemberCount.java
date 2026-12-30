@@ -5,10 +5,10 @@ import io.jiogram.types.ChatId;
 import io.jiogram.types.TelegramMethod;
 
 /**
- * Use this method to get the number of members in a chat. Returns Int on success.
+ * Use this method to get the number of members in a chat. Returns Integer on success.
  *
  * @param chatId Unique identifier for the target chat or username of the target supergroup or
- *     channel (in the format &#64;channelusername)
+ *     channel in the format &#64;username
  * @see <a href="https://core.telegram.org/bots/api#getchatmembercount">getChatMemberCount in the Bot API</a>
  */
 public record GetChatMemberCount(
@@ -22,7 +22,7 @@ public record GetChatMemberCount(
 
     @Override
     public String apiReturnType() {
-        return "Int";
+        return "Integer";
     }
 
     public GetChatMemberCount withChatId(ChatId chatId) {

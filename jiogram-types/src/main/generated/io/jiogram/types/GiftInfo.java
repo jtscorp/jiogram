@@ -23,7 +23,7 @@ import org.jspecify.annotations.Nullable;
  * @param isPrivate True, if the sender and gift text are shown only to the gift receiver;
  *     otherwise, everyone will be able to see them
  * @param uniqueGiftNumber Unique number reserved for this gift when upgraded. See the number field
- *     in UniqueGift
+ *     in UniqueGift.
  * @see <a href="https://core.telegram.org/bots/api#giftinfo">GiftInfo in the Bot API</a>
  */
 public record GiftInfo(

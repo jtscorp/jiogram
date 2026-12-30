@@ -9,8 +9,8 @@ import io.jiogram.types.TelegramMethod;
  * administrator in the chat for this to work and must have the can_pin_messages administrator right
  * in the supergroup. Returns True on success.
  *
- * @param chatId Unique identifier for the target chat or username of the target supergroup (in the
- *     format &#64;supergroupusername)
+ * @param chatId Unique identifier for the target chat or username of the target supergroup in the
+ *     format &#64;username
  * @see <a href="https://core.telegram.org/bots/api#unpinallgeneralforumtopicmessages">unpinAllGeneralForumTopicMessages in the Bot API</a>
  */
 public record UnpinAllGeneralForumTopicMessages(

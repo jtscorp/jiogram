@@ -9,8 +9,8 @@ import io.jiogram.types.UserChatBoosts;
  * Use this method to get the list of boosts added to a chat by a user. Requires administrator
  * rights in the chat. Returns a UserChatBoosts object.
  *
- * @param chatId Unique identifier for the chat or username of the channel (in the format
- *     &#64;channelusername)
+ * @param chatId Unique identifier for the chat or username of the channel in the format
+ *     &#64;username
  * @param userId Unique identifier of the target user
  * @see <a href="https://core.telegram.org/bots/api#getuserchatboosts">getUserChatBoosts in the Bot API</a>
  */

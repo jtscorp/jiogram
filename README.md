@@ -28,7 +28,7 @@ U Pythondagi qulay aiogram libini, annotationlarga asoslangan handler modelini J
 ```groovy
 plugins {
     id 'java'
-    id 'org.springframework.boot' version '3.5.3'
+    id 'org.springframework.boot' version '3.5.16'
     id 'io.spring.dependency-management' version '1.1.7'
 }
 
@@ -191,7 +191,7 @@ I adapted aiogram's convenient, annotation-driven handler model to Java/Spring; 
 ```groovy
 plugins {
     id 'java'
-    id 'org.springframework.boot' version '3.5.3'
+    id 'org.springframework.boot' version '3.5.16'
     id 'io.spring.dependency-management' version '1.1.7'
 }
 

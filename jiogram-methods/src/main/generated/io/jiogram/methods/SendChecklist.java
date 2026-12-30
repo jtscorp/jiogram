@@ -1,6 +1,7 @@
 package io.jiogram.methods;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
+import io.jiogram.types.ChatId;
 import io.jiogram.types.InlineKeyboardMarkup;
 import io.jiogram.types.InputChecklist;
 import io.jiogram.types.Message;
@@ -14,7 +15,8 @@ import org.jspecify.annotations.Nullable;
  *
  * @param businessConnectionId Unique identifier of the business connection on behalf of which the
  *     message will be sent
- * @param chatId Unique identifier for the target chat
+ * @param chatId Unique identifier for the target chat or username of the target bot in the format
+ *     &#64;username
  * @param checklist A JSON-serialized object for the checklist to send
  * @param disableNotification Sends the message silently. Users will receive a notification with no
  *     sound.
@@ -26,7 +28,7 @@ import org.jspecify.annotations.Nullable;
  */
 public record SendChecklist(
     @JsonProperty("business_connection_id") String businessConnectionId,
-    @JsonProperty("chat_id") long chatId,
+    @JsonProperty("chat_id") ChatId chatId,
     @JsonProperty("checklist") InputChecklist checklist,
     @JsonProperty("disable_notification") @Nullable Boolean disableNotification,
     @JsonProperty("protect_content") @Nullable Boolean protectContent,
@@ -45,7 +47,7 @@ public record SendChecklist(
         return "Message";
     }
 
-    public static SendChecklist of(String businessConnectionId, long chatId, InputChecklist checklist) {
+    public static SendChecklist of(String businessConnectionId, ChatId chatId, InputChecklist checklist) {
         return new SendChecklist(businessConnectionId, chatId, checklist, null, null, null, null, null);
     }
 
@@ -53,7 +55,7 @@ public record SendChecklist(
         return new SendChecklist(businessConnectionId, chatId, checklist, disableNotification, protectContent, messageEffectId, replyParameters, replyMarkup);
     }
 
-    public SendChecklist withChatId(long chatId) {
+    public SendChecklist withChatId(ChatId chatId) {
         return new SendChecklist(businessConnectionId, chatId, checklist, disableNotification, protectContent, messageEffectId, replyParameters, replyMarkup);
     }
 

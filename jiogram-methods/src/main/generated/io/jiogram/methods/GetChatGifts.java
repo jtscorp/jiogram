@@ -9,8 +9,8 @@ import org.jspecify.annotations.Nullable;
 /**
  * Returns the gifts owned by a chat. Returns OwnedGifts on success.
  *
- * @param chatId Unique identifier for the target chat or username of the target channel (in the
- *     format &#64;channelusername)
+ * @param chatId Unique identifier for the target chat or username of the target channel in the
+ *     format &#64;username
  * @param excludeUnsaved Pass True to exclude gifts that aren't saved to the chat's profile page.
  *     Always True, unless the bot has the can_post_messages administrator right in the channel.
  * @param excludeSaved Pass True to exclude gifts that are saved to the chat's profile page. Always
@@ -28,7 +28,7 @@ import org.jspecify.annotations.Nullable;
  *     applied before pagination.
  * @param offset Offset of the first entry to return as received from the previous request; use an
  *     empty string to get the first chunk of results
- * @param limit The maximum number of gifts to be returned; 1-100. Defaults to 100
+ * @param limit The maximum number of gifts to be returned; 1-100. Defaults to 100.
  * @see <a href="https://core.telegram.org/bots/api#getchatgifts">getChatGifts in the Bot API</a>
  */
 public record GetChatGifts(

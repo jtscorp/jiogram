@@ -7,7 +7,7 @@ import org.jspecify.annotations.Nullable;
 /**
  * This object represents a venue.
  *
- * @param location Venue location. Can't be a live location
+ * @param location Venue location. Can't be a live location.
  * @param title Name of the venue
  * @param address Address of the venue
  * @param foursquareId Foursquare identifier of the venue

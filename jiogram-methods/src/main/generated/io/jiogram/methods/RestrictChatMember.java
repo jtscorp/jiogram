@@ -11,8 +11,8 @@ import org.jspecify.annotations.Nullable;
  * supergroup for this to work and must have the appropriate administrator rights. Pass True for all
  * permissions to lift restrictions from a user. Returns True on success.
  *
- * @param chatId Unique identifier for the target chat or username of the target supergroup (in the
- *     format &#64;supergroupusername)
+ * @param chatId Unique identifier for the target chat or username of the target supergroup in the
+ *     format &#64;username
  * @param userId Unique identifier of the target user
  * @param permissions A JSON-serialized object for new user permissions
  * @param useIndependentChatPermissions Pass True if chat permissions are set independently.
@@ -22,7 +22,7 @@ import org.jspecify.annotations.Nullable;
  *     will imply the can_send_messages permission.
  * @param untilDate Date when restrictions will be lifted for the user; Unix time. If user is
  *     restricted for more than 366 days or less than 30 seconds from the current time, they are
- *     considered to be restricted forever
+ *     considered to be restricted forever.
  * @see <a href="https://core.telegram.org/bots/api#restrictchatmember">restrictChatMember in the Bot API</a>
  */
 public record RestrictChatMember(

@@ -12,8 +12,8 @@ import org.jspecify.annotations.Nullable;
  * editChatSubscriptionInviteLink or revoked using the method revokeChatInviteLink. Returns the new
  * invite link as a ChatInviteLink object.
  *
- * @param chatId Unique identifier for the target channel chat or username of the target channel (in
- *     the format &#64;channelusername)
+ * @param chatId Unique identifier for the target channel chat or username of the target channel in
+ *     the format &#64;username
  * @param name Invite link name; 0-32 characters
  * @param subscriptionPeriod The number of seconds the subscription will be active for before the
  *     next payment. Currently, it must always be 2592000 (30 days).

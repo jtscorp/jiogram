@@ -11,10 +11,10 @@ kod qaysi Java versiyasi uchun yozilganida va Spring chaqiriladigan bir nechta j
 
 | | sb2.x | sb3.x | main (sb4) |
 |---|---|---|---|
-| Spring Boot | 2.7.18 | 3.5.x | 4.0.x |
+| Spring Boot | 2.7.18 | 3.5.x | 4.2.x |
 | Java baseline | 11 | 17 | 25 |
-| Reactor | 3.4.x | 3.7.x | 3.8.x |
-| Jackson | 2.13 | 2.19 | 2.21 (Jackson 2, Boot 4ning default Jackson 3i emas) |
+| Reactor | 3.4.x | 3.7.x | 3.9.x |
+| Jackson | 2.21 | 2.21 | 3.1 (Jackson 3) |
 | Generate qilingan type va methodlar | record uslubidagi accessorlar, `equals`, `hashCode`, `toString` bilan final classlar | recordlar | recordlar |
 | Unionlar | interfacelar | sealed interfacelar | sealed interfacelar |
 | Blocking handlerlar (`telegram.handlers.virtual-threads`) | Java 21+ da virtual threadlar, aks holda bounded elastic pool | sb2.x bilan bir xil | virtual threadlar |
@@ -34,7 +34,7 @@ annotationProcessor 'uz.jtscorp.jiogram:jiogram-fsm-processor-sb2:0.2.1' // for 
 implementation 'uz.jtscorp.jiogram:jiogram-spring-boot-3-starter:0.2.1'
 annotationProcessor 'uz.jtscorp.jiogram:jiogram-fsm-processor-sb3:0.2.1'
 
-// Spring Boot 4.0.x
+// Spring Boot 4.2.x
 implementation 'uz.jtscorp.jiogram:jiogram-spring-boot-4-starter:0.2.1'
 annotationProcessor 'uz.jtscorp.jiogram:jiogram-fsm-processor-sb4:0.2.1'
 ```

@@ -10,9 +10,9 @@ import org.jspecify.annotations.Nullable;
  * granted requested rights in the chat if appropriate..
  *
  * @param requestId Signed 32-bit identifier of the request, which will be received back in the
- *     ChatShared object. Must be unique within the message
+ *     ChatShared object. Must be unique within the message.
  * @param chatIsChannel Pass True to request a channel chat, pass False to request a group or a
- *     supergroup chat.
+ *     supergroup chat
  * @param chatIsForum Pass True to request a forum supergroup, pass False to request a non-forum
  *     chat. If not specified, no additional restrictions are applied.
  * @param chatHasUsername Pass True to request a supergroup or a channel with a username, pass False

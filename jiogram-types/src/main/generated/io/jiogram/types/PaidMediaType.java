@@ -7,6 +7,7 @@ import com.fasterxml.jackson.annotation.JsonValue;
  * Discriminator values for PaidMedia.
  */
 public enum PaidMediaType {
+    LIVE_PHOTO("live_photo"),
     PHOTO("photo"),
     PREVIEW("preview"),
     VIDEO("video"),

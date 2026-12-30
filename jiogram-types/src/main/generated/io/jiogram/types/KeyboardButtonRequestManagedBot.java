@@ -8,9 +8,13 @@ import org.jspecify.annotations.Nullable;
  * created bot will be shared with the bot using the update managed_bot and a Message with the field
  * managed_bot_created.
  *
- * @param requestId Signed 32-bit identifier of the request. Must be unique within the message
+ * @param requestId Signed 32-bit identifier of the request. Must be unique within the message.
  * @param suggestedName Suggested name for the bot
- * @param suggestedUsername Suggested username for the bot
+ * @param suggestedUsername Suggested username for the bot. The username must end with 'bot'. If the
+ *     user creating the bot has a Telegram Premium subscription, then the username can also end
+ *     with 'agent', 'ai', 'app', 'game', or 'gay'; in this case, the username will be assigned to
+ *     the bot as a secondary username, and a regular username ending with 'bot' will be assigned to
+ *     the bot automatically.
  * @see <a href="https://core.telegram.org/bots/api#keyboardbuttonrequestmanagedbot">KeyboardButtonRequestManagedBot in the Bot API</a>
  */
 public record KeyboardButtonRequestManagedBot(

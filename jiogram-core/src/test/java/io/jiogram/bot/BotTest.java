@@ -176,23 +176,9 @@ class BotTest {
         var session = new StubTelegramSession();
         var defaults = new DefaultBotProperties(ParseMode.HTML, true, false);
         var bot = new Bot("123456789:ABCDEFghijklmnop", session, defaults);
-        var method = new SendMessage(
-            null,
-            ChatId.of(1L),
-            null,
-            null,
-            "hello",
-            ParseMode.MARKDOWN_V2,
-            null,
-            null,
-            null,
-            false,
-            null,
-            null,
-            null,
-            null,
-            null
-        );
+        var method = SendMessage.of(ChatId.of(1L), "hello")
+            .withParseMode(ParseMode.MARKDOWN_V2)
+            .withProtectContent(false);
 
         StepVerifier.create(bot.execute(method))
             .verifyComplete();

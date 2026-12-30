@@ -13,8 +13,8 @@ import org.jspecify.annotations.Nullable;
  *
  * @param businessConnectionId Unique identifier of the business connection on behalf of which the
  *     message will be unpinned
- * @param chatId Unique identifier for the target chat or username of the target channel (in the
- *     format &#64;channelusername)
+ * @param chatId Unique identifier for the target chat or username of the target channel in the
+ *     format &#64;username
  * @param messageId Identifier of the message to unpin. Required if business_connection_id is
  *     specified. If not specified, the most recent pinned message (by sending date) will be
  *     unpinned.

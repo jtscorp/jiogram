@@ -11,7 +11,7 @@ import org.jspecify.annotations.Nullable;
 /**
  * Represents a general file to be sent.
  *
- * @param type Type of the result, must be document
+ * @param type Type of the media, must be document
  * @param media File to send. Pass a file_id to send a file that exists on the Telegram servers
  *     (recommended), pass an HTTP URL for Telegram to get a file from the Internet, or pass
  *     'attach://&lt;file_attach_name&gt;' to upload a new one using multipart/form-data under
@@ -40,7 +40,7 @@ public record InputMediaDocument(
     @JsonProperty("parse_mode") @Nullable ParseMode parseMode,
     @JsonProperty("caption_entities") @Nullable List<MessageEntity> captionEntities,
     @JsonProperty("disable_content_type_detection") @Nullable Boolean disableContentTypeDetection
-) implements InputMedia {
+) implements InputMedia, InputPollMedia {
 
     public static InputMediaDocument of(InputFileOrString media) {
         return new InputMediaDocument(InputMediaType.DOCUMENT, media, null, null, null, null, null);

@@ -18,29 +18,13 @@ class FiltersTest {
     // -- Helper methods --
 
     static Message testMessage(String text) {
-        var chat = new Chat(1L, ChatType.PRIVATE, null, null, null, null, null, null);
-        return new Message(
-                1L, null, null, null, null, null, null, null,
-                0L, null, chat, null, null, null, null, null,
-                null, null, null, null, null, null, null, null,
-                null, null, null, null,
-                text,
-                null, null, null, null, null, null, null, null,
-                null, null, null, null, null, null, null, null,
-                null, null, null, null, null, null, null, null,
-                null, null, null, null, null, null, null, null,
-                null, null, null, null, null, null, null, null,
-                null, null, null, null, null, null, null, null,
-                null, null, null, null, null, null, null, null,
-                null, null, null, null, null, null, null, null,
-                null, null, null, null, null, null, null, null,
-                null, null, null, null, null, null, null, null, null
-        );
+        var chat = Chat.of(1L, ChatType.PRIVATE);
+        return Message.of(1L, 0L, chat).withText(text);
     }
 
     static CallbackQuery testCallback(String data) {
-        var user = new User(1L, false, "Test", null, null, null, null, null, null, null, null, null, null, null, null, null);
-        return new CallbackQuery("cb1", user, null, null, "instance", data, null);
+        var user = User.of(1L, false, "Test");
+        return CallbackQuery.of("cb1", user, "instance").withData(data);
     }
 
     // -- CommandFilter --

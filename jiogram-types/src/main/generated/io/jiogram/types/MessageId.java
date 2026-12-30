@@ -8,7 +8,7 @@ import com.fasterxml.jackson.annotation.JsonProperty;
  * @param messageId Unique message identifier. In specific instances (e.g., message containing a
  *     video sent to a big chat), the server might automatically schedule a message instead of
  *     sending it immediately. In such cases, this field will be 0 and the relevant message will be
- *     unusable until it is actually sent
+ *     unusable until it is actually sent.
  * @see <a href="https://core.telegram.org/bots/api#messageid">MessageId in the Bot API</a>
  */
 public record MessageId(
