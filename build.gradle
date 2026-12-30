@@ -23,8 +23,11 @@ subprojects {
     apply plugin: 'signing'
     apply plugin: 'io.spring.dependency-management'
 
-    // One BOM for every module: Jackson 2, Reactor, Spring and JUnit versions all come
-    // from Spring Boot, so tests run against the versions consumers get at runtime.
+    // One BOM for every module, with Jackson 2, Netty and Logback overridden to patched
+    // Java 11-compatible versions so consumers do not inherit vulnerable transitive jars.
+    ext['jackson-bom.version'] = findProperty('jacksonVersion')
+    ext['netty.version'] = findProperty('nettyVersion')
+    ext['logback.version'] = findProperty('logbackVersion')
     dependencyManagement {
         imports {
             mavenBom "org.springframework.boot:spring-boot-dependencies:${springBootVersion}"
