@@ -1,6 +1,6 @@
 plugins {
     id 'java'
-    id 'org.springframework.boot' version '3.5.3' apply false
+    id 'org.springframework.boot' version '3.5.16' apply false
     id 'io.spring.dependency-management' version '1.1.7' apply false
 }
 
@@ -23,8 +23,9 @@ subprojects {
     apply plugin: 'signing'
     apply plugin: 'io.spring.dependency-management'
 
-    // One BOM for every module: Jackson 2, Reactor, Spring and JUnit versions all come
-    // from Spring Boot, so tests run against the versions consumers get at runtime.
+    // One BOM for every module: Reactor, Spring and JUnit versions all come
+    // from Spring Boot, with Jackson 2 pinned to jacksonVersion (2.21.10+) for CVE fixes.
+    ext['jackson-bom.version'] = findProperty('jacksonVersion')
     dependencyManagement {
         imports {
             mavenBom "org.springframework.boot:spring-boot-dependencies:${springBootVersion}"

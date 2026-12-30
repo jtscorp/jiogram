@@ -11,9 +11,9 @@ import org.jspecify.annotations.Nullable;
  * @param suggestedPostMessage Message containing the suggested post. Note that the Message object
  *     in this field will not contain the reply_to_message field even if it itself is a reply.
  * @param currency Currency in which the payment was made. Currently, one of 'XTR' for Telegram
- *     Stars or 'TON' for toncoins
- * @param amount The amount of the currency that was received by the channel in nanotoncoins; for
- *     payments in toncoins only
+ *     Stars or 'TON' for TON grams.
+ * @param amount The amount of the currency that was received by the channel in nanograms; for
+ *     payments in TON grams only
  * @param starAmount The amount of Telegram Stars that was received by the channel; for payments in
  *     Telegram Stars only
  * @see <a href="https://core.telegram.org/bots/api#suggestedpostpaid">SuggestedPostPaid in the Bot API</a>

@@ -1,6 +1,6 @@
 plugins {
     id 'java'
-    id 'org.springframework.boot' version '3.5.3'
+    id 'org.springframework.boot' version '3.5.16'
     id 'io.spring.dependency-management' version '1.1.7'
 }
 
@@ -21,8 +21,8 @@ repositories {
 dependencies {
     // When building from the Jiogram source tree, use:
     // implementation project(':jiogram-spring-boot-starter')
-    implementation 'uz.jtscorp.jiogram:jiogram-spring-boot-3-starter:0.2.2-SNAPSHOT'
-    annotationProcessor 'uz.jtscorp.jiogram:jiogram-fsm-processor-sb3:0.2.2-SNAPSHOT'
+    implementation 'uz.jtscorp.jiogram:jiogram-spring-boot-3-starter:0.3.0-SNAPSHOT'
+    annotationProcessor 'uz.jtscorp.jiogram:jiogram-fsm-processor-sb3:0.3.0-SNAPSHOT'
 
     // Optional: keeps FSM state in Redis (telegram.fsm.storage=redis) so it survives restarts and
     // is shared between instances. Unused while the storage is "memory".

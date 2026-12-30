@@ -13,14 +13,14 @@ import org.jspecify.annotations.Nullable;
  *
  * @param title Title of the game
  * @param description Description of the game
- * @param photo Photo that will be displayed in the game message in chats.
+ * @param photo Photo that will be displayed in the game message in chats
  * @param text Brief description of the game or high scores included in the game message. Can be
  *     automatically edited to include current high scores for the game when the bot calls
  *     setGameScore, or manually edited using editMessageText. 0-4096 characters.
  * @param textEntities Special entities that appear in text, such as usernames, URLs, bot commands,
  *     etc.
  * @param animation Animation that will be displayed in the game message in chats. Upload via
- *     BotFather
+ *     BotFather.
  * @see <a href="https://core.telegram.org/bots/api#game">Game in the Bot API</a>
  */
 public record Game(

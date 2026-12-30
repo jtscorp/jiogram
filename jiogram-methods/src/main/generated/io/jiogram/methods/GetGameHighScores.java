@@ -15,10 +15,10 @@ import org.jspecify.annotations.Nullable;
  *
  * @param userId Target user id
  * @param chatId Required if inline_message_id is not specified. Unique identifier for the target
- *     chat
- * @param messageId Required if inline_message_id is not specified. Identifier of the sent message
+ *     chat.
+ * @param messageId Required if inline_message_id is not specified. Identifier of the sent message.
  * @param inlineMessageId Required if chat_id and message_id are not specified. Identifier of the
- *     inline message
+ *     inline message.
  * @see <a href="https://core.telegram.org/bots/api#getgamehighscores">getGameHighScores in the Bot API</a>
  */
 public record GetGameHighScores(

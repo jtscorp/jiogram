@@ -11,7 +11,7 @@ import org.jspecify.annotations.Nullable;
 /**
  * Represents an audio file to be treated as music to be sent.
  *
- * @param type Type of the result, must be audio
+ * @param type Type of the media, must be audio
  * @param media File to send. Pass a file_id to send a file that exists on the Telegram servers
  *     (recommended), pass an HTTP URL for Telegram to get a file from the Internet, or pass
  *     'attach://&lt;file_attach_name&gt;' to upload a new one using multipart/form-data under
@@ -42,7 +42,7 @@ public record InputMediaAudio(
     @JsonProperty("duration") @Nullable Long duration,
     @JsonProperty("performer") @Nullable String performer,
     @JsonProperty("title") @Nullable String title
-) implements InputMedia {
+) implements InputMedia, InputPollMedia {
 
     public static InputMediaAudio of(InputFileOrString media) {
         return new InputMediaAudio(InputMediaType.AUDIO, media, null, null, null, null, null, null, null);

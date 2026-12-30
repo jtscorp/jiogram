@@ -11,7 +11,7 @@ import org.jspecify.annotations.Nullable;
 /**
  * Represents an animation file (GIF or H.264/MPEG-4 AVC video without sound) to be sent.
  *
- * @param type Type of the result, must be animation
+ * @param type Type of the media, must be animation
  * @param media File to send. Pass a file_id to send a file that exists on the Telegram servers
  *     (recommended), pass an HTTP URL for Telegram to get a file from the Internet, or pass
  *     'attach://&lt;file_attach_name&gt;' to upload a new one using multipart/form-data under
@@ -27,7 +27,7 @@ import org.jspecify.annotations.Nullable;
  *     more details.
  * @param captionEntities List of special entities that appear in the caption, which can be
  *     specified instead of parse_mode
- * @param showCaptionAboveMedia Pass True, if the caption must be shown above the message media
+ * @param showCaptionAboveMedia Pass True if the caption must be shown above the message media
  * @param width Animation width
  * @param height Animation height
  * @param duration Animation duration in seconds
@@ -46,7 +46,7 @@ public record InputMediaAnimation(
     @JsonProperty("height") @Nullable Long height,
     @JsonProperty("duration") @Nullable Long duration,
     @JsonProperty("has_spoiler") @Nullable Boolean hasSpoiler
-) implements InputMedia {
+) implements InputMedia, InputPollMedia, InputPollOptionMedia {
 
     public static InputMediaAnimation of(InputFileOrString media) {
         return new InputMediaAnimation(InputMediaType.ANIMATION, media, null, null, null, null, null, null, null, null, null);

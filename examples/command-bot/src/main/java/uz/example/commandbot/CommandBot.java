@@ -47,7 +47,7 @@ public class CommandBot {
     @OnMessage
     @Command("settings")
     public Mono<Void> onSettings(Message message, Bot bot) {
-        var keyboard = new InlineKeyboardMarkup(List.of(
+        var keyboard = InlineKeyboardMarkup.of(List.of(
             List.of(
                 InlineKeyboardButton.of("Language").withCallbackData("settings_lang"),
                 InlineKeyboardButton.of("Notifications").withCallbackData("settings_notif")

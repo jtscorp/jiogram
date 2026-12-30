@@ -7,8 +7,8 @@ import org.jspecify.annotations.Nullable;
  * Upon receiving a message with this object, Telegram clients will display a reply interface to the
  * user (act as if the user has selected the bot's message and tapped 'Reply'). This can be
  * extremely useful if you want to create user-friendly step-by-step interfaces without having to
- * sacrifice privacy mode. Not supported in channels and for messages sent on behalf of a Telegram
- * Business account.
+ * sacrifice privacy mode. Not supported in channels and for messages sent on behalf of a user
+ * account.
  * <br>Example: A poll bot for groups runs in privacy mode (only receives commands, replies to its
  * messages and mentions). There could be two ways to create a new poll:
  * <br>Explain the user how to send a command with parameters (e.g. /newpoll question answer1
@@ -20,7 +20,7 @@ import org.jspecify.annotations.Nullable;
  * questions, it will receive the user's answers even if it only receives replies, commands and
  * mentions - without any extra work for the user.
  *
- * @param forceReply Shows reply interface to the user, as if they manually selected the bot's
+ * @param forceReply Shows reply interface to the user, as if they had manually selected the bot's
  *     message and tapped 'Reply'
  * @param inputFieldPlaceholder The placeholder to be shown in the input field when the reply is
  *     active; 1-64 characters

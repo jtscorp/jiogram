@@ -8,8 +8,8 @@ import io.jiogram.types.TelegramMethod;
  * Use this method to set a custom title for an administrator in a supergroup promoted by the bot.
  * Returns True on success.
  *
- * @param chatId Unique identifier for the target chat or username of the target supergroup (in the
- *     format &#64;supergroupusername)
+ * @param chatId Unique identifier for the target chat or username of the target supergroup in the
+ *     format &#64;username
  * @param userId Unique identifier of the target user
  * @param customTitle New custom title for the administrator; 0-16 characters, emoji are not allowed
  * @see <a href="https://core.telegram.org/bots/api#setchatadministratorcustomtitle">setChatAdministratorCustomTitle in the Bot API</a>

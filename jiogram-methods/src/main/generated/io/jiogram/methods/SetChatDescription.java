@@ -10,8 +10,8 @@ import org.jspecify.annotations.Nullable;
  * an administrator in the chat for this to work and must have the appropriate administrator rights.
  * Returns True on success.
  *
- * @param chatId Unique identifier for the target chat or username of the target channel (in the
- *     format &#64;channelusername)
+ * @param chatId Unique identifier for the target chat or username of the target channel in the
+ *     format &#64;username
  * @param description New chat description, 0-255 characters
  * @see <a href="https://core.telegram.org/bots/api#setchatdescription">setChatDescription in the Bot API</a>
  */

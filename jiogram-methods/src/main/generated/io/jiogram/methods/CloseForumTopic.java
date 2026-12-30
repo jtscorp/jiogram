@@ -9,8 +9,8 @@ import io.jiogram.types.TelegramMethod;
  * administrator in the chat for this to work and must have the can_manage_topics administrator
  * rights, unless it is the creator of the topic. Returns True on success.
  *
- * @param chatId Unique identifier for the target chat or username of the target supergroup (in the
- *     format &#64;supergroupusername)
+ * @param chatId Unique identifier for the target chat or username of the target supergroup in the
+ *     format &#64;username
  * @param messageThreadId Unique identifier for the target message thread of the forum topic
  * @see <a href="https://core.telegram.org/bots/api#closeforumtopic">closeForumTopic in the Bot API</a>
  */

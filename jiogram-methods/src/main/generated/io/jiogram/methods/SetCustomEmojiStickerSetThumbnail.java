@@ -9,7 +9,7 @@ import org.jspecify.annotations.Nullable;
  *
  * @param name Sticker set name
  * @param customEmojiId Custom emoji identifier of a sticker from the sticker set; pass an empty
- *     string to drop the thumbnail and use the first sticker as the thumbnail.
+ *     string to drop the thumbnail and use the first sticker as the thumbnail
  * @see <a href="https://core.telegram.org/bots/api#setcustomemojistickersetthumbnail">setCustomEmojiStickerSetThumbnail in the Bot API</a>
  */
 public record SetCustomEmojiStickerSetThumbnail(

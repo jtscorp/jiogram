@@ -14,8 +14,8 @@ import org.jspecify.annotations.Nullable;
 /**
  * Use this method to send invoices. On success, the sent Message is returned.
  *
- * @param chatId Unique identifier for the target chat or username of the target channel (in the
- *     format &#64;channelusername)
+ * @param chatId Unique identifier for the target chat or username of the target bot, supergroup, or
+ *     channel in the format &#64;username
  * @param messageThreadId Unique identifier for the target message thread (topic) of a forum; for
  *     forum supergroups and private chats of bots with forum topic mode enabled only
  * @param directMessagesTopicId Identifier of the direct messages topic to which the message will be
@@ -36,7 +36,7 @@ import org.jspecify.annotations.Nullable;
  *     145. See the exp parameter in currencies.json, it shows the number of digits past the decimal
  *     point for each currency (2 for the majority of currencies). Defaults to 0. Not supported for
  *     payments in Telegram Stars.
- * @param suggestedTipAmounts A JSON-serialized array of suggested amounts of tips in the smallest
+ * @param suggestedTipAmounts A JSON-serialized Array of suggested amounts of tips in the smallest
  *     units of the currency (integer, not float/double). At most 4 suggested tip amounts can be
  *     specified. The suggested tip amounts must be positive, passed in a strictly increased order
  *     and must not exceed max_tip_amount.
@@ -44,7 +44,7 @@ import org.jspecify.annotations.Nullable;
  *     message will have a Pay button, allowing multiple users to pay directly from the forwarded
  *     message, using the same invoice. If non-empty, forwarded copies of the sent message will have
  *     a URL button with a deep link to the bot (instead of a Pay button), with the value used as
- *     the start parameter
+ *     the start parameter.
  * @param providerData JSON-serialized data about the invoice, which will be shared with the payment
  *     provider. A detailed description of required fields should be provided by the payment
  *     provider.
@@ -72,7 +72,7 @@ import org.jspecify.annotations.Nullable;
  * @param protectContent Protects the contents of the sent message from forwarding and saving
  * @param allowPaidBroadcast Pass True to allow up to 1000 messages per second, ignoring
  *     broadcasting limits for a fee of 0.1 Telegram Stars per message. The relevant Stars will be
- *     withdrawn from the bot's balance
+ *     withdrawn from the bot's balance.
  * @param messageEffectId Unique identifier of the message effect to be added to the message; for
  *     private chats only
  * @param suggestedPostParameters A JSON-serialized object containing the parameters of the

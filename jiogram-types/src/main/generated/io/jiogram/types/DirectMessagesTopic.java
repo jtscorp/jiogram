@@ -11,7 +11,7 @@ import org.jspecify.annotations.Nullable;
  *     and some programming languages may have difficulty/silent defects in interpreting it. But it
  *     has at most 52 significant bits, so a 64-bit integer or double-precision float type are safe
  *     for storing this identifier.
- * @param user Information about the user that created the topic. Currently, it is always present
+ * @param user Information about the user that created the topic. Currently, it is always present.
  * @see <a href="https://core.telegram.org/bots/api#directmessagestopic">DirectMessagesTopic in the Bot API</a>
  */
 public record DirectMessagesTopic(

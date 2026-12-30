@@ -15,7 +15,7 @@ import java.util.List;
  * sure the user knows how to correct the issues.
  *
  * @param userId User identifier
- * @param errors A JSON-serialized array describing the errors
+ * @param errors A JSON-serialized Array describing the errors
  * @see <a href="https://core.telegram.org/bots/api#setpassportdataerrors">setPassportDataErrors in the Bot API</a>
  */
 public record SetPassportDataErrors(

@@ -21,11 +21,11 @@ tasks.withType(JavaCompile) {
 dependencies {
     implementation 'com.squareup:javapoet:1.13.0'
 
-    implementation 'com.fasterxml.jackson.core:jackson-databind:2.18.4'
-    implementation 'com.fasterxml.jackson.core:jackson-annotations:2.18.4'
-    implementation 'com.fasterxml.jackson.core:jackson-core:2.18.4'
+    implementation 'com.fasterxml.jackson.core:jackson-databind:2.21.10'
+    implementation 'com.fasterxml.jackson.core:jackson-annotations:2.21'
+    implementation 'com.fasterxml.jackson.core:jackson-core:2.21.10'
 
-    implementation 'org.jspecify:jspecify:1.0.0'
+    implementation 'org.jspecify:jspecify:1.0.1'
 
     testImplementation 'org.junit.jupiter:junit-jupiter:5.13.4'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'

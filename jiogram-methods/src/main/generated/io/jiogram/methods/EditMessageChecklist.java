@@ -1,6 +1,7 @@
 package io.jiogram.methods;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
+import io.jiogram.types.ChatId;
 import io.jiogram.types.InlineKeyboardMarkup;
 import io.jiogram.types.InputChecklist;
 import io.jiogram.types.Message;
@@ -13,7 +14,8 @@ import org.jspecify.annotations.Nullable;
  *
  * @param businessConnectionId Unique identifier of the business connection on behalf of which the
  *     message will be sent
- * @param chatId Unique identifier for the target chat
+ * @param chatId Unique identifier for the target chat or username of the target bot in the format
+ *     &#64;username
  * @param messageId Unique identifier for the target message
  * @param checklist A JSON-serialized object for the new checklist
  * @param replyMarkup A JSON-serialized object for the new inline keyboard for the message
@@ -21,7 +23,7 @@ import org.jspecify.annotations.Nullable;
  */
 public record EditMessageChecklist(
     @JsonProperty("business_connection_id") String businessConnectionId,
-    @JsonProperty("chat_id") long chatId,
+    @JsonProperty("chat_id") ChatId chatId,
     @JsonProperty("message_id") long messageId,
     @JsonProperty("checklist") InputChecklist checklist,
     @JsonProperty("reply_markup") @Nullable InlineKeyboardMarkup replyMarkup
@@ -37,7 +39,7 @@ public record EditMessageChecklist(
         return "Message";
     }
 
-    public static EditMessageChecklist of(String businessConnectionId, long chatId, long messageId, InputChecklist checklist) {
+    public static EditMessageChecklist of(String businessConnectionId, ChatId chatId, long messageId, InputChecklist checklist) {
         return new EditMessageChecklist(businessConnectionId, chatId, messageId, checklist, null);
     }
 
@@ -45,7 +47,7 @@ public record EditMessageChecklist(
         return new EditMessageChecklist(businessConnectionId, chatId, messageId, checklist, replyMarkup);
     }
 
-    public EditMessageChecklist withChatId(long chatId) {
+    public EditMessageChecklist withChatId(ChatId chatId) {
         return new EditMessageChecklist(businessConnectionId, chatId, messageId, checklist, replyMarkup);
     }
 
