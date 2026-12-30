@@ -31,7 +31,7 @@ public final class OwnedGifts {
      *
      * @param totalCount The total number of gifts owned by the user or the chat
      * @param gifts The list of gifts
-     * @param nextOffset Offset for the next request. If empty, then there are no more results
+     * @param nextOffset Offset for the next request. If empty, then there are no more results.
      */
     @JsonCreator
     public OwnedGifts(
@@ -62,7 +62,7 @@ public final class OwnedGifts {
     }
 
     /**
-     * Offset for the next request. If empty, then there are no more results
+     * Offset for the next request. If empty, then there are no more results.
      */
     public @Nullable String nextOffset() {
         return nextOffset;

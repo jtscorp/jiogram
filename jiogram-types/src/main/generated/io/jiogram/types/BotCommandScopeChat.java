@@ -26,9 +26,9 @@ public final class BotCommandScopeChat implements BotCommandScope {
      * Creates a new {@code BotCommandScopeChat} instance.
      *
      * @param type Scope type, must be chat
-     * @param chatId Unique identifier for the target chat or username of the target supergroup (in
-     *     the format &#64;supergroupusername). Channel direct messages chats and channel chats
-     *     aren't supported.
+     * @param chatId Unique identifier for the target chat or username of the target supergroup in
+     *     the format &#64;username. Channel direct messages chats and channel chats aren't
+     *     supported.
      */
     @JsonCreator
     public BotCommandScopeChat(
@@ -50,8 +50,8 @@ public final class BotCommandScopeChat implements BotCommandScope {
     }
 
     /**
-     * Unique identifier for the target chat or username of the target supergroup (in the format
-     * &#64;supergroupusername). Channel direct messages chats and channel chats aren't supported.
+     * Unique identifier for the target chat or username of the target supergroup in the format
+     * &#64;username. Channel direct messages chats and channel chats aren't supported.
      */
     public ChatId chatId() {
         return chatId;

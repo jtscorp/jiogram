@@ -35,7 +35,7 @@ public final class UnbanChatMember implements TelegramMethod<Boolean> {
      * Creates a new {@code UnbanChatMember} instance.
      *
      * @param chatId Unique identifier for the target group or username of the target supergroup or
-     *     channel (in the format &#64;channelusername)
+     *     channel in the format &#64;username
      * @param userId Unique identifier of the target user
      * @param onlyIfBanned Do nothing if the user is not banned
      */
@@ -64,8 +64,8 @@ public final class UnbanChatMember implements TelegramMethod<Boolean> {
     }
 
     /**
-     * Unique identifier for the target group or username of the target supergroup or channel (in
-     * the format &#64;channelusername)
+     * Unique identifier for the target group or username of the target supergroup or channel in the
+     * format &#64;username
      */
     public ChatId chatId() {
         return chatId;

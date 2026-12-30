@@ -32,7 +32,7 @@ public final class ChatMemberBanned implements ChatMember {
      * @param status The member's status in the chat, always 'kicked'
      * @param user Information about the user
      * @param untilDate Date when restrictions will be lifted for this user; Unix time. If 0, then
-     *     the user is banned forever
+     *     the user is banned forever.
      */
     @JsonCreator
     public ChatMemberBanned(
@@ -64,7 +64,7 @@ public final class ChatMemberBanned implements ChatMember {
 
     /**
      * Date when restrictions will be lifted for this user; Unix time. If 0, then the user is banned
-     * forever
+     * forever.
      */
     public long untilDate() {
         return untilDate;

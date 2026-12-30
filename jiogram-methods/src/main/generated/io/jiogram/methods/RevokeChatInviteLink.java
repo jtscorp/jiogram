@@ -29,8 +29,8 @@ public final class RevokeChatInviteLink implements TelegramMethod<ChatInviteLink
     /**
      * Creates a new {@code RevokeChatInviteLink} instance.
      *
-     * @param chatId Unique identifier of the target chat or username of the target channel (in the
-     *     format &#64;channelusername)
+     * @param chatId Unique identifier of the target chat or username of the target channel in the
+     *     format &#64;username
      * @param inviteLink The invite link to revoke
      */
     @JsonCreator
@@ -52,8 +52,8 @@ public final class RevokeChatInviteLink implements TelegramMethod<ChatInviteLink
     }
 
     /**
-     * Unique identifier of the target chat or username of the target channel (in the format
-     * &#64;channelusername)
+     * Unique identifier of the target chat or username of the target channel in the format
+     * &#64;username
      */
     public ChatId chatId() {
         return chatId;

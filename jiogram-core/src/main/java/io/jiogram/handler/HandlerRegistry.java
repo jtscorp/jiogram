@@ -98,7 +98,12 @@ public class HandlerRegistry implements BeanPostProcessor, SmartInitializingSing
             new Binding(OnMessageReactionCount.class, EventType.MESSAGE_REACTION_COUNT, false),
             new Binding(OnChatBoost.class, EventType.CHAT_BOOST, false),
             new Binding(OnRemovedChatBoost.class, EventType.REMOVED_CHAT_BOOST, false),
-            new Binding(OnManagedBot.class, EventType.MANAGED_BOT, false)
+            new Binding(OnManagedBot.class, EventType.MANAGED_BOT, false),
+            new Binding(OnGuestMessage.class, EventType.GUEST_MESSAGE, true),
+            new Binding(OnWidgetQuery.class, EventType.WIDGET_QUERY, false),
+            new Binding(OnSharedWidgetQuery.class, EventType.SHARED_WIDGET_QUERY, false),
+            new Binding(OnStoppedMessageGeneration.class, EventType.STOPPED_MESSAGE_GENERATION, false),
+            new Binding(OnSubscription.class, EventType.SUBSCRIPTION, false)
     );
 
     /** The event types that have a handler annotation; tests check that every one has. */

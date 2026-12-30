@@ -28,8 +28,8 @@ public final class SetChatDescription implements TelegramMethod<Boolean> {
     /**
      * Creates a new {@code SetChatDescription} instance.
      *
-     * @param chatId Unique identifier for the target chat or username of the target channel (in the
-     *     format &#64;channelusername)
+     * @param chatId Unique identifier for the target chat or username of the target channel in the
+     *     format &#64;username
      * @param description New chat description, 0-255 characters
      */
     @JsonCreator
@@ -55,8 +55,8 @@ public final class SetChatDescription implements TelegramMethod<Boolean> {
     }
 
     /**
-     * Unique identifier for the target chat or username of the target channel (in the format
-     * &#64;channelusername)
+     * Unique identifier for the target chat or username of the target channel in the format
+     * &#64;username
      */
     public ChatId chatId() {
         return chatId;

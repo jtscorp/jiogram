@@ -27,7 +27,7 @@ public final class UsersShared {
      * Creates a new {@code UsersShared} instance.
      *
      * @param requestId Identifier of the request
-     * @param users Information about users shared with the bot.
+     * @param users Information about users shared with the bot
      */
     @JsonCreator
     public UsersShared(
@@ -45,7 +45,7 @@ public final class UsersShared {
     }
 
     /**
-     * Information about users shared with the bot.
+     * Information about users shared with the bot
      */
     public List<SharedUser> users() {
         return users;

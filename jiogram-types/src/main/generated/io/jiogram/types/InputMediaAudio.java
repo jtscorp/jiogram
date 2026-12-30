@@ -18,7 +18,7 @@ import org.jspecify.annotations.Nullable;
  * @see <a href="https://core.telegram.org/bots/api#inputmediaaudio">InputMediaAudio in the Bot API</a>
  */
 @JsonAutoDetect(getterVisibility = Visibility.NONE, isGetterVisibility = Visibility.NONE)
-public final class InputMediaAudio implements InputMedia {
+public final class InputMediaAudio implements InputMedia, InputPollMedia {
 
     @JsonProperty(value = "type", access = JsonProperty.Access.WRITE_ONLY)
     private final InputMediaType type;
@@ -50,7 +50,7 @@ public final class InputMediaAudio implements InputMedia {
     /**
      * Creates a new {@code InputMediaAudio} instance.
      *
-     * @param type Type of the result, must be audio
+     * @param type Type of the media, must be audio
      * @param media File to send. Pass a file_id to send a file that exists on the Telegram servers
      *     (recommended), pass an HTTP URL for Telegram to get a file from the Internet, or pass
      *     'attach://&lt;file_attach_name&gt;' to upload a new one using multipart/form-data under
@@ -98,7 +98,7 @@ public final class InputMediaAudio implements InputMedia {
     }
 
     /**
-     * Type of the result, must be audio
+     * Type of the media, must be audio
      */
     public InputMediaType type() {
         return type;

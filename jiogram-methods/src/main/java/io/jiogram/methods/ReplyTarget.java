@@ -37,6 +37,6 @@ final class ReplyTarget {
     }
 
     static ReplyParameters replyTo(Message message) {
-        return new ReplyParameters(message.messageId(), null, null, null, null, null, null, null, null);
+        return ReplyParameters.of().withMessageId(message.messageId());
     }
 }

@@ -36,7 +36,7 @@ public final class BanChatMember implements TelegramMethod<Boolean> {
      * Creates a new {@code BanChatMember} instance.
      *
      * @param chatId Unique identifier for the target group or username of the target supergroup or
-     *     channel (in the format &#64;channelusername)
+     *     channel in the format &#64;username
      * @param userId Unique identifier of the target user
      * @param untilDate Date when the user will be unbanned; Unix time. If user is banned for more
      *     than 366 days or less than 30 seconds from the current time they are considered to be
@@ -72,8 +72,8 @@ public final class BanChatMember implements TelegramMethod<Boolean> {
     }
 
     /**
-     * Unique identifier for the target group or username of the target supergroup or channel (in
-     * the format &#64;channelusername)
+     * Unique identifier for the target group or username of the target supergroup or channel in the
+     * format &#64;username
      */
     public ChatId chatId() {
         return chatId;

@@ -43,8 +43,8 @@ public final class ChatShared {
      *     type are safe for storing this identifier. The bot may not have access to the chat and
      *     could be unable to use this identifier, unless the chat is already known to the bot by
      *     some other means.
-     * @param title Title of the chat, if the title was requested by the bot.
-     * @param username Username of the chat, if the username was requested by the bot and available.
+     * @param title Title of the chat, if the title was requested by the bot
+     * @param username Username of the chat, if the username was requested by the bot and available
      * @param photo Available sizes of the chat photo, if the photo was requested by the bot
      */
     @JsonCreator
@@ -84,14 +84,14 @@ public final class ChatShared {
     }
 
     /**
-     * Title of the chat, if the title was requested by the bot.
+     * Title of the chat, if the title was requested by the bot
      */
     public @Nullable String title() {
         return title;
     }
 
     /**
-     * Username of the chat, if the username was requested by the bot and available.
+     * Username of the chat, if the username was requested by the bot and available
      */
     public @Nullable String username() {
         return username;

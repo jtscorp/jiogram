@@ -27,7 +27,7 @@ public final class SetCustomEmojiStickerSetThumbnail implements TelegramMethod<B
      *
      * @param name Sticker set name
      * @param customEmojiId Custom emoji identifier of a sticker from the sticker set; pass an empty
-     *     string to drop the thumbnail and use the first sticker as the thumbnail.
+     *     string to drop the thumbnail and use the first sticker as the thumbnail
      */
     @JsonCreator
     public SetCustomEmojiStickerSetThumbnail(
@@ -60,7 +60,7 @@ public final class SetCustomEmojiStickerSetThumbnail implements TelegramMethod<B
 
     /**
      * Custom emoji identifier of a sticker from the sticker set; pass an empty string to drop the
-     * thumbnail and use the first sticker as the thumbnail.
+     * thumbnail and use the first sticker as the thumbnail
      */
     public @Nullable String customEmojiId() {
         return customEmojiId;

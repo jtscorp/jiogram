@@ -54,8 +54,8 @@ public final class GetChatGifts implements TelegramMethod<OwnedGifts> {
     /**
      * Creates a new {@code GetChatGifts} instance.
      *
-     * @param chatId Unique identifier for the target chat or username of the target channel (in the
-     *     format &#64;channelusername)
+     * @param chatId Unique identifier for the target chat or username of the target channel in the
+     *     format &#64;username
      * @param excludeUnsaved Pass True to exclude gifts that aren't saved to the chat's profile
      *     page. Always True, unless the bot has the can_post_messages administrator right in the
      *     channel.
@@ -75,7 +75,7 @@ public final class GetChatGifts implements TelegramMethod<OwnedGifts> {
      *     applied before pagination.
      * @param offset Offset of the first entry to return as received from the previous request; use
      *     an empty string to get the first chunk of results
-     * @param limit The maximum number of gifts to be returned; 1-100. Defaults to 100
+     * @param limit The maximum number of gifts to be returned; 1-100. Defaults to 100.
      */
     @JsonCreator
     public GetChatGifts(
@@ -118,8 +118,8 @@ public final class GetChatGifts implements TelegramMethod<OwnedGifts> {
     }
 
     /**
-     * Unique identifier for the target chat or username of the target channel (in the format
-     * &#64;channelusername)
+     * Unique identifier for the target chat or username of the target channel in the format
+     * &#64;username
      */
     public ChatId chatId() {
         return chatId;
@@ -196,7 +196,7 @@ public final class GetChatGifts implements TelegramMethod<OwnedGifts> {
     }
 
     /**
-     * The maximum number of gifts to be returned; 1-100. Defaults to 100
+     * The maximum number of gifts to be returned; 1-100. Defaults to 100.
      */
     public @Nullable Long limit() {
         return limit;

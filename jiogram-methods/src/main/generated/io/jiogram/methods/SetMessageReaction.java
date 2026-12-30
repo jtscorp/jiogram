@@ -37,8 +37,8 @@ public final class SetMessageReaction implements TelegramMethod<Boolean> {
     /**
      * Creates a new {@code SetMessageReaction} instance.
      *
-     * @param chatId Unique identifier for the target chat or username of the target channel (in the
-     *     format &#64;channelusername)
+     * @param chatId Unique identifier for the target chat or username of the target bot,
+     *     supergroup, or channel in the format &#64;username
      * @param messageId Identifier of the target message. If the message belongs to a media group,
      *     the reaction is set to the first non-deleted message in the group instead.
      * @param reaction A JSON-serialized list of reaction types to set on the message. Currently, as
@@ -74,8 +74,8 @@ public final class SetMessageReaction implements TelegramMethod<Boolean> {
     }
 
     /**
-     * Unique identifier for the target chat or username of the target channel (in the format
-     * &#64;channelusername)
+     * Unique identifier for the target chat or username of the target bot, supergroup, or channel
+     * in the format &#64;username
      */
     public ChatId chatId() {
         return chatId;

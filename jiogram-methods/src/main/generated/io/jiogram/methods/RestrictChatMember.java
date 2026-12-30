@@ -38,8 +38,8 @@ public final class RestrictChatMember implements TelegramMethod<Boolean> {
     /**
      * Creates a new {@code RestrictChatMember} instance.
      *
-     * @param chatId Unique identifier for the target chat or username of the target supergroup (in
-     *     the format &#64;supergroupusername)
+     * @param chatId Unique identifier for the target chat or username of the target supergroup in
+     *     the format &#64;username
      * @param userId Unique identifier of the target user
      * @param permissions A JSON-serialized object for new user permissions
      * @param useIndependentChatPermissions Pass True if chat permissions are set independently.
@@ -49,7 +49,7 @@ public final class RestrictChatMember implements TelegramMethod<Boolean> {
      *     can_send_polls permission will imply the can_send_messages permission.
      * @param untilDate Date when restrictions will be lifted for the user; Unix time. If user is
      *     restricted for more than 366 days or less than 30 seconds from the current time, they are
-     *     considered to be restricted forever
+     *     considered to be restricted forever.
      */
     @JsonCreator
     public RestrictChatMember(
@@ -80,8 +80,8 @@ public final class RestrictChatMember implements TelegramMethod<Boolean> {
     }
 
     /**
-     * Unique identifier for the target chat or username of the target supergroup (in the format
-     * &#64;supergroupusername)
+     * Unique identifier for the target chat or username of the target supergroup in the format
+     * &#64;username
      */
     public ChatId chatId() {
         return chatId;
@@ -115,7 +115,7 @@ public final class RestrictChatMember implements TelegramMethod<Boolean> {
     /**
      * Date when restrictions will be lifted for the user; Unix time. If user is restricted for more
      * than 366 days or less than 30 seconds from the current time, they are considered to be
-     * restricted forever
+     * restricted forever.
      */
     public @Nullable Long untilDate() {
         return untilDate;

@@ -4,6 +4,7 @@ import io.jiogram.bot.Bot;
 import io.jiogram.dispatcher.Dispatcher;
 import io.jiogram.dispatcher.EventType;
 import io.jiogram.methods.GetUpdates;
+import io.jiogram.types.BotSubscriptionUpdated;
 import io.jiogram.types.BusinessConnection;
 import io.jiogram.types.BusinessMessagesDeleted;
 import io.jiogram.types.CallbackQuery;
@@ -16,14 +17,17 @@ import io.jiogram.types.InaccessibleMessage;
 import io.jiogram.types.InlineQuery;
 import io.jiogram.types.ManagedBotUpdated;
 import io.jiogram.types.Message;
+import io.jiogram.types.MessageGenerationStopped;
 import io.jiogram.types.MessageReactionCountUpdated;
 import io.jiogram.types.MessageReactionUpdated;
 import io.jiogram.types.PaidMediaPurchased;
 import io.jiogram.types.PollAnswer;
 import io.jiogram.types.PreCheckoutQuery;
+import io.jiogram.types.SharedWidgetQuery;
 import io.jiogram.types.ShippingQuery;
 import io.jiogram.types.Update;
 import io.jiogram.types.UpdateType;
+import io.jiogram.types.WidgetQuery;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.context.SmartLifecycle;
@@ -218,6 +222,7 @@ public class PollingRunner implements SmartLifecycle {
             case EDITED_CHANNEL_POST:
             case BUSINESS_MESSAGE:
             case EDITED_BUSINESS_MESSAGE:
+            case GUEST_MESSAGE:
                 return ((Message) event).chat().id();
             case CALLBACK_QUERY: {
                 CallbackQuery query = (CallbackQuery) event;
@@ -258,6 +263,16 @@ public class PollingRunner implements SmartLifecycle {
                 return ((BusinessConnection) event).user().id();
             case MANAGED_BOT:
                 return ((ManagedBotUpdated) event).user().id();
+            case WIDGET_QUERY: {
+                WidgetQuery query = (WidgetQuery) event;
+                return query.chat() != null ? query.chat().id() : query.from().id();
+            }
+            case SHARED_WIDGET_QUERY:
+                return ((SharedWidgetQuery) event).from().id();
+            case STOPPED_MESSAGE_GENERATION:
+                return ((MessageGenerationStopped) event).chat().id();
+            case SUBSCRIPTION:
+                return ((BotSubscriptionUpdated) event).user().id();
             case POLL_ANSWER: {
                 PollAnswer answer = (PollAnswer) event;
                 // Plain ifs: a nested "? long : null" conditional would unbox the null and throw.

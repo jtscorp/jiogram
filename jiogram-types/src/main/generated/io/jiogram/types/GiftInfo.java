@@ -65,7 +65,7 @@ public final class GiftInfo {
      * @param isPrivate True, if the sender and gift text are shown only to the gift receiver;
      *     otherwise, everyone will be able to see them
      * @param uniqueGiftNumber Unique number reserved for this gift when upgraded. See the number
-     *     field in UniqueGift
+     *     field in UniqueGift.
      */
     @JsonCreator
     public GiftInfo(
@@ -162,7 +162,7 @@ public final class GiftInfo {
     }
 
     /**
-     * Unique number reserved for this gift when upgraded. See the number field in UniqueGift
+     * Unique number reserved for this gift when upgraded. See the number field in UniqueGift.
      */
     public @Nullable Long uniqueGiftNumber() {
         return uniqueGiftNumber;

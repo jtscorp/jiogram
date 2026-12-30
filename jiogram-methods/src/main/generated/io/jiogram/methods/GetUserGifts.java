@@ -61,7 +61,7 @@ public final class GetUserGifts implements TelegramMethod<OwnedGifts> {
      *     applied before pagination.
      * @param offset Offset of the first entry to return as received from the previous request; use
      *     an empty string to get the first chunk of results
-     * @param limit The maximum number of gifts to be returned; 1-100. Defaults to 100
+     * @param limit The maximum number of gifts to be returned; 1-100. Defaults to 100.
      */
     @JsonCreator
     public GetUserGifts(
@@ -161,7 +161,7 @@ public final class GetUserGifts implements TelegramMethod<OwnedGifts> {
     }
 
     /**
-     * The maximum number of gifts to be returned; 1-100. Defaults to 100
+     * The maximum number of gifts to be returned; 1-100. Defaults to 100.
      */
     public @Nullable Long limit() {
         return limit;

@@ -4,6 +4,7 @@ import com.fasterxml.jackson.annotation.JsonAutoDetect;
 import com.fasterxml.jackson.annotation.JsonAutoDetect.Visibility;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonProperty;
+import io.jiogram.types.ChatId;
 import io.jiogram.types.InlineKeyboardMarkup;
 import io.jiogram.types.Message;
 import io.jiogram.types.ReplyParameters;
@@ -23,7 +24,7 @@ public final class SendGame implements TelegramMethod<Message> {
     private final @Nullable String businessConnectionId;
 
     @JsonProperty("chat_id")
-    private final long chatId;
+    private final ChatId chatId;
 
     @JsonProperty("message_thread_id")
     private final @Nullable Long messageThreadId;
@@ -54,8 +55,9 @@ public final class SendGame implements TelegramMethod<Message> {
      *
      * @param businessConnectionId Unique identifier of the business connection on behalf of which
      *     the message will be sent
-     * @param chatId Unique identifier for the target chat. Games can't be sent to channel direct
-     *     messages chats and channel chats.
+     * @param chatId Unique identifier for the target chat or username of the target bot in the
+     *     format &#64;username. Games can't be sent to channel direct messages chats and channel
+     *     chats.
      * @param messageThreadId Unique identifier for the target message thread (topic) of a forum;
      *     for forum supergroups and private chats of bots with forum topic mode enabled only
      * @param gameShortName Short name of the game, serves as the unique identifier for the game.
@@ -65,7 +67,7 @@ public final class SendGame implements TelegramMethod<Message> {
      * @param protectContent Protects the contents of the sent message from forwarding and saving
      * @param allowPaidBroadcast Pass True to allow up to 1000 messages per second, ignoring
      *     broadcasting limits for a fee of 0.1 Telegram Stars per message. The relevant Stars will
-     *     be withdrawn from the bot's balance
+     *     be withdrawn from the bot's balance.
      * @param messageEffectId Unique identifier of the message effect to be added to the message;
      *     for private chats only
      * @param replyParameters Description of the message to reply to
@@ -75,7 +77,7 @@ public final class SendGame implements TelegramMethod<Message> {
     @JsonCreator
     public SendGame(
             @JsonProperty("business_connection_id") @Nullable String businessConnectionId,
-            @JsonProperty("chat_id") long chatId,
+            @JsonProperty("chat_id") ChatId chatId,
             @JsonProperty("message_thread_id") @Nullable Long messageThreadId,
             @JsonProperty("game_short_name") String gameShortName,
             @JsonProperty("disable_notification") @Nullable Boolean disableNotification,
@@ -106,7 +108,7 @@ public final class SendGame implements TelegramMethod<Message> {
         return "Message";
     }
 
-    public static SendGame of(long chatId, String gameShortName) {
+    public static SendGame of(ChatId chatId, String gameShortName) {
         return new SendGame(null, chatId, null, gameShortName, null, null, null, null, null, null);
     }
 
@@ -115,14 +117,14 @@ public final class SendGame implements TelegramMethod<Message> {
      * messages topic when it came from one.
      */
     public static SendGame answer(Message message, String gameShortName) {
-        return new SendGame(ReplyTarget.businessConnectionId(message), message.chat().id(), ReplyTarget.messageThreadId(message), gameShortName, null, null, null, null, null, null);
+        return new SendGame(ReplyTarget.businessConnectionId(message), ReplyTarget.chatId(message), ReplyTarget.messageThreadId(message), gameShortName, null, null, null, null, null, null);
     }
 
     /**
      * Like {@code answer}, as a reply to {@code message}.
      */
     public static SendGame reply(Message message, String gameShortName) {
-        return new SendGame(ReplyTarget.businessConnectionId(message), message.chat().id(), ReplyTarget.messageThreadId(message), gameShortName, null, null, null, null, ReplyTarget.replyTo(message), null);
+        return new SendGame(ReplyTarget.businessConnectionId(message), ReplyTarget.chatId(message), ReplyTarget.messageThreadId(message), gameShortName, null, null, null, null, ReplyTarget.replyTo(message), null);
     }
 
     /**
@@ -133,10 +135,10 @@ public final class SendGame implements TelegramMethod<Message> {
     }
 
     /**
-     * Unique identifier for the target chat. Games can't be sent to channel direct messages chats
-     * and channel chats.
+     * Unique identifier for the target chat or username of the target bot in the format
+     * &#64;username. Games can't be sent to channel direct messages chats and channel chats.
      */
-    public long chatId() {
+    public ChatId chatId() {
         return chatId;
     }
 
@@ -172,7 +174,7 @@ public final class SendGame implements TelegramMethod<Message> {
 
     /**
      * Pass True to allow up to 1000 messages per second, ignoring broadcasting limits for a fee of
-     * 0.1 Telegram Stars per message. The relevant Stars will be withdrawn from the bot's balance
+     * 0.1 Telegram Stars per message. The relevant Stars will be withdrawn from the bot's balance.
      */
     public @Nullable Boolean allowPaidBroadcast() {
         return allowPaidBroadcast;
@@ -204,7 +206,7 @@ public final class SendGame implements TelegramMethod<Message> {
         return new SendGame(businessConnectionId, chatId, messageThreadId, gameShortName, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, replyParameters, replyMarkup);
     }
 
-    public SendGame withChatId(long chatId) {
+    public SendGame withChatId(ChatId chatId) {
         return new SendGame(businessConnectionId, chatId, messageThreadId, gameShortName, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, replyParameters, replyMarkup);
     }
 
@@ -250,7 +252,7 @@ public final class SendGame implements TelegramMethod<Message> {
         }
         SendGame that = (SendGame) o;
         return Objects.equals(this.businessConnectionId, that.businessConnectionId)
-                && this.chatId == that.chatId
+                && Objects.equals(this.chatId, that.chatId)
                 && Objects.equals(this.messageThreadId, that.messageThreadId)
                 && Objects.equals(this.gameShortName, that.gameShortName)
                 && Objects.equals(this.disableNotification, that.disableNotification)

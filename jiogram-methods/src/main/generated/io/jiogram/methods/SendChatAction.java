@@ -44,8 +44,8 @@ public final class SendChatAction implements TelegramMethod<Boolean> {
      *
      * @param businessConnectionId Unique identifier of the business connection on behalf of which
      *     the action will be sent
-     * @param chatId Unique identifier for the target chat or username of the target supergroup (in
-     *     the format &#64;supergroupusername). Channel chats and channel direct messages chats
+     * @param chatId Unique identifier for the target chat or username of the target bot or
+     *     supergroup in the format &#64;username. Channel chats and channel direct messages chats
      *     aren't supported.
      * @param messageThreadId Unique identifier for the target message thread or topic of a forum;
      *     for supergroups and private chats of bots with forum topic mode enabled only
@@ -97,8 +97,8 @@ public final class SendChatAction implements TelegramMethod<Boolean> {
     }
 
     /**
-     * Unique identifier for the target chat or username of the target supergroup (in the format
-     * &#64;supergroupusername). Channel chats and channel direct messages chats aren't supported.
+     * Unique identifier for the target chat or username of the target bot or supergroup in the
+     * format &#64;username. Channel chats and channel direct messages chats aren't supported.
      */
     public ChatId chatId() {
         return chatId;

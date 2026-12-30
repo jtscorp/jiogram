@@ -120,6 +120,13 @@ public final class MethodGenerator {
         if (hasOptionalParams && !method.parameters().isEmpty()) {
             members.append("\n");
             generateStaticFactory(members, method, requiredParams, imports);
+            if (isAnswering(method) && hasOptionalChatId(method)) {
+                List<FieldDefinition> withChatId = method.parameters().stream()
+                        .filter(p -> p.required() || p.name().equals("chat_id"))
+                        .toList();
+                members.append("\n");
+                generateStaticFactory(members, method, withChatId, imports);
+            }
         }
         members.append(answerFactories(method, imports));
 
@@ -141,10 +148,14 @@ public final class MethodGenerator {
     }
 
     private void generateStaticFactory(StringBuilder sb, MethodDefinition method,
-                                        List<FieldDefinition> requiredParams, Set<String> imports) {
+                                        List<FieldDefinition> includedParams, Set<String> imports) {
+        Set<String> includedNames = includedParams.stream()
+                .map(FieldDefinition::name)
+                .collect(Collectors.toSet());
+
         // Build parameter list for factory method
         List<String> factoryParams = new ArrayList<>();
-        for (FieldDefinition param : requiredParams) {
+        for (FieldDefinition param : includedParams) {
             TypeName javaType = typeMapper.resolveMethodParameter(method.name(), param);
             String typeString = resolveTypeString(javaType, imports);
             factoryParams.add(typeString + " " + param.javaName());
@@ -153,7 +164,7 @@ public final class MethodGenerator {
         // Build constructor call arguments
         List<String> constructorArgs = new ArrayList<>();
         for (FieldDefinition param : method.parameters()) {
-            if (param.required()) {
+            if (includedNames.contains(param.name())) {
                 constructorArgs.add(param.javaName());
             } else {
                 TypeName javaType = typeMapper.resolveMethodParameter(method.name(), param);
@@ -201,10 +212,14 @@ public final class MethodGenerator {
 
     private static boolean isAnswering(MethodDefinition method) {
         boolean sends = method.name().startsWith("send") || method.name().equals("copyMessage");
-        boolean hasChat = method.parameters().stream().anyMatch(p -> p.name().equals("chat_id") && p.required());
+        boolean hasChat = method.parameters().stream().anyMatch(p -> p.name().equals("chat_id"));
         boolean hasOptionalThread = method.parameters().stream()
                 .anyMatch(p -> p.name().equals("message_thread_id") && !p.required());
         return sends && hasChat && hasOptionalThread;
+    }
+
+    private static boolean hasOptionalChatId(MethodDefinition method) {
+        return method.parameters().stream().anyMatch(p -> p.name().equals("chat_id") && !p.required());
     }
 
     private void appendAnswerFactory(StringBuilder sb, MethodDefinition method, String messageParam, boolean reply,

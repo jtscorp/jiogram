@@ -29,7 +29,7 @@ public final class SavePreparedKeyboardButton implements TelegramMethod<Prepared
      *
      * @param userId Unique identifier of the target user that can use the button
      * @param button A JSON-serialized object describing the button to be saved. The button must be
-     *     of the type request_users, request_chat, or request_managed_bot
+     *     of the type request_users, request_chat, or request_managed_bot.
      */
     @JsonCreator
     public SavePreparedKeyboardButton(
@@ -58,7 +58,7 @@ public final class SavePreparedKeyboardButton implements TelegramMethod<Prepared
 
     /**
      * A JSON-serialized object describing the button to be saved. The button must be of the type
-     * request_users, request_chat, or request_managed_bot
+     * request_users, request_chat, or request_managed_bot.
      */
     public KeyboardButton button() {
         return button;

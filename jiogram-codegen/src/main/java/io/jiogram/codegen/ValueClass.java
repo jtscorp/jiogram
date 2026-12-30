@@ -26,7 +26,11 @@ final class ValueClass {
      * @param writeOnly  whether Jackson only reads it ({@code access = WRITE_ONLY}): a union
      *                   subtype's discriminator, written by Jackson as the type id instead
      */
-    record Field(FieldDefinition definition, String type, boolean nullable, boolean writeOnly) {
+    record Field(FieldDefinition definition, String type, boolean nullable, boolean writeOnly, boolean fixed) {
+
+        Field(FieldDefinition definition, String type, boolean nullable, boolean writeOnly) {
+            this(definition, type, nullable, writeOnly, writeOnly);
+        }
 
         String javaName() {
             return definition.javaName();
@@ -46,7 +50,7 @@ final class ValueClass {
 
         /** A subtype's fixed discriminator gets no wither: changing it would make no sense. */
         Withers.Component witherComponent() {
-            return new Withers.Component(javaName(), type, nullable, !writeOnly);
+            return new Withers.Component(javaName(), type, nullable, !fixed);
         }
     }
 

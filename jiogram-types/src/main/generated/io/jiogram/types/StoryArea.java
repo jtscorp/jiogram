@@ -4,7 +4,7 @@ import com.fasterxml.jackson.annotation.JsonAutoDetect;
 import com.fasterxml.jackson.annotation.JsonAutoDetect.Visibility;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonProperty;
-import io.jiogram.types.StoryAreaPosition;
+import io.jiogram.types.AreaPosition;
 import io.jiogram.types.StoryAreaType;
 import java.util.Objects;
 
@@ -17,7 +17,7 @@ import java.util.Objects;
 public final class StoryArea {
 
     @JsonProperty("position")
-    private final StoryAreaPosition position;
+    private final AreaPosition position;
 
     @JsonProperty("type")
     private final StoryAreaType type;
@@ -30,7 +30,7 @@ public final class StoryArea {
      */
     @JsonCreator
     public StoryArea(
-            @JsonProperty("position") StoryAreaPosition position,
+            @JsonProperty("position") AreaPosition position,
             @JsonProperty("type") StoryAreaType type) {
         this.position = position;
         this.type = type;
@@ -39,7 +39,7 @@ public final class StoryArea {
     /**
      * Position of the area
      */
-    public StoryAreaPosition position() {
+    public AreaPosition position() {
         return position;
     }
 
@@ -50,7 +50,7 @@ public final class StoryArea {
         return type;
     }
 
-    public StoryArea withPosition(StoryAreaPosition position) {
+    public StoryArea withPosition(AreaPosition position) {
         return new StoryArea(position, type);
     }
 

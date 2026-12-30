@@ -66,6 +66,9 @@ public final class ChatAdministratorRights {
     @JsonProperty("can_manage_tags")
     private final @Nullable Boolean canManageTags;
 
+    @JsonProperty("can_send_welcome_messages")
+    private final boolean canSendWelcomeMessages;
+
     /**
      * Creates a new {@code ChatAdministratorRights} instance.
      *
@@ -99,7 +102,9 @@ public final class ChatAdministratorRights {
      * @param canManageDirectMessages True, if the administrator can manage direct messages of the
      *     channel and decline suggested posts; for channels only
      * @param canManageTags True, if the administrator can edit the tags of regular members; for
-     *     groups and supergroups only. If omitted defaults to the value of can_pin_messages.
+     *     groups and supergroups only
+     * @param canSendWelcomeMessages True, if the administrator can manage chat welcome messages or
+     *     directly send them in the case of bots
      */
     @JsonCreator
     public ChatAdministratorRights(
@@ -119,7 +124,8 @@ public final class ChatAdministratorRights {
             @JsonProperty("can_pin_messages") @Nullable Boolean canPinMessages,
             @JsonProperty("can_manage_topics") @Nullable Boolean canManageTopics,
             @JsonProperty("can_manage_direct_messages") @Nullable Boolean canManageDirectMessages,
-            @JsonProperty("can_manage_tags") @Nullable Boolean canManageTags) {
+            @JsonProperty("can_manage_tags") @Nullable Boolean canManageTags,
+            @JsonProperty("can_send_welcome_messages") boolean canSendWelcomeMessages) {
         this.isAnonymous = isAnonymous;
         this.canManageChat = canManageChat;
         this.canDeleteMessages = canDeleteMessages;
@@ -137,10 +143,11 @@ public final class ChatAdministratorRights {
         this.canManageTopics = canManageTopics;
         this.canManageDirectMessages = canManageDirectMessages;
         this.canManageTags = canManageTags;
+        this.canSendWelcomeMessages = canSendWelcomeMessages;
     }
 
-    public static ChatAdministratorRights of(boolean isAnonymous, boolean canManageChat, boolean canDeleteMessages, boolean canManageVideoChats, boolean canRestrictMembers, boolean canPromoteMembers, boolean canChangeInfo, boolean canInviteUsers, boolean canPostStories, boolean canEditStories, boolean canDeleteStories) {
-        return new ChatAdministratorRights(isAnonymous, canManageChat, canDeleteMessages, canManageVideoChats, canRestrictMembers, canPromoteMembers, canChangeInfo, canInviteUsers, canPostStories, canEditStories, canDeleteStories, null, null, null, null, null, null);
+    public static ChatAdministratorRights of(boolean isAnonymous, boolean canManageChat, boolean canDeleteMessages, boolean canManageVideoChats, boolean canRestrictMembers, boolean canPromoteMembers, boolean canChangeInfo, boolean canInviteUsers, boolean canPostStories, boolean canEditStories, boolean canDeleteStories, boolean canSendWelcomeMessages) {
+        return new ChatAdministratorRights(isAnonymous, canManageChat, canDeleteMessages, canManageVideoChats, canRestrictMembers, canPromoteMembers, canChangeInfo, canInviteUsers, canPostStories, canEditStories, canDeleteStories, null, null, null, null, null, null, canSendWelcomeMessages);
     }
 
     /**
@@ -267,78 +274,90 @@ public final class ChatAdministratorRights {
 
     /**
      * True, if the administrator can edit the tags of regular members; for groups and supergroups
-     * only. If omitted defaults to the value of can_pin_messages.
+     * only
      */
     public @Nullable Boolean canManageTags() {
         return canManageTags;
     }
 
+    /**
+     * True, if the administrator can manage chat welcome messages or directly send them in the case
+     * of bots
+     */
+    public boolean canSendWelcomeMessages() {
+        return canSendWelcomeMessages;
+    }
+
     public ChatAdministratorRights withIsAnonymous(boolean isAnonymous) {
-        return new ChatAdministratorRights(isAnonymous, canManageChat, canDeleteMessages, canManageVideoChats, canRestrictMembers, canPromoteMembers, canChangeInfo, canInviteUsers, canPostStories, canEditStories, canDeleteStories, canPostMessages, canEditMessages, canPinMessages, canManageTopics, canManageDirectMessages, canManageTags);
+        return new ChatAdministratorRights(isAnonymous, canManageChat, canDeleteMessages, canManageVideoChats, canRestrictMembers, canPromoteMembers, canChangeInfo, canInviteUsers, canPostStories, canEditStories, canDeleteStories, canPostMessages, canEditMessages, canPinMessages, canManageTopics, canManageDirectMessages, canManageTags, canSendWelcomeMessages);
     }
 
     public ChatAdministratorRights withCanManageChat(boolean canManageChat) {
-        return new ChatAdministratorRights(isAnonymous, canManageChat, canDeleteMessages, canManageVideoChats, canRestrictMembers, canPromoteMembers, canChangeInfo, canInviteUsers, canPostStories, canEditStories, canDeleteStories, canPostMessages, canEditMessages, canPinMessages, canManageTopics, canManageDirectMessages, canManageTags);
+        return new ChatAdministratorRights(isAnonymous, canManageChat, canDeleteMessages, canManageVideoChats, canRestrictMembers, canPromoteMembers, canChangeInfo, canInviteUsers, canPostStories, canEditStories, canDeleteStories, canPostMessages, canEditMessages, canPinMessages, canManageTopics, canManageDirectMessages, canManageTags, canSendWelcomeMessages);
     }
 
     public ChatAdministratorRights withCanDeleteMessages(boolean canDeleteMessages) {
-        return new ChatAdministratorRights(isAnonymous, canManageChat, canDeleteMessages, canManageVideoChats, canRestrictMembers, canPromoteMembers, canChangeInfo, canInviteUsers, canPostStories, canEditStories, canDeleteStories, canPostMessages, canEditMessages, canPinMessages, canManageTopics, canManageDirectMessages, canManageTags);
+        return new ChatAdministratorRights(isAnonymous, canManageChat, canDeleteMessages, canManageVideoChats, canRestrictMembers, canPromoteMembers, canChangeInfo, canInviteUsers, canPostStories, canEditStories, canDeleteStories, canPostMessages, canEditMessages, canPinMessages, canManageTopics, canManageDirectMessages, canManageTags, canSendWelcomeMessages);
     }
 
     public ChatAdministratorRights withCanManageVideoChats(boolean canManageVideoChats) {
-        return new ChatAdministratorRights(isAnonymous, canManageChat, canDeleteMessages, canManageVideoChats, canRestrictMembers, canPromoteMembers, canChangeInfo, canInviteUsers, canPostStories, canEditStories, canDeleteStories, canPostMessages, canEditMessages, canPinMessages, canManageTopics, canManageDirectMessages, canManageTags);
+        return new ChatAdministratorRights(isAnonymous, canManageChat, canDeleteMessages, canManageVideoChats, canRestrictMembers, canPromoteMembers, canChangeInfo, canInviteUsers, canPostStories, canEditStories, canDeleteStories, canPostMessages, canEditMessages, canPinMessages, canManageTopics, canManageDirectMessages, canManageTags, canSendWelcomeMessages);
     }
 
     public ChatAdministratorRights withCanRestrictMembers(boolean canRestrictMembers) {
-        return new ChatAdministratorRights(isAnonymous, canManageChat, canDeleteMessages, canManageVideoChats, canRestrictMembers, canPromoteMembers, canChangeInfo, canInviteUsers, canPostStories, canEditStories, canDeleteStories, canPostMessages, canEditMessages, canPinMessages, canManageTopics, canManageDirectMessages, canManageTags);
+        return new ChatAdministratorRights(isAnonymous, canManageChat, canDeleteMessages, canManageVideoChats, canRestrictMembers, canPromoteMembers, canChangeInfo, canInviteUsers, canPostStories, canEditStories, canDeleteStories, canPostMessages, canEditMessages, canPinMessages, canManageTopics, canManageDirectMessages, canManageTags, canSendWelcomeMessages);
     }
 
     public ChatAdministratorRights withCanPromoteMembers(boolean canPromoteMembers) {
-        return new ChatAdministratorRights(isAnonymous, canManageChat, canDeleteMessages, canManageVideoChats, canRestrictMembers, canPromoteMembers, canChangeInfo, canInviteUsers, canPostStories, canEditStories, canDeleteStories, canPostMessages, canEditMessages, canPinMessages, canManageTopics, canManageDirectMessages, canManageTags);
+        return new ChatAdministratorRights(isAnonymous, canManageChat, canDeleteMessages, canManageVideoChats, canRestrictMembers, canPromoteMembers, canChangeInfo, canInviteUsers, canPostStories, canEditStories, canDeleteStories, canPostMessages, canEditMessages, canPinMessages, canManageTopics, canManageDirectMessages, canManageTags, canSendWelcomeMessages);
     }
 
     public ChatAdministratorRights withCanChangeInfo(boolean canChangeInfo) {
-        return new ChatAdministratorRights(isAnonymous, canManageChat, canDeleteMessages, canManageVideoChats, canRestrictMembers, canPromoteMembers, canChangeInfo, canInviteUsers, canPostStories, canEditStories, canDeleteStories, canPostMessages, canEditMessages, canPinMessages, canManageTopics, canManageDirectMessages, canManageTags);
+        return new ChatAdministratorRights(isAnonymous, canManageChat, canDeleteMessages, canManageVideoChats, canRestrictMembers, canPromoteMembers, canChangeInfo, canInviteUsers, canPostStories, canEditStories, canDeleteStories, canPostMessages, canEditMessages, canPinMessages, canManageTopics, canManageDirectMessages, canManageTags, canSendWelcomeMessages);
     }
 
     public ChatAdministratorRights withCanInviteUsers(boolean canInviteUsers) {
-        return new ChatAdministratorRights(isAnonymous, canManageChat, canDeleteMessages, canManageVideoChats, canRestrictMembers, canPromoteMembers, canChangeInfo, canInviteUsers, canPostStories, canEditStories, canDeleteStories, canPostMessages, canEditMessages, canPinMessages, canManageTopics, canManageDirectMessages, canManageTags);
+        return new ChatAdministratorRights(isAnonymous, canManageChat, canDeleteMessages, canManageVideoChats, canRestrictMembers, canPromoteMembers, canChangeInfo, canInviteUsers, canPostStories, canEditStories, canDeleteStories, canPostMessages, canEditMessages, canPinMessages, canManageTopics, canManageDirectMessages, canManageTags, canSendWelcomeMessages);
     }
 
     public ChatAdministratorRights withCanPostStories(boolean canPostStories) {
-        return new ChatAdministratorRights(isAnonymous, canManageChat, canDeleteMessages, canManageVideoChats, canRestrictMembers, canPromoteMembers, canChangeInfo, canInviteUsers, canPostStories, canEditStories, canDeleteStories, canPostMessages, canEditMessages, canPinMessages, canManageTopics, canManageDirectMessages, canManageTags);
+        return new ChatAdministratorRights(isAnonymous, canManageChat, canDeleteMessages, canManageVideoChats, canRestrictMembers, canPromoteMembers, canChangeInfo, canInviteUsers, canPostStories, canEditStories, canDeleteStories, canPostMessages, canEditMessages, canPinMessages, canManageTopics, canManageDirectMessages, canManageTags, canSendWelcomeMessages);
     }
 
     public ChatAdministratorRights withCanEditStories(boolean canEditStories) {
-        return new ChatAdministratorRights(isAnonymous, canManageChat, canDeleteMessages, canManageVideoChats, canRestrictMembers, canPromoteMembers, canChangeInfo, canInviteUsers, canPostStories, canEditStories, canDeleteStories, canPostMessages, canEditMessages, canPinMessages, canManageTopics, canManageDirectMessages, canManageTags);
+        return new ChatAdministratorRights(isAnonymous, canManageChat, canDeleteMessages, canManageVideoChats, canRestrictMembers, canPromoteMembers, canChangeInfo, canInviteUsers, canPostStories, canEditStories, canDeleteStories, canPostMessages, canEditMessages, canPinMessages, canManageTopics, canManageDirectMessages, canManageTags, canSendWelcomeMessages);
     }
 
     public ChatAdministratorRights withCanDeleteStories(boolean canDeleteStories) {
-        return new ChatAdministratorRights(isAnonymous, canManageChat, canDeleteMessages, canManageVideoChats, canRestrictMembers, canPromoteMembers, canChangeInfo, canInviteUsers, canPostStories, canEditStories, canDeleteStories, canPostMessages, canEditMessages, canPinMessages, canManageTopics, canManageDirectMessages, canManageTags);
+        return new ChatAdministratorRights(isAnonymous, canManageChat, canDeleteMessages, canManageVideoChats, canRestrictMembers, canPromoteMembers, canChangeInfo, canInviteUsers, canPostStories, canEditStories, canDeleteStories, canPostMessages, canEditMessages, canPinMessages, canManageTopics, canManageDirectMessages, canManageTags, canSendWelcomeMessages);
     }
 
     public ChatAdministratorRights withCanPostMessages(@Nullable Boolean canPostMessages) {
-        return new ChatAdministratorRights(isAnonymous, canManageChat, canDeleteMessages, canManageVideoChats, canRestrictMembers, canPromoteMembers, canChangeInfo, canInviteUsers, canPostStories, canEditStories, canDeleteStories, canPostMessages, canEditMessages, canPinMessages, canManageTopics, canManageDirectMessages, canManageTags);
+        return new ChatAdministratorRights(isAnonymous, canManageChat, canDeleteMessages, canManageVideoChats, canRestrictMembers, canPromoteMembers, canChangeInfo, canInviteUsers, canPostStories, canEditStories, canDeleteStories, canPostMessages, canEditMessages, canPinMessages, canManageTopics, canManageDirectMessages, canManageTags, canSendWelcomeMessages);
     }
 
     public ChatAdministratorRights withCanEditMessages(@Nullable Boolean canEditMessages) {
-        return new ChatAdministratorRights(isAnonymous, canManageChat, canDeleteMessages, canManageVideoChats, canRestrictMembers, canPromoteMembers, canChangeInfo, canInviteUsers, canPostStories, canEditStories, canDeleteStories, canPostMessages, canEditMessages, canPinMessages, canManageTopics, canManageDirectMessages, canManageTags);
+        return new ChatAdministratorRights(isAnonymous, canManageChat, canDeleteMessages, canManageVideoChats, canRestrictMembers, canPromoteMembers, canChangeInfo, canInviteUsers, canPostStories, canEditStories, canDeleteStories, canPostMessages, canEditMessages, canPinMessages, canManageTopics, canManageDirectMessages, canManageTags, canSendWelcomeMessages);
     }
 
     public ChatAdministratorRights withCanPinMessages(@Nullable Boolean canPinMessages) {
-        return new ChatAdministratorRights(isAnonymous, canManageChat, canDeleteMessages, canManageVideoChats, canRestrictMembers, canPromoteMembers, canChangeInfo, canInviteUsers, canPostStories, canEditStories, canDeleteStories, canPostMessages, canEditMessages, canPinMessages, canManageTopics, canManageDirectMessages, canManageTags);
+        return new ChatAdministratorRights(isAnonymous, canManageChat, canDeleteMessages, canManageVideoChats, canRestrictMembers, canPromoteMembers, canChangeInfo, canInviteUsers, canPostStories, canEditStories, canDeleteStories, canPostMessages, canEditMessages, canPinMessages, canManageTopics, canManageDirectMessages, canManageTags, canSendWelcomeMessages);
     }
 
     public ChatAdministratorRights withCanManageTopics(@Nullable Boolean canManageTopics) {
-        return new ChatAdministratorRights(isAnonymous, canManageChat, canDeleteMessages, canManageVideoChats, canRestrictMembers, canPromoteMembers, canChangeInfo, canInviteUsers, canPostStories, canEditStories, canDeleteStories, canPostMessages, canEditMessages, canPinMessages, canManageTopics, canManageDirectMessages, canManageTags);
+        return new ChatAdministratorRights(isAnonymous, canManageChat, canDeleteMessages, canManageVideoChats, canRestrictMembers, canPromoteMembers, canChangeInfo, canInviteUsers, canPostStories, canEditStories, canDeleteStories, canPostMessages, canEditMessages, canPinMessages, canManageTopics, canManageDirectMessages, canManageTags, canSendWelcomeMessages);
     }
 
     public ChatAdministratorRights withCanManageDirectMessages(@Nullable Boolean canManageDirectMessages) {
-        return new ChatAdministratorRights(isAnonymous, canManageChat, canDeleteMessages, canManageVideoChats, canRestrictMembers, canPromoteMembers, canChangeInfo, canInviteUsers, canPostStories, canEditStories, canDeleteStories, canPostMessages, canEditMessages, canPinMessages, canManageTopics, canManageDirectMessages, canManageTags);
+        return new ChatAdministratorRights(isAnonymous, canManageChat, canDeleteMessages, canManageVideoChats, canRestrictMembers, canPromoteMembers, canChangeInfo, canInviteUsers, canPostStories, canEditStories, canDeleteStories, canPostMessages, canEditMessages, canPinMessages, canManageTopics, canManageDirectMessages, canManageTags, canSendWelcomeMessages);
     }
 
     public ChatAdministratorRights withCanManageTags(@Nullable Boolean canManageTags) {
-        return new ChatAdministratorRights(isAnonymous, canManageChat, canDeleteMessages, canManageVideoChats, canRestrictMembers, canPromoteMembers, canChangeInfo, canInviteUsers, canPostStories, canEditStories, canDeleteStories, canPostMessages, canEditMessages, canPinMessages, canManageTopics, canManageDirectMessages, canManageTags);
+        return new ChatAdministratorRights(isAnonymous, canManageChat, canDeleteMessages, canManageVideoChats, canRestrictMembers, canPromoteMembers, canChangeInfo, canInviteUsers, canPostStories, canEditStories, canDeleteStories, canPostMessages, canEditMessages, canPinMessages, canManageTopics, canManageDirectMessages, canManageTags, canSendWelcomeMessages);
+    }
+
+    public ChatAdministratorRights withCanSendWelcomeMessages(boolean canSendWelcomeMessages) {
+        return new ChatAdministratorRights(isAnonymous, canManageChat, canDeleteMessages, canManageVideoChats, canRestrictMembers, canPromoteMembers, canChangeInfo, canInviteUsers, canPostStories, canEditStories, canDeleteStories, canPostMessages, canEditMessages, canPinMessages, canManageTopics, canManageDirectMessages, canManageTags, canSendWelcomeMessages);
     }
 
     @Override
@@ -366,12 +385,13 @@ public final class ChatAdministratorRights {
                 && Objects.equals(this.canPinMessages, that.canPinMessages)
                 && Objects.equals(this.canManageTopics, that.canManageTopics)
                 && Objects.equals(this.canManageDirectMessages, that.canManageDirectMessages)
-                && Objects.equals(this.canManageTags, that.canManageTags);
+                && Objects.equals(this.canManageTags, that.canManageTags)
+                && this.canSendWelcomeMessages == that.canSendWelcomeMessages;
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(this.isAnonymous, this.canManageChat, this.canDeleteMessages, this.canManageVideoChats, this.canRestrictMembers, this.canPromoteMembers, this.canChangeInfo, this.canInviteUsers, this.canPostStories, this.canEditStories, this.canDeleteStories, this.canPostMessages, this.canEditMessages, this.canPinMessages, this.canManageTopics, this.canManageDirectMessages, this.canManageTags);
+        return Objects.hash(this.isAnonymous, this.canManageChat, this.canDeleteMessages, this.canManageVideoChats, this.canRestrictMembers, this.canPromoteMembers, this.canChangeInfo, this.canInviteUsers, this.canPostStories, this.canEditStories, this.canDeleteStories, this.canPostMessages, this.canEditMessages, this.canPinMessages, this.canManageTopics, this.canManageDirectMessages, this.canManageTags, this.canSendWelcomeMessages);
     }
 
     @Override
@@ -393,6 +413,7 @@ public final class ChatAdministratorRights {
                 + ", canManageTopics=" + this.canManageTopics
                 + ", canManageDirectMessages=" + this.canManageDirectMessages
                 + ", canManageTags=" + this.canManageTags
+                + ", canSendWelcomeMessages=" + this.canSendWelcomeMessages
                 + "]";
     }
 }

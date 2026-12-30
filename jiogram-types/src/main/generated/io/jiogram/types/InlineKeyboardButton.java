@@ -6,6 +6,7 @@ import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import io.jiogram.types.CallbackGame;
 import io.jiogram.types.CopyTextButton;
+import io.jiogram.types.DisabledButton;
 import io.jiogram.types.LoginUrl;
 import io.jiogram.types.SwitchInlineQueryChosenChat;
 import io.jiogram.types.WebAppInfo;
@@ -60,6 +61,9 @@ public final class InlineKeyboardButton {
     @JsonProperty("pay")
     private final @Nullable Boolean pay;
 
+    @JsonProperty("disabled")
+    private final @Nullable DisabledButton disabled;
+
     /**
      * Creates a new {@code InlineKeyboardButton} instance.
      *
@@ -78,30 +82,31 @@ public final class InlineKeyboardButton {
      * @param webApp Description of the Web App that will be launched when the user presses the
      *     button. The Web App will be able to send an arbitrary message on behalf of the user using
      *     the method answerWebAppQuery. Available only in private chats between a user and the bot.
-     *     Not supported for messages sent on behalf of a Telegram Business account.
+     *     Not supported for messages sent on behalf of a business account and ephemeral messages.
      * @param loginUrl An HTTPS URL used to automatically authorize the user. Can be used as a
-     *     replacement for the Telegram Login Widget.
+     *     replacement for the Telegram Login Widget. Not supported for ephemeral messages.
      * @param switchInlineQuery If set, pressing the button will prompt the user to select one of
      *     their chats, open that chat and insert the bot's username and the specified inline query
      *     in the input field. May be empty, in which case just the bot's username will be inserted.
      *     Not supported for messages sent in channel direct messages chats and on behalf of a
-     *     Telegram Business account.
+     *     business account.
      * @param switchInlineQueryCurrentChat If set, pressing the button will insert the bot's
      *     username and the specified inline query in the current chat's input field. May be empty,
      *     in which case only the bot's username will be inserted. This offers a quick way for the
      *     user to open your bot in inline mode in the same chat - good for selecting something from
      *     multiple options. Not supported in channels and for messages sent in channel direct
-     *     messages chats and on behalf of a Telegram Business account.
+     *     messages chats and on behalf of a business account.
      * @param switchInlineQueryChosenChat If set, pressing the button will prompt the user to select
      *     one of their chats of the specified type, open that chat and insert the bot's username
      *     and the specified inline query in the input field. Not supported for messages sent in
-     *     channel direct messages chats and on behalf of a Telegram Business account.
-     * @param copyText Description of the button that copies the specified text to the clipboard.
+     *     channel direct messages chats and on behalf of a business account.
+     * @param copyText Description of the button that copies the specified text to the clipboard
      * @param callbackGame Description of the game that will be launched when the user presses the
      *     button. NOTE: This type of button must always be the first button in the first row.
      * @param pay Specify True, to send a Pay button. Substrings '' and 'XTR' in the buttons's text
      *     will be replaced with a Telegram Star icon. NOTE: This type of button must always be the
      *     first button in the first row and can only be used in invoice messages.
+     * @param disabled If set, then the button is disabled and does nothing
      */
     @JsonCreator
     public InlineKeyboardButton(
@@ -117,7 +122,8 @@ public final class InlineKeyboardButton {
             @JsonProperty("switch_inline_query_chosen_chat") @Nullable SwitchInlineQueryChosenChat switchInlineQueryChosenChat,
             @JsonProperty("copy_text") @Nullable CopyTextButton copyText,
             @JsonProperty("callback_game") @Nullable CallbackGame callbackGame,
-            @JsonProperty("pay") @Nullable Boolean pay) {
+            @JsonProperty("pay") @Nullable Boolean pay,
+            @JsonProperty("disabled") @Nullable DisabledButton disabled) {
         this.text = text;
         this.iconCustomEmojiId = iconCustomEmojiId;
         this.style = style;
@@ -131,10 +137,11 @@ public final class InlineKeyboardButton {
         this.copyText = copyText;
         this.callbackGame = callbackGame;
         this.pay = pay;
+        this.disabled = disabled;
     }
 
     public static InlineKeyboardButton of(String text) {
-        return new InlineKeyboardButton(text, null, null, null, null, null, null, null, null, null, null, null, null);
+        return new InlineKeyboardButton(text, null, null, null, null, null, null, null, null, null, null, null, null, null);
     }
 
     /**
@@ -182,7 +189,7 @@ public final class InlineKeyboardButton {
      * Description of the Web App that will be launched when the user presses the button. The Web
      * App will be able to send an arbitrary message on behalf of the user using the method
      * answerWebAppQuery. Available only in private chats between a user and the bot. Not supported
-     * for messages sent on behalf of a Telegram Business account.
+     * for messages sent on behalf of a business account and ephemeral messages.
      */
     public @Nullable WebAppInfo webApp() {
         return webApp;
@@ -190,7 +197,7 @@ public final class InlineKeyboardButton {
 
     /**
      * An HTTPS URL used to automatically authorize the user. Can be used as a replacement for the
-     * Telegram Login Widget.
+     * Telegram Login Widget. Not supported for ephemeral messages.
      */
     public @Nullable LoginUrl loginUrl() {
         return loginUrl;
@@ -200,7 +207,7 @@ public final class InlineKeyboardButton {
      * If set, pressing the button will prompt the user to select one of their chats, open that chat
      * and insert the bot's username and the specified inline query in the input field. May be
      * empty, in which case just the bot's username will be inserted. Not supported for messages
-     * sent in channel direct messages chats and on behalf of a Telegram Business account.
+     * sent in channel direct messages chats and on behalf of a business account.
      */
     public @Nullable String switchInlineQuery() {
         return switchInlineQuery;
@@ -211,7 +218,7 @@ public final class InlineKeyboardButton {
      * the current chat's input field. May be empty, in which case only the bot's username will be
      * inserted. This offers a quick way for the user to open your bot in inline mode in the same
      * chat - good for selecting something from multiple options. Not supported in channels and for
-     * messages sent in channel direct messages chats and on behalf of a Telegram Business account.
+     * messages sent in channel direct messages chats and on behalf of a business account.
      */
     public @Nullable String switchInlineQueryCurrentChat() {
         return switchInlineQueryCurrentChat;
@@ -221,14 +228,14 @@ public final class InlineKeyboardButton {
      * If set, pressing the button will prompt the user to select one of their chats of the
      * specified type, open that chat and insert the bot's username and the specified inline query
      * in the input field. Not supported for messages sent in channel direct messages chats and on
-     * behalf of a Telegram Business account.
+     * behalf of a business account.
      */
     public @Nullable SwitchInlineQueryChosenChat switchInlineQueryChosenChat() {
         return switchInlineQueryChosenChat;
     }
 
     /**
-     * Description of the button that copies the specified text to the clipboard.
+     * Description of the button that copies the specified text to the clipboard
      */
     public @Nullable CopyTextButton copyText() {
         return copyText;
@@ -251,56 +258,67 @@ public final class InlineKeyboardButton {
         return pay;
     }
 
+    /**
+     * If set, then the button is disabled and does nothing
+     */
+    public @Nullable DisabledButton disabled() {
+        return disabled;
+    }
+
     public InlineKeyboardButton withText(String text) {
-        return new InlineKeyboardButton(text, iconCustomEmojiId, style, url, callbackData, webApp, loginUrl, switchInlineQuery, switchInlineQueryCurrentChat, switchInlineQueryChosenChat, copyText, callbackGame, pay);
+        return new InlineKeyboardButton(text, iconCustomEmojiId, style, url, callbackData, webApp, loginUrl, switchInlineQuery, switchInlineQueryCurrentChat, switchInlineQueryChosenChat, copyText, callbackGame, pay, disabled);
     }
 
     public InlineKeyboardButton withIconCustomEmojiId(@Nullable String iconCustomEmojiId) {
-        return new InlineKeyboardButton(text, iconCustomEmojiId, style, url, callbackData, webApp, loginUrl, switchInlineQuery, switchInlineQueryCurrentChat, switchInlineQueryChosenChat, copyText, callbackGame, pay);
+        return new InlineKeyboardButton(text, iconCustomEmojiId, style, url, callbackData, webApp, loginUrl, switchInlineQuery, switchInlineQueryCurrentChat, switchInlineQueryChosenChat, copyText, callbackGame, pay, disabled);
     }
 
     public InlineKeyboardButton withStyle(@Nullable String style) {
-        return new InlineKeyboardButton(text, iconCustomEmojiId, style, url, callbackData, webApp, loginUrl, switchInlineQuery, switchInlineQueryCurrentChat, switchInlineQueryChosenChat, copyText, callbackGame, pay);
+        return new InlineKeyboardButton(text, iconCustomEmojiId, style, url, callbackData, webApp, loginUrl, switchInlineQuery, switchInlineQueryCurrentChat, switchInlineQueryChosenChat, copyText, callbackGame, pay, disabled);
     }
 
     public InlineKeyboardButton withUrl(@Nullable String url) {
-        return new InlineKeyboardButton(text, iconCustomEmojiId, style, url, callbackData, webApp, loginUrl, switchInlineQuery, switchInlineQueryCurrentChat, switchInlineQueryChosenChat, copyText, callbackGame, pay);
+        return new InlineKeyboardButton(text, iconCustomEmojiId, style, url, callbackData, webApp, loginUrl, switchInlineQuery, switchInlineQueryCurrentChat, switchInlineQueryChosenChat, copyText, callbackGame, pay, disabled);
     }
 
     public InlineKeyboardButton withCallbackData(@Nullable String callbackData) {
-        return new InlineKeyboardButton(text, iconCustomEmojiId, style, url, callbackData, webApp, loginUrl, switchInlineQuery, switchInlineQueryCurrentChat, switchInlineQueryChosenChat, copyText, callbackGame, pay);
+        return new InlineKeyboardButton(text, iconCustomEmojiId, style, url, callbackData, webApp, loginUrl, switchInlineQuery, switchInlineQueryCurrentChat, switchInlineQueryChosenChat, copyText, callbackGame, pay, disabled);
     }
 
     public InlineKeyboardButton withWebApp(@Nullable WebAppInfo webApp) {
-        return new InlineKeyboardButton(text, iconCustomEmojiId, style, url, callbackData, webApp, loginUrl, switchInlineQuery, switchInlineQueryCurrentChat, switchInlineQueryChosenChat, copyText, callbackGame, pay);
+        return new InlineKeyboardButton(text, iconCustomEmojiId, style, url, callbackData, webApp, loginUrl, switchInlineQuery, switchInlineQueryCurrentChat, switchInlineQueryChosenChat, copyText, callbackGame, pay, disabled);
     }
 
     public InlineKeyboardButton withLoginUrl(@Nullable LoginUrl loginUrl) {
-        return new InlineKeyboardButton(text, iconCustomEmojiId, style, url, callbackData, webApp, loginUrl, switchInlineQuery, switchInlineQueryCurrentChat, switchInlineQueryChosenChat, copyText, callbackGame, pay);
+        return new InlineKeyboardButton(text, iconCustomEmojiId, style, url, callbackData, webApp, loginUrl, switchInlineQuery, switchInlineQueryCurrentChat, switchInlineQueryChosenChat, copyText, callbackGame, pay, disabled);
     }
 
     public InlineKeyboardButton withSwitchInlineQuery(@Nullable String switchInlineQuery) {
-        return new InlineKeyboardButton(text, iconCustomEmojiId, style, url, callbackData, webApp, loginUrl, switchInlineQuery, switchInlineQueryCurrentChat, switchInlineQueryChosenChat, copyText, callbackGame, pay);
+        return new InlineKeyboardButton(text, iconCustomEmojiId, style, url, callbackData, webApp, loginUrl, switchInlineQuery, switchInlineQueryCurrentChat, switchInlineQueryChosenChat, copyText, callbackGame, pay, disabled);
     }
 
     public InlineKeyboardButton withSwitchInlineQueryCurrentChat(@Nullable String switchInlineQueryCurrentChat) {
-        return new InlineKeyboardButton(text, iconCustomEmojiId, style, url, callbackData, webApp, loginUrl, switchInlineQuery, switchInlineQueryCurrentChat, switchInlineQueryChosenChat, copyText, callbackGame, pay);
+        return new InlineKeyboardButton(text, iconCustomEmojiId, style, url, callbackData, webApp, loginUrl, switchInlineQuery, switchInlineQueryCurrentChat, switchInlineQueryChosenChat, copyText, callbackGame, pay, disabled);
     }
 
     public InlineKeyboardButton withSwitchInlineQueryChosenChat(@Nullable SwitchInlineQueryChosenChat switchInlineQueryChosenChat) {
-        return new InlineKeyboardButton(text, iconCustomEmojiId, style, url, callbackData, webApp, loginUrl, switchInlineQuery, switchInlineQueryCurrentChat, switchInlineQueryChosenChat, copyText, callbackGame, pay);
+        return new InlineKeyboardButton(text, iconCustomEmojiId, style, url, callbackData, webApp, loginUrl, switchInlineQuery, switchInlineQueryCurrentChat, switchInlineQueryChosenChat, copyText, callbackGame, pay, disabled);
     }
 
     public InlineKeyboardButton withCopyText(@Nullable CopyTextButton copyText) {
-        return new InlineKeyboardButton(text, iconCustomEmojiId, style, url, callbackData, webApp, loginUrl, switchInlineQuery, switchInlineQueryCurrentChat, switchInlineQueryChosenChat, copyText, callbackGame, pay);
+        return new InlineKeyboardButton(text, iconCustomEmojiId, style, url, callbackData, webApp, loginUrl, switchInlineQuery, switchInlineQueryCurrentChat, switchInlineQueryChosenChat, copyText, callbackGame, pay, disabled);
     }
 
     public InlineKeyboardButton withCallbackGame(@Nullable CallbackGame callbackGame) {
-        return new InlineKeyboardButton(text, iconCustomEmojiId, style, url, callbackData, webApp, loginUrl, switchInlineQuery, switchInlineQueryCurrentChat, switchInlineQueryChosenChat, copyText, callbackGame, pay);
+        return new InlineKeyboardButton(text, iconCustomEmojiId, style, url, callbackData, webApp, loginUrl, switchInlineQuery, switchInlineQueryCurrentChat, switchInlineQueryChosenChat, copyText, callbackGame, pay, disabled);
     }
 
     public InlineKeyboardButton withPay(@Nullable Boolean pay) {
-        return new InlineKeyboardButton(text, iconCustomEmojiId, style, url, callbackData, webApp, loginUrl, switchInlineQuery, switchInlineQueryCurrentChat, switchInlineQueryChosenChat, copyText, callbackGame, pay);
+        return new InlineKeyboardButton(text, iconCustomEmojiId, style, url, callbackData, webApp, loginUrl, switchInlineQuery, switchInlineQueryCurrentChat, switchInlineQueryChosenChat, copyText, callbackGame, pay, disabled);
+    }
+
+    public InlineKeyboardButton withDisabled(@Nullable DisabledButton disabled) {
+        return new InlineKeyboardButton(text, iconCustomEmojiId, style, url, callbackData, webApp, loginUrl, switchInlineQuery, switchInlineQueryCurrentChat, switchInlineQueryChosenChat, copyText, callbackGame, pay, disabled);
     }
 
     @Override
@@ -324,12 +342,13 @@ public final class InlineKeyboardButton {
                 && Objects.equals(this.switchInlineQueryChosenChat, that.switchInlineQueryChosenChat)
                 && Objects.equals(this.copyText, that.copyText)
                 && Objects.equals(this.callbackGame, that.callbackGame)
-                && Objects.equals(this.pay, that.pay);
+                && Objects.equals(this.pay, that.pay)
+                && Objects.equals(this.disabled, that.disabled);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(this.text, this.iconCustomEmojiId, this.style, this.url, this.callbackData, this.webApp, this.loginUrl, this.switchInlineQuery, this.switchInlineQueryCurrentChat, this.switchInlineQueryChosenChat, this.copyText, this.callbackGame, this.pay);
+        return Objects.hash(this.text, this.iconCustomEmojiId, this.style, this.url, this.callbackData, this.webApp, this.loginUrl, this.switchInlineQuery, this.switchInlineQueryCurrentChat, this.switchInlineQueryChosenChat, this.copyText, this.callbackGame, this.pay, this.disabled);
     }
 
     @Override
@@ -347,6 +366,7 @@ public final class InlineKeyboardButton {
                 + ", copyText=" + this.copyText
                 + ", callbackGame=" + this.callbackGame
                 + ", pay=" + this.pay
+                + ", disabled=" + this.disabled
                 + "]";
     }
 }

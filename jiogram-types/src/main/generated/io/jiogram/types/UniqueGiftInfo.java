@@ -4,7 +4,9 @@ import com.fasterxml.jackson.annotation.JsonAutoDetect;
 import com.fasterxml.jackson.annotation.JsonAutoDetect.Visibility;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonProperty;
+import io.jiogram.types.MessageEntity;
 import io.jiogram.types.UniqueGift;
+import java.util.List;
 import java.util.Objects;
 import org.jspecify.annotations.Nullable;
 
@@ -21,6 +23,15 @@ public final class UniqueGiftInfo {
 
     @JsonProperty("origin")
     private final String origin;
+
+    @JsonProperty("text")
+    private final @Nullable String text;
+
+    @JsonProperty("entities")
+    private final @Nullable List<MessageEntity> entities;
+
+    @JsonProperty("is_private")
+    private final @Nullable Boolean isPrivate;
 
     @JsonProperty("last_resale_currency")
     private final @Nullable String lastResaleCurrency;
@@ -44,23 +55,30 @@ public final class UniqueGiftInfo {
      * @param origin Origin of the gift. Currently, either 'upgrade' for gifts upgraded from regular
      *     gifts, 'transfer' for gifts transferred from other users or channels, 'resale' for gifts
      *     bought from other users, 'gifted_upgrade' for upgrades purchased after the gift was sent,
-     *     or 'offer' for gifts bought or sold through gift purchase offers
+     *     or 'offer' for gifts bought or sold through gift purchase offers.
+     * @param text Text of the message that was added to the gift
+     * @param entities Special entities that appear in the text
+     * @param isPrivate True, if the sender and gift text are shown only to the gift receiver;
+     *     otherwise, everyone will be able to see them
      * @param lastResaleCurrency For gifts bought from other users, the currency in which the
      *     payment for the gift was done. Currently, one of 'XTR' for Telegram Stars or 'TON' for
-     *     toncoins.
+     *     TON grams.
      * @param lastResaleAmount For gifts bought from other users, the price paid for the gift in
-     *     either Telegram Stars or nanotoncoins
+     *     either Telegram Stars or nanograms
      * @param ownedGiftId Unique identifier of the received gift for the bot; only present for gifts
      *     received on behalf of business accounts
      * @param transferStarCount Number of Telegram Stars that must be paid to transfer the gift;
      *     omitted if the bot cannot transfer the gift
      * @param nextTransferDate Point in time (Unix timestamp) when the gift can be transferred. If
-     *     it is in the past, then the gift can be transferred now
+     *     it is in the past, then the gift can be transferred now.
      */
     @JsonCreator
     public UniqueGiftInfo(
             @JsonProperty("gift") UniqueGift gift,
             @JsonProperty("origin") String origin,
+            @JsonProperty("text") @Nullable String text,
+            @JsonProperty("entities") @Nullable List<MessageEntity> entities,
+            @JsonProperty("is_private") @Nullable Boolean isPrivate,
             @JsonProperty("last_resale_currency") @Nullable String lastResaleCurrency,
             @JsonProperty("last_resale_amount") @Nullable Long lastResaleAmount,
             @JsonProperty("owned_gift_id") @Nullable String ownedGiftId,
@@ -68,6 +86,9 @@ public final class UniqueGiftInfo {
             @JsonProperty("next_transfer_date") @Nullable Long nextTransferDate) {
         this.gift = gift;
         this.origin = origin;
+        this.text = text;
+        this.entities = entities;
+        this.isPrivate = isPrivate;
         this.lastResaleCurrency = lastResaleCurrency;
         this.lastResaleAmount = lastResaleAmount;
         this.ownedGiftId = ownedGiftId;
@@ -76,7 +97,7 @@ public final class UniqueGiftInfo {
     }
 
     public static UniqueGiftInfo of(UniqueGift gift, String origin) {
-        return new UniqueGiftInfo(gift, origin, null, null, null, null, null);
+        return new UniqueGiftInfo(gift, origin, null, null, null, null, null, null, null, null);
     }
 
     /**
@@ -90,15 +111,37 @@ public final class UniqueGiftInfo {
      * Origin of the gift. Currently, either 'upgrade' for gifts upgraded from regular gifts,
      * 'transfer' for gifts transferred from other users or channels, 'resale' for gifts bought from
      * other users, 'gifted_upgrade' for upgrades purchased after the gift was sent, or 'offer' for
-     * gifts bought or sold through gift purchase offers
+     * gifts bought or sold through gift purchase offers.
      */
     public String origin() {
         return origin;
     }
 
     /**
+     * Text of the message that was added to the gift
+     */
+    public @Nullable String text() {
+        return text;
+    }
+
+    /**
+     * Special entities that appear in the text
+     */
+    public @Nullable List<MessageEntity> entities() {
+        return entities;
+    }
+
+    /**
+     * True, if the sender and gift text are shown only to the gift receiver; otherwise, everyone
+     * will be able to see them
+     */
+    public @Nullable Boolean isPrivate() {
+        return isPrivate;
+    }
+
+    /**
      * For gifts bought from other users, the currency in which the payment for the gift was done.
-     * Currently, one of 'XTR' for Telegram Stars or 'TON' for toncoins.
+     * Currently, one of 'XTR' for Telegram Stars or 'TON' for TON grams.
      */
     public @Nullable String lastResaleCurrency() {
         return lastResaleCurrency;
@@ -106,7 +149,7 @@ public final class UniqueGiftInfo {
 
     /**
      * For gifts bought from other users, the price paid for the gift in either Telegram Stars or
-     * nanotoncoins
+     * nanograms
      */
     public @Nullable Long lastResaleAmount() {
         return lastResaleAmount;
@@ -130,38 +173,50 @@ public final class UniqueGiftInfo {
 
     /**
      * Point in time (Unix timestamp) when the gift can be transferred. If it is in the past, then
-     * the gift can be transferred now
+     * the gift can be transferred now.
      */
     public @Nullable Long nextTransferDate() {
         return nextTransferDate;
     }
 
     public UniqueGiftInfo withGift(UniqueGift gift) {
-        return new UniqueGiftInfo(gift, origin, lastResaleCurrency, lastResaleAmount, ownedGiftId, transferStarCount, nextTransferDate);
+        return new UniqueGiftInfo(gift, origin, text, entities, isPrivate, lastResaleCurrency, lastResaleAmount, ownedGiftId, transferStarCount, nextTransferDate);
     }
 
     public UniqueGiftInfo withOrigin(String origin) {
-        return new UniqueGiftInfo(gift, origin, lastResaleCurrency, lastResaleAmount, ownedGiftId, transferStarCount, nextTransferDate);
+        return new UniqueGiftInfo(gift, origin, text, entities, isPrivate, lastResaleCurrency, lastResaleAmount, ownedGiftId, transferStarCount, nextTransferDate);
+    }
+
+    public UniqueGiftInfo withText(@Nullable String text) {
+        return new UniqueGiftInfo(gift, origin, text, entities, isPrivate, lastResaleCurrency, lastResaleAmount, ownedGiftId, transferStarCount, nextTransferDate);
+    }
+
+    public UniqueGiftInfo withEntities(@Nullable List<MessageEntity> entities) {
+        return new UniqueGiftInfo(gift, origin, text, entities, isPrivate, lastResaleCurrency, lastResaleAmount, ownedGiftId, transferStarCount, nextTransferDate);
+    }
+
+    public UniqueGiftInfo withIsPrivate(@Nullable Boolean isPrivate) {
+        return new UniqueGiftInfo(gift, origin, text, entities, isPrivate, lastResaleCurrency, lastResaleAmount, ownedGiftId, transferStarCount, nextTransferDate);
     }
 
     public UniqueGiftInfo withLastResaleCurrency(@Nullable String lastResaleCurrency) {
-        return new UniqueGiftInfo(gift, origin, lastResaleCurrency, lastResaleAmount, ownedGiftId, transferStarCount, nextTransferDate);
+        return new UniqueGiftInfo(gift, origin, text, entities, isPrivate, lastResaleCurrency, lastResaleAmount, ownedGiftId, transferStarCount, nextTransferDate);
     }
 
     public UniqueGiftInfo withLastResaleAmount(@Nullable Long lastResaleAmount) {
-        return new UniqueGiftInfo(gift, origin, lastResaleCurrency, lastResaleAmount, ownedGiftId, transferStarCount, nextTransferDate);
+        return new UniqueGiftInfo(gift, origin, text, entities, isPrivate, lastResaleCurrency, lastResaleAmount, ownedGiftId, transferStarCount, nextTransferDate);
     }
 
     public UniqueGiftInfo withOwnedGiftId(@Nullable String ownedGiftId) {
-        return new UniqueGiftInfo(gift, origin, lastResaleCurrency, lastResaleAmount, ownedGiftId, transferStarCount, nextTransferDate);
+        return new UniqueGiftInfo(gift, origin, text, entities, isPrivate, lastResaleCurrency, lastResaleAmount, ownedGiftId, transferStarCount, nextTransferDate);
     }
 
     public UniqueGiftInfo withTransferStarCount(@Nullable Long transferStarCount) {
-        return new UniqueGiftInfo(gift, origin, lastResaleCurrency, lastResaleAmount, ownedGiftId, transferStarCount, nextTransferDate);
+        return new UniqueGiftInfo(gift, origin, text, entities, isPrivate, lastResaleCurrency, lastResaleAmount, ownedGiftId, transferStarCount, nextTransferDate);
     }
 
     public UniqueGiftInfo withNextTransferDate(@Nullable Long nextTransferDate) {
-        return new UniqueGiftInfo(gift, origin, lastResaleCurrency, lastResaleAmount, ownedGiftId, transferStarCount, nextTransferDate);
+        return new UniqueGiftInfo(gift, origin, text, entities, isPrivate, lastResaleCurrency, lastResaleAmount, ownedGiftId, transferStarCount, nextTransferDate);
     }
 
     @Override
@@ -175,6 +230,9 @@ public final class UniqueGiftInfo {
         UniqueGiftInfo that = (UniqueGiftInfo) o;
         return Objects.equals(this.gift, that.gift)
                 && Objects.equals(this.origin, that.origin)
+                && Objects.equals(this.text, that.text)
+                && Objects.equals(this.entities, that.entities)
+                && Objects.equals(this.isPrivate, that.isPrivate)
                 && Objects.equals(this.lastResaleCurrency, that.lastResaleCurrency)
                 && Objects.equals(this.lastResaleAmount, that.lastResaleAmount)
                 && Objects.equals(this.ownedGiftId, that.ownedGiftId)
@@ -184,13 +242,16 @@ public final class UniqueGiftInfo {
 
     @Override
     public int hashCode() {
-        return Objects.hash(this.gift, this.origin, this.lastResaleCurrency, this.lastResaleAmount, this.ownedGiftId, this.transferStarCount, this.nextTransferDate);
+        return Objects.hash(this.gift, this.origin, this.text, this.entities, this.isPrivate, this.lastResaleCurrency, this.lastResaleAmount, this.ownedGiftId, this.transferStarCount, this.nextTransferDate);
     }
 
     @Override
     public String toString() {
         return "UniqueGiftInfo[gift=" + this.gift
                 + ", origin=" + this.origin
+                + ", text=" + this.text
+                + ", entities=" + this.entities
+                + ", isPrivate=" + this.isPrivate
                 + ", lastResaleCurrency=" + this.lastResaleCurrency
                 + ", lastResaleAmount=" + this.lastResaleAmount
                 + ", ownedGiftId=" + this.ownedGiftId

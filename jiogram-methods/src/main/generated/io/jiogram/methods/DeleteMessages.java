@@ -27,10 +27,10 @@ public final class DeleteMessages implements TelegramMethod<Boolean> {
     /**
      * Creates a new {@code DeleteMessages} instance.
      *
-     * @param chatId Unique identifier for the target chat or username of the target channel (in the
-     *     format &#64;channelusername)
+     * @param chatId Unique identifier for the target chat or username of the target bot,
+     *     supergroup, or channel in the format &#64;username
      * @param messageIds A JSON-serialized list of 1-100 identifiers of messages to delete. See
-     *     deleteMessage for limitations on which messages can be deleted
+     *     deleteMessage for limitations on which messages can be deleted.
      */
     @JsonCreator
     public DeleteMessages(
@@ -51,8 +51,8 @@ public final class DeleteMessages implements TelegramMethod<Boolean> {
     }
 
     /**
-     * Unique identifier for the target chat or username of the target channel (in the format
-     * &#64;channelusername)
+     * Unique identifier for the target chat or username of the target bot, supergroup, or channel
+     * in the format &#64;username
      */
     public ChatId chatId() {
         return chatId;
@@ -60,7 +60,7 @@ public final class DeleteMessages implements TelegramMethod<Boolean> {
 
     /**
      * A JSON-serialized list of 1-100 identifiers of messages to delete. See deleteMessage for
-     * limitations on which messages can be deleted
+     * limitations on which messages can be deleted.
      */
     public List<Long> messageIds() {
         return messageIds;

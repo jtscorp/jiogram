@@ -2,17 +2,17 @@ package io.jiogram.methods;
 
 import com.fasterxml.jackson.annotation.JsonAutoDetect;
 import com.fasterxml.jackson.annotation.JsonAutoDetect.Visibility;
+import io.jiogram.types.BotFullInfo;
 import io.jiogram.types.TelegramMethod;
-import io.jiogram.types.User;
 
 /**
  * A simple method for testing your bot's authentication token. Requires no parameters. Returns
- * basic information about the bot in form of a User object.
+ * information about the bot in form of a BotFullInfo object.
  *
  * @see <a href="https://core.telegram.org/bots/api#getme">getMe in the Bot API</a>
  */
 @JsonAutoDetect(getterVisibility = Visibility.NONE, isGetterVisibility = Visibility.NONE)
-public final class GetMe implements TelegramMethod<User> {
+public final class GetMe implements TelegramMethod<BotFullInfo> {
 
     /**
      * Creates a new {@code GetMe} instance.
@@ -27,7 +27,7 @@ public final class GetMe implements TelegramMethod<User> {
 
     @Override
     public String apiReturnType() {
-        return "User";
+        return "BotFullInfo";
     }
 
     @Override

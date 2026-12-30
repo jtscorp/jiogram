@@ -9,10 +9,10 @@ import org.jspecify.annotations.Nullable;
 
 /**
  * This object represents a parameter of the inline keyboard button used to automatically authorize
- * a user. Serves as a great replacement for the Telegram Login Widget when the user is coming from
- * Telegram. All the user needs to do is tap/click a button and confirm that they want to log in:
- * <br>Telegram apps support these buttons as of version 5.7.
- * <br>Sample bot: &#64;discussbot
+ * a user. It serves as a great replacement for the Telegram Login Widget when the user is coming
+ * from Telegram. All the user needs to do is tap/click a button and confirm that they want to log
+ * in:
+ * <br>Sample bot: &#64;DiscussBot
  *
  * @see <a href="https://core.telegram.org/bots/api#loginurl">LoginUrl in the Bot API</a>
  */
@@ -40,13 +40,13 @@ public final class LoginUrl {
      *     same as described in Receiving authorization data. NOTE: You must always check the hash
      *     of the received data to verify the authentication and the integrity of the data as
      *     described in Checking authorization.
-     * @param forwardText New text of the button in forwarded messages.
-     * @param botUsername Username of a bot, which will be used for user authorization. See Setting
-     *     up a bot for more details. If not specified, the current bot's username will be assumed.
-     *     The url's domain must be the same as the domain linked with the bot. See Linking your
-     *     domain to the bot for more details.
+     * @param forwardText New text of the button in forwarded messages
+     * @param botUsername Username of a bot, which will be used for user authorization; not
+     *     supported in RichMessageButton. See Setting up a bot for more details. If not specified,
+     *     the current bot's username will be assumed. The url's domain must be the same as the
+     *     domain linked with the bot. See Linking your domain to the bot for more details.
      * @param requestWriteAccess Pass True to request the permission for your bot to send messages
-     *     to the user.
+     *     to the user
      */
     @JsonCreator
     public LoginUrl(
@@ -77,24 +77,24 @@ public final class LoginUrl {
     }
 
     /**
-     * New text of the button in forwarded messages.
+     * New text of the button in forwarded messages
      */
     public @Nullable String forwardText() {
         return forwardText;
     }
 
     /**
-     * Username of a bot, which will be used for user authorization. See Setting up a bot for more
-     * details. If not specified, the current bot's username will be assumed. The url's domain must
-     * be the same as the domain linked with the bot. See Linking your domain to the bot for more
-     * details.
+     * Username of a bot, which will be used for user authorization; not supported in
+     * RichMessageButton. See Setting up a bot for more details. If not specified, the current bot's
+     * username will be assumed. The url's domain must be the same as the domain linked with the
+     * bot. See Linking your domain to the bot for more details.
      */
     public @Nullable String botUsername() {
         return botUsername;
     }
 
     /**
-     * Pass True to request the permission for your bot to send messages to the user.
+     * Pass True to request the permission for your bot to send messages to the user
      */
     public @Nullable Boolean requestWriteAccess() {
         return requestWriteAccess;

@@ -29,8 +29,8 @@ public final class SetChatAdministratorCustomTitle implements TelegramMethod<Boo
     /**
      * Creates a new {@code SetChatAdministratorCustomTitle} instance.
      *
-     * @param chatId Unique identifier for the target chat or username of the target supergroup (in
-     *     the format &#64;supergroupusername)
+     * @param chatId Unique identifier for the target chat or username of the target supergroup in
+     *     the format &#64;username
      * @param userId Unique identifier of the target user
      * @param customTitle New custom title for the administrator; 0-16 characters, emoji are not
      *     allowed
@@ -56,8 +56,8 @@ public final class SetChatAdministratorCustomTitle implements TelegramMethod<Boo
     }
 
     /**
-     * Unique identifier for the target chat or username of the target supergroup (in the format
-     * &#64;supergroupusername)
+     * Unique identifier for the target chat or username of the target supergroup in the format
+     * &#64;username
      */
     public ChatId chatId() {
         return chatId;

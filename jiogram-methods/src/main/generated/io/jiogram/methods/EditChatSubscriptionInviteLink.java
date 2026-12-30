@@ -31,8 +31,8 @@ public final class EditChatSubscriptionInviteLink implements TelegramMethod<Chat
     /**
      * Creates a new {@code EditChatSubscriptionInviteLink} instance.
      *
-     * @param chatId Unique identifier for the target chat or username of the target channel (in the
-     *     format &#64;channelusername)
+     * @param chatId Unique identifier for the target chat or username of the target channel in the
+     *     format &#64;username
      * @param inviteLink The invite link to edit
      * @param name Invite link name; 0-32 characters
      */
@@ -61,8 +61,8 @@ public final class EditChatSubscriptionInviteLink implements TelegramMethod<Chat
     }
 
     /**
-     * Unique identifier for the target chat or username of the target channel (in the format
-     * &#64;channelusername)
+     * Unique identifier for the target chat or username of the target channel in the format
+     * &#64;username
      */
     public ChatId chatId() {
         return chatId;

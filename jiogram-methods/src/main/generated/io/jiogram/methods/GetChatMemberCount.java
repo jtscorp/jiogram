@@ -9,7 +9,7 @@ import io.jiogram.types.TelegramMethod;
 import java.util.Objects;
 
 /**
- * Use this method to get the number of members in a chat. Returns Int on success.
+ * Use this method to get the number of members in a chat. Returns Integer on success.
  *
  * @see <a href="https://core.telegram.org/bots/api#getchatmembercount">getChatMemberCount in the Bot API</a>
  */
@@ -23,7 +23,7 @@ public final class GetChatMemberCount implements TelegramMethod<Long> {
      * Creates a new {@code GetChatMemberCount} instance.
      *
      * @param chatId Unique identifier for the target chat or username of the target supergroup or
-     *     channel (in the format &#64;channelusername)
+     *     channel in the format &#64;username
      */
     @JsonCreator
     public GetChatMemberCount(
@@ -38,12 +38,12 @@ public final class GetChatMemberCount implements TelegramMethod<Long> {
 
     @Override
     public String apiReturnType() {
-        return "Int";
+        return "Integer";
     }
 
     /**
-     * Unique identifier for the target chat or username of the target supergroup or channel (in the
-     * format &#64;channelusername)
+     * Unique identifier for the target chat or username of the target supergroup or channel in the
+     * format &#64;username
      */
     public ChatId chatId() {
         return chatId;

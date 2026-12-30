@@ -35,14 +35,14 @@ public final class EditForumTopic implements TelegramMethod<Boolean> {
     /**
      * Creates a new {@code EditForumTopic} instance.
      *
-     * @param chatId Unique identifier for the target chat or username of the target supergroup (in
-     *     the format &#64;supergroupusername)
+     * @param chatId Unique identifier for the target chat or username of the target supergroup in
+     *     the format &#64;username
      * @param messageThreadId Unique identifier for the target message thread of the forum topic
      * @param name New topic name, 0-128 characters. If not specified or empty, the current name of
-     *     the topic will be kept
+     *     the topic will be kept.
      * @param iconCustomEmojiId New unique identifier of the custom emoji shown as the topic icon.
      *     Use getForumTopicIconStickers to get all allowed custom emoji identifiers. Pass an empty
-     *     string to remove the icon. If not specified, the current icon will be kept
+     *     string to remove the icon. If not specified, the current icon will be kept.
      */
     @JsonCreator
     public EditForumTopic(
@@ -71,8 +71,8 @@ public final class EditForumTopic implements TelegramMethod<Boolean> {
     }
 
     /**
-     * Unique identifier for the target chat or username of the target supergroup (in the format
-     * &#64;supergroupusername)
+     * Unique identifier for the target chat or username of the target supergroup in the format
+     * &#64;username
      */
     public ChatId chatId() {
         return chatId;
@@ -87,7 +87,7 @@ public final class EditForumTopic implements TelegramMethod<Boolean> {
 
     /**
      * New topic name, 0-128 characters. If not specified or empty, the current name of the topic
-     * will be kept
+     * will be kept.
      */
     public @Nullable String name() {
         return name;
@@ -96,7 +96,7 @@ public final class EditForumTopic implements TelegramMethod<Boolean> {
     /**
      * New unique identifier of the custom emoji shown as the topic icon. Use
      * getForumTopicIconStickers to get all allowed custom emoji identifiers. Pass an empty string
-     * to remove the icon. If not specified, the current icon will be kept
+     * to remove the icon. If not specified, the current icon will be kept.
      */
     public @Nullable String iconCustomEmojiId() {
         return iconCustomEmojiId;

@@ -18,7 +18,7 @@ import org.jspecify.annotations.Nullable;
  * @see <a href="https://core.telegram.org/bots/api#inputmediadocument">InputMediaDocument in the Bot API</a>
  */
 @JsonAutoDetect(getterVisibility = Visibility.NONE, isGetterVisibility = Visibility.NONE)
-public final class InputMediaDocument implements InputMedia {
+public final class InputMediaDocument implements InputMedia, InputPollMedia {
 
     @JsonProperty(value = "type", access = JsonProperty.Access.WRITE_ONLY)
     private final InputMediaType type;
@@ -44,7 +44,7 @@ public final class InputMediaDocument implements InputMedia {
     /**
      * Creates a new {@code InputMediaDocument} instance.
      *
-     * @param type Type of the result, must be document
+     * @param type Type of the media, must be document
      * @param media File to send. Pass a file_id to send a file that exists on the Telegram servers
      *     (recommended), pass an HTTP URL for Telegram to get a file from the Internet, or pass
      *     'attach://&lt;file_attach_name&gt;' to upload a new one using multipart/form-data under
@@ -88,7 +88,7 @@ public final class InputMediaDocument implements InputMedia {
     }
 
     /**
-     * Type of the result, must be document
+     * Type of the media, must be document
      */
     public InputMediaType type() {
         return type;

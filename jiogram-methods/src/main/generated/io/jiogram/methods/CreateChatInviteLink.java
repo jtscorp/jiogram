@@ -39,14 +39,14 @@ public final class CreateChatInviteLink implements TelegramMethod<ChatInviteLink
     /**
      * Creates a new {@code CreateChatInviteLink} instance.
      *
-     * @param chatId Unique identifier for the target chat or username of the target channel (in the
-     *     format &#64;channelusername)
+     * @param chatId Unique identifier for the target chat or username of the target channel in the
+     *     format &#64;username
      * @param name Invite link name; 0-32 characters
      * @param expireDate Point in time (Unix timestamp) when the link will expire
      * @param memberLimit The maximum number of users that can be members of the chat simultaneously
      *     after joining the chat via this invite link; 1-99999
      * @param createsJoinRequest True, if users joining the chat via the link need to be approved by
-     *     chat administrators. If True, member_limit can't be specified
+     *     chat administrators. If True, member_limit can't be specified.
      */
     @JsonCreator
     public CreateChatInviteLink(
@@ -77,8 +77,8 @@ public final class CreateChatInviteLink implements TelegramMethod<ChatInviteLink
     }
 
     /**
-     * Unique identifier for the target chat or username of the target channel (in the format
-     * &#64;channelusername)
+     * Unique identifier for the target chat or username of the target channel in the format
+     * &#64;username
      */
     public ChatId chatId() {
         return chatId;
@@ -108,7 +108,7 @@ public final class CreateChatInviteLink implements TelegramMethod<ChatInviteLink
 
     /**
      * True, if users joining the chat via the link need to be approved by chat administrators. If
-     * True, member_limit can't be specified
+     * True, member_limit can't be specified.
      */
     public @Nullable Boolean createsJoinRequest() {
         return createsJoinRequest;

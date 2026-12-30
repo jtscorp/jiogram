@@ -22,7 +22,7 @@ public final class ChatOwnerLeft {
     /**
      * Creates a new {@code ChatOwnerLeft} instance.
      *
-     * @param newOwner The user which will be the new owner of the chat if the previous owner does
+     * @param newOwner The user who will become the new owner of the chat if the previous owner does
      *     not return to the chat
      */
     @JsonCreator
@@ -36,8 +36,8 @@ public final class ChatOwnerLeft {
     }
 
     /**
-     * The user which will be the new owner of the chat if the previous owner does not return to the
-     * chat
+     * The user who will become the new owner of the chat if the previous owner does not return to
+     * the chat
      */
     public @Nullable User newOwner() {
         return newOwner;
