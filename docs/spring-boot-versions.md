@@ -11,10 +11,10 @@ is written for, and in a few Spring call sites.
 
 | | sb2.x | sb3.x | main (sb4) |
 |---|---|---|---|
-| Spring Boot | 2.7.18 | 3.5.x | 4.0.x |
+| Spring Boot | 2.7.18 | 3.5.x | 4.2.x |
 | Java baseline | 11 | 17 | 25 |
-| Reactor | 3.4.x | 3.7.x | 3.8.x |
-| Jackson | 2.13 | 2.19 | 2.21 (Jackson 2, not Boot 4's default Jackson 3) |
+| Reactor | 3.4.x | 3.7.x | 3.9.x |
+| Jackson | 2.21 | 2.21 | 3.1 (Jackson 3) |
 | Generated types and methods | final classes with record-style accessors, `equals`, `hashCode`, `toString` | records | records |
 | Unions | interfaces | sealed interfaces | sealed interfaces |
 | Blocking handlers (`telegram.handlers.virtual-threads`) | virtual threads on Java 21+, a bounded elastic pool otherwise | same as sb2.x | virtual threads |
@@ -34,7 +34,7 @@ annotationProcessor 'uz.jtscorp.jiogram:jiogram-fsm-processor-sb2:0.2.1' // for 
 implementation 'uz.jtscorp.jiogram:jiogram-spring-boot-3-starter:0.2.1'
 annotationProcessor 'uz.jtscorp.jiogram:jiogram-fsm-processor-sb3:0.2.1'
 
-// Spring Boot 4.0.x
+// Spring Boot 4.2.x
 implementation 'uz.jtscorp.jiogram:jiogram-spring-boot-4-starter:0.2.1'
 annotationProcessor 'uz.jtscorp.jiogram:jiogram-fsm-processor-sb4:0.2.1'
 ```
