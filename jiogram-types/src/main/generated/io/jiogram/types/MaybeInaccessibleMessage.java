@@ -1,7 +1,7 @@
 package io.jiogram.types;
 
 import com.fasterxml.jackson.annotation.JsonTypeInfo;
-import com.fasterxml.jackson.databind.annotation.JsonTypeIdResolver;
+import tools.jackson.databind.annotation.JsonTypeIdResolver;
 
 /**
  * This object describes a message that can be inaccessible to the bot. It can be one of

@@ -1,7 +1,5 @@
 package io.jiogram.bot;
 
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import io.jiogram.methods.AnswerInlineQuery;
 import io.jiogram.methods.SendMediaGroup;
 import io.jiogram.methods.SendMessage;
@@ -17,6 +15,8 @@ import io.jiogram.types.TelegramMethod;
 import org.junit.jupiter.api.Test;
 import reactor.core.publisher.Mono;
 import reactor.test.StepVerifier;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.ObjectMapper;
 
 import java.util.List;
 
@@ -230,10 +230,10 @@ class BotTest {
         StepVerifier.create(bot.execute(method)).verifyComplete();
 
         JsonNode media = sentJson(session).get("media");
-        assertEquals("HTML", media.get(0).get("parse_mode").asText());
-        assertEquals("MarkdownV2", media.get(1).get("parse_mode").asText());
+        assertEquals("HTML", media.get(0).get("parse_mode").asString());
+        assertEquals("MarkdownV2", media.get(1).get("parse_mode").asString());
         assertFalse(media.get(2).has("parse_mode"));
-        assertEquals("video", media.get(2).get("type").asText());
+        assertEquals("video", media.get(2).get("type").asString());
     }
 
     @Test
@@ -252,9 +252,9 @@ class BotTest {
 
         JsonNode sent = sentJson(session);
         JsonNode content = sent.get("results").get(0).get("input_message_content");
-        assertEquals("HTML", content.get("parse_mode").asText());
+        assertEquals("HTML", content.get("parse_mode").asString());
         assertTrue(content.get("link_preview_options").get("is_disabled").asBoolean());
-        assertEquals("HTML", sent.get("results").get(1).get("parse_mode").asText());
+        assertEquals("HTML", sent.get("results").get(1).get("parse_mode").asString());
         // protect_content belongs to sending methods only; answerInlineQuery has none.
         assertFalse(sent.has("protect_content"));
     }
@@ -270,10 +270,10 @@ class BotTest {
         StepVerifier.create(bot.execute(method)).verifyComplete();
 
         JsonNode sent = sentJson(session);
-        assertEquals("HTML", sent.get("question_parse_mode").asText());
-        assertEquals("HTML", sent.get("explanation_parse_mode").asText());
-        assertEquals("HTML", sent.get("options").get(0).get("text_parse_mode").asText());
-        assertEquals("MarkdownV2", sent.get("options").get(1).get("text_parse_mode").asText());
+        assertEquals("HTML", sent.get("question_parse_mode").asString());
+        assertEquals("HTML", sent.get("explanation_parse_mode").asString());
+        assertEquals("HTML", sent.get("options").get(0).get("text_parse_mode").asString());
+        assertEquals("MarkdownV2", sent.get("options").get(1).get("text_parse_mode").asString());
     }
 
     @Test

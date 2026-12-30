@@ -6,8 +6,8 @@ plugins {
 dependencies {
     api project(':jiogram-types')
 
-    implementation 'com.fasterxml.jackson.core:jackson-databind'
-    implementation 'org.jspecify:jspecify:1.0.0'
+    implementation 'tools.jackson.core:jackson-databind'
+    implementation 'org.jspecify:jspecify'
 }
 
 jiogramCodegen {

@@ -1,6 +1,5 @@
 package io.jiogram.session;
 
-import com.fasterxml.jackson.databind.JsonMappingException;
 import io.jiogram.methods.EditMessageText;
 import io.jiogram.methods.GetMe;
 import io.jiogram.methods.GetUpdates;
@@ -28,6 +27,7 @@ import reactor.core.publisher.Mono;
 import reactor.netty.DisposableServer;
 import reactor.netty.http.server.HttpServer;
 import reactor.test.StepVerifier;
+import tools.jackson.databind.DatabindException;
 
 import java.io.PrintWriter;
 import java.io.StringWriter;
@@ -222,7 +222,7 @@ class WebClientTelegramSessionTest {
     void inputFile_cannotBeSerializedOutsideASession() {
         var upload = SendPhoto.of(ChatId.of(42), InputFileOrString.of(InputFile.fromBytes("a.jpg", new byte[1])));
 
-        assertThrows(JsonMappingException.class,
+        assertThrows(DatabindException.class,
                 () -> WebClientTelegramSession.defaultObjectMapper().writeValueAsString(upload));
     }
 

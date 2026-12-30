@@ -26,7 +26,7 @@ public final class TypeGenerator {
 
     private static final String NULLABLE_PACKAGE = "org.jspecify.annotations";
     private static final String JACKSON_ANNOTATION_PACKAGE = "com.fasterxml.jackson.annotation";
-    private static final String JACKSON_DATABIND_ANNOTATION_PACKAGE = "com.fasterxml.jackson.databind.annotation";
+    private static final String JACKSON_DATABIND_ANNOTATION_PACKAGE = "tools.jackson.databind.annotation";
 
     /** Types that should implement the ReplyMarkup marker interface. */
     private static final Set<String> REPLY_MARKUP_TYPES = Set.of(

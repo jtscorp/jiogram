@@ -1,14 +1,15 @@
 package io.jiogram.fsm.storage;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.core.type.TypeReference;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import io.jiogram.fsm.StorageKey;
 import org.jspecify.annotations.Nullable;
 import org.springframework.data.redis.core.ReactiveStringRedisTemplate;
 import org.springframework.data.redis.core.script.RedisScript;
 import reactor.core.publisher.Mono;
 import reactor.util.retry.Retry;
+import tools.jackson.core.JacksonException;
+import tools.jackson.core.type.TypeReference;
+import tools.jackson.databind.ObjectMapper;
+import tools.jackson.databind.json.JsonMapper;
 
 import java.time.Duration;
 import java.util.HashMap;
@@ -99,8 +100,8 @@ public class RedisStateStorage implements StateStorage {
 
     public RedisStateStorage(ReactiveStringRedisTemplate redis, Settings settings) {
         ReactiveStringRedisTemplate checkedRedis = Objects.requireNonNull(redis, "redis must not be null");
-        // Registers modules found on the classpath (e.g. java.time support).
-        this(checkedRedis, new ObjectMapper().findAndRegisterModules(), settings);
+        // Registers modules found on the classpath (java.time support is built into Jackson 3).
+        this(checkedRedis, JsonMapper.builder().findAndAddModules().build(), settings);
     }
 
     public RedisStateStorage(ReactiveStringRedisTemplate redis, ObjectMapper objectMapper) {
@@ -193,7 +194,7 @@ public class RedisStateStorage implements StateStorage {
     private Mono<String> toJson(Map<String, Object> data) {
         try {
             return Mono.just(objectMapper.writeValueAsString(data));
-        } catch (JsonProcessingException e) {
+        } catch (JacksonException e) {
             return Mono.error(e);
         }
     }
@@ -201,7 +202,7 @@ public class RedisStateStorage implements StateStorage {
     private Mono<Map<String, Object>> fromJson(String json) {
         try {
             return Mono.just(objectMapper.readValue(json, MAP_TYPE));
-        } catch (JsonProcessingException e) {
+        } catch (JacksonException e) {
             return Mono.error(e);
         }
     }

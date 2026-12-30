@@ -1,7 +1,8 @@
 package io.jiogram.codegen;
 
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.ObjectMapper;
+import tools.jackson.databind.json.JsonMapper;
 import io.jiogram.codegen.model.*;
 import org.jspecify.annotations.Nullable;
 
@@ -118,10 +119,10 @@ public final class SchemaParser {
      * @throws IOException if the file cannot be read or parsed
      */
     public static ApiSchema parse(File schemaFile) throws IOException {
-        ObjectMapper mapper = new ObjectMapper();
+        ObjectMapper mapper = JsonMapper.builder().build();
         JsonNode root = mapper.readTree(schemaFile);
 
-        String apiVersion = root.path("api").path("version").asText("");
+        String apiVersion = root.path("api").path("version").asString("");
 
         List<TypeDefinition> allTypes = new ArrayList<>();
         List<MethodDefinition> allMethods = new ArrayList<>();
@@ -129,13 +130,13 @@ public final class SchemaParser {
 
         JsonNode items = root.path("items");
         for (JsonNode section : items) {
-            String sectionTitle = section.path("title").asText("");
+            String sectionTitle = section.path("title").asString("");
             JsonNode children = section.path("children");
 
             for (JsonNode child : children) {
-                String category = child.path("category").asText("");
-                String name = child.path("name").asText("");
-                String description = child.path("description").asText("");
+                String category = child.path("category").asString("");
+                String name = child.path("name").asString("");
+                String description = child.path("description").asString("");
 
                 List<FieldDefinition> fields = parseAnnotations(child.path("annotations"));
 
@@ -188,10 +189,10 @@ public final class SchemaParser {
         }
         for (JsonNode ann : annotations) {
             fields.add(new FieldDefinition(
-                    ann.path("name").asText(""),
-                    ann.path("type").asText(""),
+                    ann.path("name").asString(""),
+                    ann.path("type").asString(""),
                     ann.path("required").asBoolean(false),
-                    ann.path("description").asText("")
+                    ann.path("description").asString("")
             ));
         }
         return fields;

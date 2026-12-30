@@ -15,13 +15,9 @@ dependencies {
     api 'io.projectreactor.netty:reactor-netty-http'
     implementation 'org.slf4j:slf4j-api'
 
-    // Jackson 2 (com.fasterxml), version from the Spring Boot BOM — not the
-    // Jackson 3 (tools.jackson) that Spring Boot 4 uses by default. jiogram
-    // never goes through Spring's Jackson auto-configuration —
-    // WebClientTelegramSession constructs its own ObjectMapper — so we
-    // are unaffected by the Spring-side switch.
-    api 'com.fasterxml.jackson.core:jackson-databind'
-    implementation 'org.jspecify:jspecify:1.0.0'
+    // Jackson 3 (tools.jackson), matching Spring Boot 4's default Jackson generation.
+    api 'tools.jackson.core:jackson-databind'
+    implementation 'org.jspecify:jspecify'
 
     testImplementation 'org.springframework.boot:spring-boot-starter-test'
     testImplementation 'io.projectreactor:reactor-test'
